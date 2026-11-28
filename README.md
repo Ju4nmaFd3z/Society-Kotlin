@@ -61,4 +61,8 @@ Commits, ramas y estilo de documentación siguen la [guía de estilo](https://gi
 
 ## Licencia
 
-Pendiente de definir. Hasta entonces, todos los derechos reservados.
+Copyright (C) 2026 Juanma Fernández, Víctor Pagola y Pablo Jiménez.
+
+La app se publica con la licencia [GNU AGPL v3.0](LICENSE) (`AGPL-3.0-only`). Ver la decisión [0009](https://github.com/Ju4nmaFd3z/Society/blob/main/docs/decisiones/0009-licencia-de-los-repositorios.md).
+
+El nombre Society, el logotipo y la mascota no entran en esta licencia. Las fuentes que lleva la app tienen su propia licencia: ver [Licencias de terceros](docs/licencias-de-terceros.md).

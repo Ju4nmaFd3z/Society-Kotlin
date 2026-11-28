@@ -59,7 +59,7 @@ Carpeta: `feature/empezamos/`, dentro de `app/src/main/java/com/alanturing/socie
 
 El alta usa `RestauranteRepository`, de `feature/arranque`, con `POST /restaurantes` y `POST /restaurantes/{id}/analisis`.
 
-Estado: la búsqueda funciona contra la API de Society. El alta está simulada con `RestauranteFakeDataSource` hasta que la API tenga esas dos rutas (SOCIETY-58 y SOCIETY-60): responde con la forma del contrato y, como un usuario solo puede tener un local, el segundo alta de la sesión devuelve el error 409. Para usar la API real basta con cambiar `RestauranteFakeDataSource` por `RestauranteRemoteDataSource` en `AppModule`.
+Estado: funciona contra la API de Society, la búsqueda y el alta. Como un usuario solo puede tener un local (D-13), un segundo alta con la misma cuenta devuelve el error 409.
 
 ## 02M. Alta manual
 
@@ -77,7 +77,7 @@ Carpeta: `feature/altamanual/`, dentro de `app/src/main/java/com/alanturing/soci
 
 El alta usa `RestauranteRepository`, de `feature/arranque`, con `POST /restaurantes` (`origen: MANUAL`) y `POST /restaurantes/{id}/analisis`. El modelo `ManualRestaurant` y el enum `PlaceType` están en `feature/arranque/model`.
 
-Estado: funcional con el alta simulada (`RestauranteFakeDataSource`), igual que en 02, hasta que la API tenga esas dos rutas (SOCIETY-58 y SOCIETY-60). Todavía sin el estilo de cristal del diseño.
+Estado: funciona contra la API de Society. Todavía sin el estilo de cristal del diseño.
 
 ## 03. Análisis
 

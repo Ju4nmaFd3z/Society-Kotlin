@@ -44,7 +44,6 @@ El código se organiza por pantalla o funcionalidad, no por tipo de archivo. La 
 
 **Pendiente**
 
-- Cambiar el alta simulada (`RestauranteFakeDataSource`) por la real cuando la API tenga `POST /restaurantes` y `POST /restaurantes/{id}/analisis`.
 - Cambiar los IDs inventados de la navegación por los que devuelva la API, y vaciar la pila al terminar el alta y al cerrar sesión.
 - Implementar las pantallas provisionales según el diseño de Figma.
 - Usar `BotonCristal` en las pantallas, que todavía no lo usan. `TarjetaCristal` ya se usa en 01 · Bienvenida.

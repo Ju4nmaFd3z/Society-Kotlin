@@ -1,6 +1,6 @@
 # Licencias de terceros
 
-Recursos de otros autores que la app incluye y la licencia con la que se distribuyen. No entran en la licencia AGPL-3.0 de este repositorio.
+Recursos de otros autores que la app incluye y la licencia con la que se distribuyen. No entran en los derechos reservados de este repositorio.
 
 ## Fuentes
 

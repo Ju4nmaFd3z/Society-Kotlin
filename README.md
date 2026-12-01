@@ -31,6 +31,7 @@ El código se organiza por pantalla o funcionalidad, no por tipo de archivo. La 
 - Proyecto Android base con Compose y Material 3.
 - Estructura de carpetas por funcionalidad.
 - Tema de la identidad de marca con la estética de cristal: colores de marca y de interfaz, modo claro sin color dinámico, y los componentes `TarjetaCristal`, `BotonCristal` (en `BotonAmarillo.kt`) y `BotonVolver` en `ui/component/`.
+- Fondos y mascota como en el Figma: la app se dibuja de borde a borde y cada pantalla se aparta de las barras del sistema una sola vez, así que el fondo no deja huecos en ningún móvil. `FondoGrafiti` pinta el fondo, y `PantallaAlta` monta el esquema del alta (fondo, cabecera con la mascota y `HojaCristal`). El fondo y las 18 mascotas, ya sin el fondo verde, están en `res/drawable-nodpi/`.
 - Tipografía de la marca: DynaPuff para los títulos y Nunito para el resto, aplicadas en `ui/theme/Type.kt`.
 - Permiso de Internet en el manifiesto. Dependencias añadidas: Coil, Navigation Compose, kotlinx.serialization, Hilt y Retrofit con Gson.
 - Pantalla 02M · Alta manual (`feature/altamanual`): formulario con las validaciones del contrato y sus errores por campo, que da de alta el local y lleva a 03 · Análisis.

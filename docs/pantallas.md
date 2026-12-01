@@ -2,6 +2,20 @@
 
 Implementación de cada pantalla en la app Android. El diseño, el contenido y los estados de cada una están en la [documentación general](https://github.com/Ju4nmaFd3z/Society/blob/main/docs/diseno/pantallas/README.md).
 
+## Fondo y barras del sistema
+
+La app se dibuja de borde a borde (`enableEdgeToEdge`) y `MainActivity` no aparta la navegación de las barras del sistema: lo hace cada pantalla, una sola vez. Las provisionales usan `systemBarsPadding()`.
+
+Las pantallas del alta llevan el fondo de grafiti de borde a borde, también debajo de las barras, con los componentes de `ui/component`:
+
+| Componente | Qué hace | Lo usan |
+| --- | --- | --- |
+| `FondoGrafiti` | Pinta `fondo_grafiti` en toda la pantalla, recortando por igual lo que sobra si el móvil tiene otra proporción que el diseño. Lo de encima se aparta de las barras él mismo. | 01, 01A, 02M y, a través de `PantallaAlta`, 02 |
+| `PantallaAlta` | Esquema de 02, 03 y 04 en el Figma: fondo, cabecera con «Atrás», el título en dos líneas (la segunda en azul) y la mascota, y debajo la `HojaCristal`. | 02 |
+| `HojaCristal` | Hoja de cristal con su asa. Llega al borde de abajo y aparta su contenido de la barra de navegación o del teclado, lo que sea más alto. | `PantallaAlta` |
+
+Las imágenes grandes (el fondo y las mascotas) van en `res/drawable-nodpi/`: en `drawable/` Android las trata como mdpi y las agranda según la densidad del móvil al cargarlas, y en un móvil xxhdpi ocuparían decenas de MB de memoria cada una.
+
 ## Navegación
 
 Todas las rutas están en `navigation/Rutas.kt`, una por pantalla, con los datos que recibe cada una según el diagrama de flujo de la app. El grafo está en `navigation/SocietyNavHost.kt` y se monta desde `MainActivity`. La pantalla de inicio la elige `ArranqueViewModel` (`feature/arranque`): 01 Bienvenida sin sesión y, con sesión, la que toca según el estado del alta.

@@ -11,6 +11,7 @@ fun MiRestauranteResponse.toModel(): MiRestaurante? {
     return MiRestaurante(
         altaEstado = estado,
         restauranteId = restaurante?.id,
-        analisisEnCursoId = analisisEnCursoId
+        analisisEnCursoId = analisisEnCursoId,
+        restauranteNombre = restaurante?.nombre
     )
 }

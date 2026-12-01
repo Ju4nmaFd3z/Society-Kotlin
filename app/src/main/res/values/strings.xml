@@ -59,4 +59,44 @@
     <string name="altamanual_error_duplicado">Ya tienes un local dado de alta</string>
     <string name="altamanual_error_invalido">Algún dato no es válido. Revísalo e inténtalo de nuevo.</string>
     <string name="altamanual_error_servidor">No se ha podido guardar. Revisa tu conexión e inténtalo de nuevo.</string>
+
+    <!-- Pantalla 03 · Análisis -->
+    <string name="analisis_titulo">Estudiando</string>
+    <string name="analisis_texto">Buscamos lo que internet sabe de %1$s. Tarda unos minutos.</string>
+    <string name="analisis_progreso">%1$d de %2$d</string>
+    <plurals name="analisis_quedan">
+        <item quantity="one">Queda un minuto</item>
+        <item quantity="other">Quedan unos %d min</item>
+    </plurals>
+    <string name="analisis_casi_listo">Casi listo…</string>
+    <string name="analisis_no_salgas">ⓘ No salgas de la aplicación. Seguimos trabajando.</string>
+    <string name="analisis_fuente_google_maps">Google Maps</string>
+    <string name="analisis_fuente_web">Tu web</string>
+    <string name="analisis_fuente_instagram">Instagram</string>
+    <string name="analisis_fuente_colores">Colores y letras</string>
+    <string name="analisis_fuente_ficha">Ficha con IA</string>
+    <string name="analisis_desc_google_maps">Reseñas y valoración</string>
+    <string name="analisis_desc_web">Carta y redes</string>
+    <string name="analisis_desc_instagram">Conéctalo cuando quieras</string>
+    <string name="analisis_desc_colores">Del rótulo, la web y las fotos</string>
+    <string name="analisis_desc_ficha">Descripción, tono y oportunidades</string>
+    <string name="analisis_paso_pendiente">Pendiente</string>
+    <string name="analisis_paso_en_curso">Ahora</string>
+    <string name="analisis_paso_hecho">Hecho</string>
+    <string name="analisis_paso_omitido">Omitido</string>
+    <string name="analisis_paso_error">Error</string>
+    <string name="analisis_error_titulo">No hemos podido terminar el análisis</string>
+    <string name="analisis_error_fallido">Algo ha fallado al estudiar tu local. Puedes intentarlo otra vez o rellenar tú los datos.</string>
+    <string name="analisis_error_tiempo">Está tardando más de lo normal. Puedes intentarlo otra vez o rellenar tú los datos.</string>
+    <string name="analisis_error_no_encontrado">No encontramos este análisis. Puedes lanzar otro o rellenar tú los datos.</string>
+    <string name="analisis_error_conexion">No se ha podido. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="analisis_reintentar">Reintentar</string>
+    <string name="analisis_seguir_a_mano">Seguir a mano</string>
+
+    <!-- Modal M03 · ¿Cancelar el análisis? -->
+    <string name="m03_titulo">¿Cancelar el análisis?</string>
+    <string name="m03_texto">Se perderá lo que llevamos y volverás a la búsqueda de tu local.</string>
+    <string name="m03_confirmar">Sí, cancelar</string>
+    <string name="m03_seguir">Seguir analizando</string>
+    <string name="m03_error">No se ha podido cancelar. Revisa tu conexión e inténtalo de nuevo.</string>
 </resources>

@@ -81,11 +81,23 @@ fun SocietyNavHost(
             }
         )
 
+        // Al salir de S03 se vacía la pila: «atrás» no vuelve al análisis ni a la búsqueda
         analisisDestination(
-            onTerminado = { navController.navigateToAsiTeVeInternet(
-                "restaurante_demo", // TODO: restauranteId real del análisis
-                false) },
-            onCancelar = { navController.popBackStack() },
+            onTerminado = { restauranteId ->
+                navController.navigate(AsiTeVeInternetRoute(restauranteId)) {
+                    popUpTo(navController.graph.id) { inclusive = true }
+                }
+            },
+            onCancelado = {
+                navController.navigate(EmpezamosRoute) {
+                    popUpTo(navController.graph.id) { inclusive = true }
+                }
+            },
+            onSesionCaducada = {
+                navController.navigate(AccesoRoute) {
+                    popUpTo(navController.graph.id) { inclusive = true }
+                }
+            }
         )
 
         asiTeVeInternetDestination (

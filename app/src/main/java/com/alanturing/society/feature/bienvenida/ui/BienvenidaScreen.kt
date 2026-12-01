@@ -1,5 +1,6 @@
 package com.alanturing.society.feature.bienvenida.ui
 
+import com.alanturing.society.ui.component.FondoGrafiti
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -50,14 +51,8 @@ fun BienvenidaScreen(
     onDescubrir: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Box(modifier = modifier.fillMaxSize()) {
-        // Imagen de fondo
-        Image(
-            painter = painterResource(R.drawable.fondo_grafiti),
-            contentDescription = null,
-            modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.Crop
-        )
+    // Fondo de grafiti de borde a borde; el contenido se aparta de las barras del sistema
+    FondoGrafiti(modifier = modifier) {
 
         Column(
             modifier = Modifier

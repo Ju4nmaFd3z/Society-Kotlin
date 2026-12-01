@@ -2,6 +2,9 @@
     <string name="app_name">society</string>
 
     <!-- Pantalla 02 · Empezamos -->
+    <!-- Pantallas del alta: segunda línea del título, en azul -->
+    <string name="alta_tu_local">tu local</string>
+    <string name="empezamos_titulo">Busca</string>
     <string name="empezamos_buscador">Nombre del local o zona</string>
     <string name="empezamos_estado_inicial">No se han buscado locales todavía</string>
     <string name="empezamos_estado_vacio">No encontramos tu local</string>

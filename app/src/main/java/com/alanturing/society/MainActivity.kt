@@ -16,8 +16,9 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -53,12 +54,18 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             SocietyTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    val screenModifier = Modifier.fillMaxSize().padding(innerPadding)
+                // Sin Scaffold ni padding: la navegación ocupa toda la pantalla, también debajo de
+                // las barras del sistema. Cada pantalla se aparta de ellas una sola vez, y las del
+                // alta pintan el fondo de grafiti de borde a borde (SOCIETY-162)
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(MaterialTheme.colorScheme.background)
+                ) {
                     // La navegación solo se monta cuando ya se sabe a dónde ir
                     val estado by arranqueViewModel.estado.collectAsStateWithLifecycle()
                     (estado as? ArranqueUiState.Listo)?.let {
-                        SocietyNavHost(startDestination = it.ruta, modifier = screenModifier)
+                        SocietyNavHost(startDestination = it.ruta, modifier = Modifier.fillMaxSize())
                     }
                 }
             }

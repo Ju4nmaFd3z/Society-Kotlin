@@ -44,7 +44,7 @@ class AltaManualViewModel @Inject constructor(
     fun onTypeChange(tipo: PlaceType) = cambiar { it.copy(type = tipo) }
     fun onAddressChange(texto: String) = cambiar { it.copy(address = texto.take(ADDRESS_MAX)) }
     fun onTownChange(texto: String) = cambiar { it.copy(town = texto.take(TOWN_MAX)) }
-    fun onWebChange(texto: String) = cambiar { it.copy(web = texto) }
+    fun onWebChange(texto: String) = cambiar { it.copy(web = texto.take(WEB_MAX)) }
     fun onInstagramChange(texto: String) = cambiar { it.copy(instagram = texto) }
     fun onManagerChange(marcada: Boolean) = cambiar { it.copy(isManager = marcada) }
 

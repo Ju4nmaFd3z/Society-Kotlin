@@ -12,6 +12,7 @@ const val ADDRESS_MIN = 3
 const val ADDRESS_MAX = 120
 const val TOWN_MIN = 2
 const val TOWN_MAX = 60
+const val WEB_MAX = 200 // no está en el contrato, pero la API lo comprueba
 
 // Instagram no se corta al escribir: la longitud (máximo 30) la comprueba la expresión regular
 private val INSTAGRAM_PATTERN = Regex("^[a-z0-9._]{1,30}$")

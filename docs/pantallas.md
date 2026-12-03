@@ -49,7 +49,7 @@ Cada pantalla sigue el mismo patrón, dentro de su carpeta de `feature/`:
 
 Los pasos de 06 a 08 van dentro del grafo anidado `CrearContenidoGraph` (`crearcontenidograph/CrearContenidoNavigation.kt`), para que más adelante compartan un ViewModel con el borrador de la pieza.
 
-Lo simulado está marcado con un TODO en el código. Los IDs que todavía no devuelve la API se pasan inventados (`restaurante_demo`, `pieza_demo`, `oportunidad_demo` y `campana_demo`). También falta elegir el destino inicial según la sesión y el estado del alta, y vaciar la pila al terminar el alta y al cerrar sesión.
+Lo simulado está marcado con un TODO en el código. Los IDs que todavía no devuelve la API se pasan inventados (`restaurante_demo`, `pieza_demo`, `oportunidad_demo` y `campana_demo`). También falta vaciar la pila al terminar el alta y al cerrar sesión.
 
 ## 02. Empezamos
 
@@ -113,4 +113,4 @@ Carpeta: `feature/analisis/`, dentro de `app/src/main/java/com/alanturing/societ
 
 La pantalla solo recibe el `analisisId`. El id y el nombre del local los saca de `GET /restaurantes/mio`, con `RestauranteRepository`: el id hace falta para reintentar y para ir a 04.
 
-Estado: funcional con la API de Society (`GET /analisis/{id}` y `POST /analisis/{id}/cancelar`). Necesita el alta real (`RestauranteRemoteDataSource`): con el alta simulada, `GET /restaurantes/mio` no conoce el local y la pantalla no puede pasar a 04.
+Estado: funcional con la API de Society (`GET /analisis/{id}` y `POST /analisis/{id}/cancelar`). Con el alta real de 02 y 02M, el análisis se sigue desde el alta hasta 04.

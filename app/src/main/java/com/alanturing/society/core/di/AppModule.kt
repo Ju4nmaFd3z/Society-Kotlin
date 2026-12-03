@@ -23,6 +23,10 @@ import com.alanturing.society.feature.empezamos.data.remote.PlaceDataSource
 import com.alanturing.society.feature.empezamos.data.remote.PlaceRemoteDataSource
 import com.alanturing.society.feature.empezamos.data.repository.PlaceRepository
 import com.alanturing.society.feature.empezamos.data.repository.PlaceRepositoryImpl
+import com.alanturing.society.feature.analisis.data.remote.AnalisisDataSource
+import com.alanturing.society.feature.analisis.data.remote.AnalisisRemoteDataSource
+import com.alanturing.society.feature.analisis.data.repository.AnalisisRepository
+import com.alanturing.society.feature.analisis.data.repository.AnalisisRepositoryImpl
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -64,4 +68,13 @@ interface AppModule {
     @Binds
     @Singleton
     fun bindsPlaceRepository(repo: PlaceRepositoryImpl): PlaceRepository
+
+    // GET /analisis/{id} y POST /analisis/{id}/cancelar (SOCIETY-70)
+    @Binds
+    @Singleton
+    fun bindsAnalisisDataSource(ds: AnalisisRemoteDataSource): AnalisisDataSource
+
+    @Binds
+    @Singleton
+    fun bindsAnalisisRepository(repo: AnalisisRepositoryImpl): AnalisisRepository
 }

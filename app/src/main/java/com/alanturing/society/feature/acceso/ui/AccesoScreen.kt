@@ -1,5 +1,6 @@
 package com.alanturing.society.feature.acceso.ui
 
+import com.alanturing.society.ui.component.FondoGrafiti
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -83,14 +84,8 @@ fun AccesoScreen(
     // Comprueba si los campos estan rellenos y se han aceptado los terminos
     val esValido = email.isNotBlank() && password.isNotBlank() && (aceptaTerminos || !creando)
 
-    Box(modifier = modifier.fillMaxSize()) {
-        // Fondo de pared
-        Image(
-            painter = painterResource(R.drawable.fondo_grafiti),
-            contentDescription = null,
-            modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.Crop
-        )
+    // Fondo de grafiti de borde a borde; el contenido se aparta de las barras del sistema
+    FondoGrafiti(modifier = modifier) {
 
         Box(
             modifier = Modifier

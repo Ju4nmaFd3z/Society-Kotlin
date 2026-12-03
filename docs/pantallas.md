@@ -2,6 +2,20 @@
 
 Implementación de cada pantalla en la app Android. El diseño, el contenido y los estados de cada una están en la [documentación general](https://github.com/Ju4nmaFd3z/Society/blob/main/docs/diseno/pantallas/README.md).
 
+## Fondo y barras del sistema
+
+La app se dibuja de borde a borde (`enableEdgeToEdge`) y `MainActivity` no aparta la navegación de las barras del sistema: lo hace cada pantalla, una sola vez. Las provisionales usan `systemBarsPadding()`.
+
+Las pantallas del alta llevan el fondo de grafiti de borde a borde, también debajo de las barras, con los componentes de `ui/component`:
+
+| Componente | Qué hace | Lo usan |
+| --- | --- | --- |
+| `FondoGrafiti` | Pinta `fondo_grafiti` en toda la pantalla, recortando por igual lo que sobra si el móvil tiene otra proporción que el diseño. Lo de encima se aparta de las barras él mismo. | 01, 01A, 02M y, a través de `PantallaAlta`, 02 |
+| `PantallaAlta` | Esquema de 02, 03 y 04 en el Figma: fondo, cabecera con «Atrás», el título en dos líneas (la segunda en azul) y la mascota, y debajo la `HojaCristal`. | 02 y 03 |
+| `HojaCristal` | Hoja de cristal con su asa. Llega al borde de abajo y aparta su contenido de la barra de navegación o del teclado, lo que sea más alto. | `PantallaAlta` |
+
+Las imágenes grandes (el fondo y las mascotas) van en `res/drawable-nodpi/`: en `drawable/` Android las trata como mdpi y las agranda según la densidad del móvil al cargarlas, y en un móvil xxhdpi ocuparían decenas de MB de memoria cada una.
+
 ## Navegación
 
 Todas las rutas están en `navigation/Rutas.kt`, una por pantalla, con los datos que recibe cada una según el diagrama de flujo de la app. El grafo está en `navigation/SocietyNavHost.kt` y se monta desde `MainActivity`. La pantalla de inicio la elige `ArranqueViewModel` (`feature/arranque`): 01 Bienvenida sin sesión y, con sesión, la que toca según el estado del alta.
@@ -12,7 +26,7 @@ Todas las rutas están en `navigation/Rutas.kt`, una por pantalla, con los datos
 | `AccesoRoute` | 01A Acceso | `acceso` | Nada | Continuar → 02, 03, 04 o 05, según el alta |
 | `EmpezamosRoute` | 02 Busca tu local | `empezamos` | Nada | Es mi local → M02 → 03 · Añádelo a mano → 02M · Sesión caducada → 01A |
 | `AltaManualRoute` | 02M Alta manual | `altamanual` | Nada | Guardar y analizar → 03 · Atrás → 02 · Sesión caducada → 01A |
-| `AnalisisRoute` | 03 Análisis | `analisis` | `analisisId` | Ver resultado → 04 · Cancelar → vuelve a 02 |
+| `AnalisisRoute` | 03 Análisis | `analisis` | `analisisId` | Termina → 04 · Seguir a mano → 04 · Atrás → M03 → 02 · Sesión caducada → 01A |
 | `AsiTeVeInternetRoute` | 04 Así te ve internet | `asiteveinternet` | `restauranteId`, `modoEdicion` | Todo correcto, seguir → 05 |
 | `HomeRoute` | 05 Home | `home` | Nada | 06, 11, 09, 12, 15 y 13 |
 | `CrearContenidoGraph` | Grafo de 06 a 08 | `crearcontenidograph` | `campanaId`, opcional | Empieza en 06 |
@@ -87,7 +101,16 @@ Carpeta: `feature/analisis/`, dentro de `app/src/main/java/com/alanturing/societ
 
 | Archivo | Función |
 | --- | --- |
-| `AnalisisNavigation.kt` | El destino de la ruta `AnalisisRoute(analisisId)` en el grafo de navegación. |
-| `ui/AnalisisScreen.kt` | La pantalla en Compose. Es el destino de la ruta desde 02 y 02M. |
+| `AnalisisNavigation.kt` | El destino de la ruta `AnalisisRoute(analisisId)` en el grafo de navegación. Navega a 04, 02 o 01A cuando el ViewModel lo pide, y hace que el «atrás» del sistema abra M03. |
+| `ui/AnalisisScreen.kt` | La pantalla en Compose, como en el Figma: `PantallaAlta` con la mascota del portátil y, en la hoja, el texto con el nombre del local, la tarjeta «3 de 5» con el tiempo restante, la lista de los cinco pasos con su estado a la derecha («Hecho», «Omitido», «Ahora», «Pendiente») y el aviso «No salgas de la aplicación». Si falla, «Reintentar» y «Seguir a mano». |
+| `ui/AnalisisViewModel.kt` | Consulta `GET /analisis/{id}` cada 3 s en `viewModelScope` hasta que el análisis termina. Si no hay novedades, la espera crece hasta 10 s, y a los 5 minutos se rinde. Cancela con `POST /analisis/{id}/cancelar` y reintenta con `POST /restaurantes/{id}/analisis`. |
+| `ui/AnalisisUiState.kt` | El estado de la pantalla: cargando, en curso (pasos, terminados y minutos restantes) o error (análisis fallido, tiempo agotado o no encontrado), y cómo van el modal y los botones. |
+| `ui/component/CancelarAnalisisDialog.kt` | El modal M03 «¿Cancelar el análisis?». |
+| `data/remote/AnalisisApiModels.kt` | La respuesta `Analisis` del contrato y su paso al modelo, que descarta lo que no entiende. Con tests en `AnalisisApiModelsTest`. |
+| `data/remote/AnalisisDataSource.kt` y `AnalisisRemoteDataSource.kt` | Llaman a la API y traducen la respuesta: análisis, no encontrado, sesión caducada o error. |
+| `data/repository/AnalisisRepository.kt` y `AnalisisRepositoryImpl.kt` | Lo que usa el ViewModel para seguir y cancelar el análisis. |
+| `model/Analisis.kt` | El análisis y sus pasos tal como los usa la interfaz, con los estados del contrato. |
 
-Estado: provisional. `AnalisisScreen` recibe el ID del análisis y lo muestra como texto, con el botón que lleva a la pantalla 04 y el de cancelar, que vuelve a 02. Quedan por definir el contenido y los estados de la pantalla, y con ellos el resto de archivos.
+La pantalla solo recibe el `analisisId`. El id y el nombre del local los saca de `GET /restaurantes/mio`, con `RestauranteRepository`: el id hace falta para reintentar y para ir a 04.
+
+Estado: funcional con la API de Society (`GET /analisis/{id}` y `POST /analisis/{id}/cancelar`). Necesita el alta real (`RestauranteRemoteDataSource`): con el alta simulada, `GET /restaurantes/mio` no conoce el local y la pantalla no puede pasar a 04.

@@ -31,9 +31,11 @@ El código se organiza por pantalla o funcionalidad, no por tipo de archivo. La 
 - Proyecto Android base con Compose y Material 3.
 - Estructura de carpetas por funcionalidad.
 - Tema de la identidad de marca con la estética de cristal: colores de marca y de interfaz, modo claro sin color dinámico, y los componentes `TarjetaCristal`, `BotonCristal` (en `BotonAmarillo.kt`) y `BotonVolver` en `ui/component/`.
+- Fondos y mascota como en el Figma: la app se dibuja de borde a borde y cada pantalla se aparta de las barras del sistema una sola vez, así que el fondo no deja huecos en ningún móvil. `FondoGrafiti` pinta el fondo, y `PantallaAlta` monta el esquema del alta (fondo, cabecera con la mascota y `HojaCristal`). El fondo y las 18 mascotas, ya sin el fondo verde, están en `res/drawable-nodpi/`.
 - Tipografía de la marca: DynaPuff para los títulos y Nunito para el resto, aplicadas en `ui/theme/Type.kt`.
 - Permiso de Internet en el manifiesto. Dependencias añadidas: Coil, Navigation Compose, kotlinx.serialization, Hilt y Retrofit con Gson.
 - Pantalla 02M · Alta manual (`feature/altamanual`): formulario con las validaciones del contrato y sus errores por campo, que da de alta el local y lleva a 03 · Análisis.
+- Pantalla 03 · Análisis (`feature/analisis`): sigue el análisis cada pocos segundos con sus cinco pasos, la barra de progreso y el tiempo restante, lo cancela con el modal M03 y, si falla, ofrece reintentar o seguir a mano. Al terminar lleva a 04. Usa `GET /analisis/{id}` y `POST /analisis/{id}/cancelar`.
 - Pantalla 02 · Empezamos (`feature/empezamos`) con la API de Society: busca con `/places/search`, carga más páginas con «Ver más resultados», muestra la foto de cada local con su autor y, con el modal M02, da de alta el local y lleva a 03 · Análisis.
 - Capa de red con Retrofit, Gson y Hilt: `SocietyApi`, con un DataSource y un repositorio que llaman a `GET /salud` al arrancar y escriben el resultado en el log. La URL de la API sale de `API_BASE`.
 - `AuthInterceptor` (`core/network/`): añade el token a cada petición, salvo las de `/auth/`, y ante un 401 renueva la sesión una vez con `/auth/refresco`.
@@ -60,4 +62,8 @@ Commits, ramas y estilo de documentación siguen la [guía de estilo](https://gi
 
 ## Licencia
 
-Pendiente de definir. Hasta entonces, todos los derechos reservados.
+Copyright (C) 2026 Juanma Fernández, Víctor Pagola y Pablo Jiménez.
+
+Todos los derechos reservados. La app se publica solo para consulta; no se puede copiar, modificar ni reutilizar sin autorización por escrito de los tres autores. Ver [LICENSE](LICENSE) y la decisión [0009](https://github.com/Ju4nmaFd3z/Society/blob/main/docs/decisiones/0009-licencia-de-los-repositorios.md).
+
+Las fuentes que lleva la app tienen su propia licencia: ver [Licencias de terceros](docs/licencias-de-terceros.md).

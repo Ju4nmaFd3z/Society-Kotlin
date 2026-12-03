@@ -1,5 +1,6 @@
 package com.alanturing.society.feature.empezamos.ui
 
+import com.alanturing.society.ui.component.PantallaAlta
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -52,12 +53,19 @@ fun EmpezamosScreen(
 ) {
     var texto by rememberSaveable { mutableStateOf("") }
 
-    Column(modifier = modifier.fillMaxSize()) {
+    // Esquema del alta: fondo, cabecera con la mascota de la lupa y la hoja de cristal
+    PantallaAlta(
+        titulo = stringResource(R.string.empezamos_titulo),
+        tituloAzul = stringResource(R.string.alta_tu_local),
+        mascota = R.drawable.mascota_lupa,
+        onVolver = null, // TODO: «Atrás» del Figma, cuando la navegación lo tenga
+        modifier = modifier
+    ) {
         BuscadorLocales(
             texto = texto,
             cambioTexto = { texto = it },
             buscar = onBuscar,
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.fillMaxWidth()
         )
 
         TextButton(

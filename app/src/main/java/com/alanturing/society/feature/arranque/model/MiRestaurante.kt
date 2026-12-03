@@ -7,5 +7,6 @@ enum class AltaEstado { SIN_LOCAL, CREADO, ANALIZANDO, PENDIENTE_CONFIRMAR, COMP
 data class MiRestaurante(
     val altaEstado: AltaEstado,
     val restauranteId: String?,     // null si SIN_LOCAL
-    val analisisEnCursoId: String?  // solo con ANALIZANDO
+    val analisisEnCursoId: String?, // solo con ANALIZANDO
+    val restauranteNombre: String? = null // para el texto de S03
 )

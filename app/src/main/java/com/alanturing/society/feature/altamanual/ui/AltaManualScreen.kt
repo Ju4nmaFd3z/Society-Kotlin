@@ -1,5 +1,10 @@
 package com.alanturing.society.feature.altamanual.ui
 
+import com.alanturing.society.ui.component.FondoGrafiti
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -7,7 +12,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -59,109 +64,113 @@ fun AltaManualScreen(
     val errores = estado.errors
     val activo = !estado.saving // mientras se guarda no se puede tocar nada
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .imePadding() // que el teclado no tape el campo en el que se escribe
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(16.dp)
+    // Fondo de grafiti de borde a borde, con el formulario encima (sin hoja, como en el Figma)
+    FondoGrafiti(modifier = modifier) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                // Se aparta de las barras del sistema y, si está abierto, del teclado
+                .windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.ime))
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            BotonVolver(onClick = onVolver)
-            Text(stringResource(R.string.altamanual_titulo), style = MaterialTheme.typography.titleLarge)
-        }
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                BotonVolver(onClick = onVolver)
+                Text(stringResource(R.string.altamanual_titulo), style = MaterialTheme.typography.titleLarge)
+            }
 
-        CampoTexto(
-            valor = form.name,
-            onCambio = onNameChange,
-            etiqueta = R.string.altamanual_nombre,
-            error = errores.name,
-            activo = activo,
-            mayusculas = KeyboardCapitalization.Words
-        )
-
-        Text(stringResource(R.string.altamanual_tipo), style = MaterialTheme.typography.bodyMedium)
-        SelectorTipo(seleccionado = form.type, onCambio = onTypeChange, activo = activo)
-        errores.type?.let { TextoError(stringResource(R.string.altamanual_error_tipo)) }
-
-        CampoTexto(
-            valor = form.address,
-            onCambio = onAddressChange,
-            etiqueta = R.string.altamanual_direccion,
-            error = errores.address,
-            activo = activo,
-            mayusculas = KeyboardCapitalization.Sentences
-        )
-
-        CampoTexto(
-            valor = form.town,
-            onCambio = onTownChange,
-            etiqueta = R.string.altamanual_municipio,
-            error = errores.town,
-            activo = activo,
-            mayusculas = KeyboardCapitalization.Words
-        )
-
-        CampoTexto(
-            valor = form.web,
-            onCambio = onWebChange,
-            etiqueta = R.string.altamanual_web,
-            error = errores.web,
-            activo = activo,
-            teclado = KeyboardType.Uri,
-            placeholder = "https://"
-        )
-
-        CampoTexto(
-            valor = form.instagram,
-            onCambio = onInstagramChange,
-            etiqueta = R.string.altamanual_instagram,
-            error = errores.instagram,
-            activo = activo,
-            ultimo = true
-        )
-
-        // Toda la fila se puede tocar, no solo el cuadradito
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.toggleable(
-                value = form.isManager,
-                enabled = activo,
-                role = Role.Checkbox,
-                onValueChange = onManagerChange
+            CampoTexto(
+                valor = form.name,
+                onCambio = onNameChange,
+                etiqueta = R.string.altamanual_nombre,
+                error = errores.name,
+                activo = activo,
+                mayusculas = KeyboardCapitalization.Words
             )
-        ) {
-            Checkbox(checked = form.isManager, onCheckedChange = null)
-            Text(stringResource(R.string.altamanual_gestor))
-        }
-        errores.isManager?.let { TextoError(stringResource(R.string.altamanual_error_gestor)) }
 
-        estado.saveError?.let { error ->
-            TextoError(
-                stringResource(
-                    when (error) {
-                        SaveError.DUPLICATE -> R.string.altamanual_error_duplicado
-                        SaveError.INVALID -> R.string.altamanual_error_invalido
-                        SaveError.SERVER -> R.string.altamanual_error_servidor
-                    }
+            Text(stringResource(R.string.altamanual_tipo), style = MaterialTheme.typography.bodyMedium)
+            SelectorTipo(seleccionado = form.type, onCambio = onTypeChange, activo = activo)
+            errores.type?.let { TextoError(stringResource(R.string.altamanual_error_tipo)) }
+
+            CampoTexto(
+                valor = form.address,
+                onCambio = onAddressChange,
+                etiqueta = R.string.altamanual_direccion,
+                error = errores.address,
+                activo = activo,
+                mayusculas = KeyboardCapitalization.Sentences
+            )
+
+            CampoTexto(
+                valor = form.town,
+                onCambio = onTownChange,
+                etiqueta = R.string.altamanual_municipio,
+                error = errores.town,
+                activo = activo,
+                mayusculas = KeyboardCapitalization.Words
+            )
+
+            CampoTexto(
+                valor = form.web,
+                onCambio = onWebChange,
+                etiqueta = R.string.altamanual_web,
+                error = errores.web,
+                activo = activo,
+                teclado = KeyboardType.Uri,
+                placeholder = "https://"
+            )
+
+            CampoTexto(
+                valor = form.instagram,
+                onCambio = onInstagramChange,
+                etiqueta = R.string.altamanual_instagram,
+                error = errores.instagram,
+                activo = activo,
+                ultimo = true
+            )
+
+            // Toda la fila se puede tocar, no solo el cuadradito
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.toggleable(
+                    value = form.isManager,
+                    enabled = activo,
+                    role = Role.Checkbox,
+                    onValueChange = onManagerChange
                 )
-            )
-        }
+            ) {
+                Checkbox(checked = form.isManager, onCheckedChange = null)
+                Text(stringResource(R.string.altamanual_gestor))
+            }
+            errores.isManager?.let { TextoError(stringResource(R.string.altamanual_error_gestor)) }
 
-        // Tras un error el mismo botón sirve para reintentar
-        Button(
-            onClick = onGuardar,
-            enabled = activo,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            if (estado.saving) {
-                CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
-            } else {
-                Text(stringResource(R.string.altamanual_guardar))
+            estado.saveError?.let { error ->
+                TextoError(
+                    stringResource(
+                        when (error) {
+                            SaveError.DUPLICATE -> R.string.altamanual_error_duplicado
+                            SaveError.INVALID -> R.string.altamanual_error_invalido
+                            SaveError.SERVER -> R.string.altamanual_error_servidor
+                        }
+                    )
+                )
+            }
+
+            // Tras un error el mismo botón sirve para reintentar
+            Button(
+                onClick = onGuardar,
+                enabled = activo,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                if (estado.saving) {
+                    CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+                } else {
+                    Text(stringResource(R.string.altamanual_guardar))
+                }
             }
         }
     }

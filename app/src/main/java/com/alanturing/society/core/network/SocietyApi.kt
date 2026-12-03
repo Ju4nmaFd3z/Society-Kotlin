@@ -1,6 +1,7 @@
 package com.alanturing.society.core.network
 
 import com.alanturing.society.feature.acceso.data.remote.SocietyAuthApi
+import com.alanturing.society.feature.analisis.data.remote.AnalisisResponse
 import com.alanturing.society.feature.empezamos.data.remote.PhotoResponse
 import com.alanturing.society.feature.empezamos.data.remote.SearchResponse
 import retrofit2.Response
@@ -35,6 +36,14 @@ interface SocietyApi : SocietyAuthApi {
     @POST("restaurantes/{id}/analisis")
     suspend fun lanzarAnalisis(@Path("id") restauranteId: String): Response<AnalisisLanzadoResponse>
 
+    // Estado, pasos y tiempo restante del análisis. S03 la llama cada pocos segundos
+    @GET("analisis/{id}")
+    suspend fun obtenerAnalisis(@Path("id") analisisId: String): Response<AnalisisResponse>
+
+    // Modal M03: cancela el análisis y lo devuelve ya CANCELADO
+    @POST("analisis/{id}/cancelar")
+    suspend fun cancelarAnalisis(@Path("id") analisisId: String): Response<AnalisisResponse>
+
     // Busca locales por texto. Sin pageToken pide la primera página; con él, la siguiente.
     // Si pageToken es null, Retrofit no lo añade a la URL
     @GET("places/search")
@@ -59,7 +68,8 @@ data class MiRestauranteResponse(
     val analisisEnCursoId: String?
 )
 
-data class RestauranteResumen(val id: String?)
+// POST /restaurantes solo usa el id; GET /restaurantes/mio también el nombre, para S03
+data class RestauranteResumen(val id: String?, val nombre: String?)
 
 // Cuerpo de POST /restaurantes para el alta desde Google (AltaGooglePeticion del contrato).
 // declaraGestor es la casilla «Soy propietario o gestor»: la API solo acepta true

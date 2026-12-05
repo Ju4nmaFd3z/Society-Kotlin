@@ -27,7 +27,7 @@ Todas las rutas están en `navigation/Rutas.kt`, una por pantalla, con los datos
 | `EmpezamosRoute` | 02 Busca tu local | `empezamos` | Nada | Es mi local → M02 → 03 · Añádelo a mano → 02M · Sesión caducada → 01A |
 | `AltaManualRoute` | 02M Alta manual | `altamanual` | Nada | Guardar y analizar → 03 · Atrás → 02 · Sesión caducada → 01A |
 | `AnalisisRoute` | 03 Análisis | `analisis` | `analisisId` | Termina → 04 · Seguir a mano → 04 · Atrás → M03 → 02 · Sesión caducada → 01A |
-| `AsiTeVeInternetRoute` | 04 Así te ve internet | `asiteveinternet` | `restauranteId`, `modoEdicion` | Todo correcto, seguir → 05 |
+| `AsiTeVeInternetRoute` | 04 Así te ve internet | `asiteveinternet` | `restauranteId`, `modoEdicion` | Todo correcto, seguir → 05, o atrás en modo edición · Lápiz → M04 · Sesión caducada → 01A |
 | `HomeRoute` | 05 Home | `home` | Nada | 06, 11, 09, 12, 15 y 13 |
 | `CrearContenidoGraph` | Grafo de 06 a 08 | `crearcontenidograph` | `campanaId`, opcional | Empieza en 06 |
 | `CrearContenidoRoute` | 06 Crear contenido | `crearcontenidograph` | Nada | Siguiente → 07 |
@@ -49,7 +49,7 @@ Cada pantalla sigue el mismo patrón, dentro de su carpeta de `feature/`:
 
 Los pasos de 06 a 08 van dentro del grafo anidado `CrearContenidoGraph` (`crearcontenidograph/CrearContenidoNavigation.kt`), para que más adelante compartan un ViewModel con el borrador de la pieza.
 
-Lo simulado está marcado con un TODO en el código. Los IDs que todavía no devuelve la API se pasan inventados (`restaurante_demo`, `pieza_demo`, `oportunidad_demo` y `campana_demo`). También falta vaciar la pila al terminar el alta y al cerrar sesión.
+Lo simulado está marcado con un TODO en el código. Los IDs que todavía no devuelve la API se pasan inventados (`restaurante_demo`, `pieza_demo`, `oportunidad_demo` y `campana_demo`). También falta vaciar la pila al cerrar sesión.
 
 ## 02. Empezamos
 
@@ -114,3 +114,28 @@ Carpeta: `feature/analisis/`, dentro de `app/src/main/java/com/alanturing/societ
 La pantalla solo recibe el `analisisId`. El id y el nombre del local los saca de `GET /restaurantes/mio`, con `RestauranteRepository`: el id hace falta para reintentar y para ir a 04.
 
 Estado: funcional con la API de Society (`GET /analisis/{id}` y `POST /analisis/{id}/cancelar`). Con el alta real de 02 y 02M, el análisis se sigue desde el alta hasta 04.
+
+## 04. Así te ve internet
+
+Especificación: [04. Así te ve internet](https://github.com/Ju4nmaFd3z/Society/blob/main/docs/diseno/pantallas/04-asi-te-ve-internet.md).
+
+Carpeta: `feature/asiteveinternet/`, dentro de `app/src/main/java/com/alanturing/society/`.
+
+| Archivo | Función |
+| --- | --- |
+| `AsiTeVeInternetNavigation.kt` | El destino de la ruta `AsiTeVeInternetRoute(restauranteId, modoEdicion)`. Navega a 05, atrás o 01A cuando el ViewModel lo pide. |
+| `ui/AsiTeVeInternetScreen.kt` | La pantalla en Compose, como en el Figma: `PantallaAlta` sin mascota y, en la hoja, cinco tarjetas blancas (Tu local, Valoración, Cómo hablas, Tus colores y letras, Dónde te encuentran) con la etiqueta de origen de cada bloque (Google, Tu web, IA o Tú) y el lápiz en las que se pueden cambiar. Abajo, fijo, «Todo correcto, seguir». |
+| `ui/AsiTeVeInternetViewModel.kt` | Pide la ficha y la valoración a la vez con `async`, guarda los cambios de M04 con `PATCH /restaurantes/{id}/ficha` mandando solo lo que cambia y la `version`, y confirma con `confirmada: true`. Ante un 409 vuelve a cargar la ficha y avisa. |
+| `ui/AsiTeVeInternetUiState.kt` | El estado de la pantalla: cargando, con datos o error; la valoración; el bloque abierto en M04; y cómo van el guardado y la confirmación. |
+| `ui/EdicionFicha.kt` | Las reglas de M04, las mismas que comprueba la API: nombre de 2 a 80 caracteres, textos de hasta 200 y de 1 a 5 tonos sin repetir, de hasta 30 caracteres. Con tests en `EdicionFichaTest`. |
+| `ui/component/EditarFichaDialog.kt` | El modal M04: los dos campos del bloque, sus errores mientras se escribe y el error de la API si no acepta el cambio. |
+| `data/remote/FichaApiModels.kt` | Las respuestas `Ficha` y `ResumenGoogle` del contrato, el cuerpo `CambioFichaPeticion` y su paso al modelo, que descarta lo que no entiende. Con tests en `FichaApiModelsTest`. |
+| `data/remote/FichaDataSource.kt` y `FichaRemoteDataSource.kt` | Llaman a la API y traducen la respuesta: ficha, no encontrada, conflicto, cambio no válido, sesión caducada o error. |
+| `data/repository/FichaRepository.kt` y `FichaRepositoryImpl.kt` | Lo que usa el ViewModel para leer, cambiar y confirmar la ficha. |
+| `model/Ficha.kt` | La ficha, sus colores, tipografías y canales, y la valoración de Google, tal como los usa la interfaz. |
+
+Se editan dos bloques: «Tu local» (nombre y descripción) y «Cómo hablas» (tonos y frase de ejemplo). «Tus colores y letras» no lleva lápiz porque la API todavía no admite cambiarlos. «Conectar Instagram» se ve, pero desactivado hasta el sprint 7. Si el local se dio de alta a mano, la tarjeta de valoración avisa de que sin ficha de Google no hay reseñas.
+
+Al confirmar durante el alta se va a 05 y se vacía la pila. Desde 13 · Perfil, en modo edición, se vuelve atrás. Perfil todavía pasa un `restauranteId` inventado (SOCIETY-96), así que de momento ese camino muestra el error de ficha no encontrada.
+
+Estado: funcional con la API de Society (`GET` y `PATCH /restaurantes/{id}/ficha` y `GET /restaurantes/{id}/resumen-google`). Con el alta real, la ficha se revisa, se edita y se confirma hasta 05.

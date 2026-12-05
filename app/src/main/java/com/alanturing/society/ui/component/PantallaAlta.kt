@@ -50,7 +50,7 @@ import com.alanturing.society.ui.theme.TintaInterfaz
  *
  * @param titulo      primera línea del título, en negro («Busca», «Estudiando»...)
  * @param tituloAzul  segunda línea, en azul («tu local»)
- * @param mascota     imagen de la mascota de la cabecera (R.drawable.mascota_...)
+ * @param mascota     imagen de la mascota de la cabecera (R.drawable.mascota_...); null si no lleva, como 04
  * @param onVolver    qué hace «Atrás»; null si la pantalla no lo tiene
  * @param contenido   lo que va dentro de la hoja, colocado en columna
  */
@@ -58,7 +58,7 @@ import com.alanturing.society.ui.theme.TintaInterfaz
 fun PantallaAlta(
     titulo: String,
     tituloAzul: String,
-    @DrawableRes mascota: Int,
+    @DrawableRes mascota: Int?,
     onVolver: (() -> Unit)?,
     modifier: Modifier = Modifier,
     contenido: @Composable ColumnScope.() -> Unit
@@ -86,7 +86,7 @@ fun PantallaAlta(
 private fun CabeceraAlta(
     titulo: String,
     tituloAzul: String,
-    @DrawableRes mascota: Int,
+    @DrawableRes mascota: Int?,
     onVolver: (() -> Unit)?
 ) {
     Row(
@@ -117,12 +117,14 @@ private fun CabeceraAlta(
                 )
             )
         }
-        Image(
-            painter = painterResource(mascota),
-            contentDescription = null,
-            modifier = Modifier.size(width = 100.dp, height = 134.dp),
-            contentScale = ContentScale.Fit
-        )
+        if (mascota != null) {
+            Image(
+                painter = painterResource(mascota),
+                contentDescription = null,
+                modifier = Modifier.size(width = 100.dp, height = 134.dp),
+                contentScale = ContentScale.Fit
+            )
+        }
     }
 }
 

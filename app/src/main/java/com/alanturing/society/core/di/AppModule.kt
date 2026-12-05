@@ -27,6 +27,10 @@ import com.alanturing.society.feature.analisis.data.remote.AnalisisDataSource
 import com.alanturing.society.feature.analisis.data.remote.AnalisisRemoteDataSource
 import com.alanturing.society.feature.analisis.data.repository.AnalisisRepository
 import com.alanturing.society.feature.analisis.data.repository.AnalisisRepositoryImpl
+import com.alanturing.society.feature.asiteveinternet.data.remote.FichaDataSource
+import com.alanturing.society.feature.asiteveinternet.data.remote.FichaRemoteDataSource
+import com.alanturing.society.feature.asiteveinternet.data.repository.FichaRepository
+import com.alanturing.society.feature.asiteveinternet.data.repository.FichaRepositoryImpl
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -77,4 +81,13 @@ interface AppModule {
     @Binds
     @Singleton
     fun bindsAnalisisRepository(repo: AnalisisRepositoryImpl): AnalisisRepository
+
+    // GET y PATCH /restaurantes/{id}/ficha y /resumen-google (SOCIETY-74)
+    @Binds
+    @Singleton
+    fun bindsFichaDataSource(ds: FichaRemoteDataSource): FichaDataSource
+
+    @Binds
+    @Singleton
+    fun bindsFichaRepository(repo: FichaRepositoryImpl): FichaRepository
 }

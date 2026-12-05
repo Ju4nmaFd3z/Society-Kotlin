@@ -99,4 +99,70 @@
     <string name="m03_confirmar">Sí, cancelar</string>
     <string name="m03_seguir">Seguir analizando</string>
     <string name="m03_error">No se ha podido cancelar. Revisa tu conexión e inténtalo de nuevo.</string>
+
+    <!-- Pantalla 04 · Así te ve internet -->
+    <string name="ficha_titulo">Así te ve</string>
+    <string name="ficha_titulo_azul">internet</string>
+    <string name="ficha_texto">Si algo no está bien, toca el lápiz y cámbialo.</string>
+    <string name="ficha_tu_local">Tu local</string>
+    <string name="ficha_valoracion">Valoración</string>
+    <string name="ficha_como_hablas">Cómo hablas</string>
+    <string name="ficha_colores_letras">Tus colores y letras</string>
+    <string name="ficha_donde_te_encuentran">Dónde te encuentran</string>
+    <string name="ficha_editar">Editar</string>
+    <string name="ficha_sin_descripcion">Todavía no hay descripción. Toca el lápiz para escribirla.</string>
+    <string name="ficha_google_en_vivo">Google Maps · en vivo</string>
+    <plurals name="ficha_resenas">
+        <item quantity="one">%d reseña en Google Maps</item>
+        <item quantity="other">%d reseñas en Google Maps</item>
+    </plurals>
+    <string name="ficha_sin_google_manual">Diste de alta tu local a mano: sin ficha de Google no hay valoración ni reseñas.</string>
+    <string name="ficha_sin_google">La valoración de Google no está disponible ahora.</string>
+    <string name="ficha_sin_tonos">Todavía no hay tonos. Toca el lápiz para elegirlos.</string>
+    <string name="ficha_frase_ejemplo">Frase de ejemplo</string>
+    <string name="ficha_frase_entre_comillas">«%1$s»</string>
+    <string name="ficha_sin_colores">No hemos encontrado colores ni letras en tu web.</string>
+    <string name="ficha_tipografia_titulos">Títulos</string>
+    <string name="ficha_tipografia_texto">Texto</string>
+    <string name="ficha_coincidencia_alta">coincidencia alta</string>
+    <string name="ficha_coincidencia_media">coincidencia media</string>
+    <string name="ficha_coincidencia_baja">coincidencia baja</string>
+    <string name="ficha_sin_canales">No hemos encontrado tu web ni tus redes.</string>
+    <string name="ficha_sin_conectar">Sin conectar</string>
+    <string name="ficha_conectar_instagram">Conectar Instagram</string>
+    <string name="ficha_seguir">Todo correcto, seguir</string>
+    <string name="ficha_origen_google">Google</string>
+    <string name="ficha_origen_web">Tu web</string>
+    <string name="ficha_origen_web_minuscula">tu web</string>
+    <string name="ficha_origen_instagram">Instagram</string>
+    <string name="ficha_origen_ia">IA</string>
+    <string name="ficha_origen_usuario">Tú</string>
+    <string name="ficha_origen_usuario_minuscula">tú</string>
+    <string name="ficha_y">%1$s y %2$s</string>
+    <string name="ficha_error_cargar">No se ha podido cargar la ficha. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="ficha_error_no_encontrado">No encontramos la ficha de este local.</string>
+    <string name="ficha_reintentar">Reintentar</string>
+    <string name="ficha_aviso_conflicto">La ficha ha cambiado mientras la editabas. La hemos vuelto a cargar: revísala y vuelve a probar.</string>
+    <string name="ficha_error_sin_tonos">Elige al menos un tono antes de seguir.</string>
+    <string name="ficha_error_conflicto">No se ha podido confirmar: la ficha ha cambiado o el análisis aún no ha terminado. Revísala y vuelve a probar.</string>
+    <string name="ficha_error_conexion">No se ha podido guardar. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="ficha_error_invalido">La API no acepta este cambio.</string>
+
+    <!-- Modal M04 · Edición de un campo -->
+    <string name="m04_titulo_tu_local">Tu local</string>
+    <string name="m04_titulo_como_hablas">Cómo hablas</string>
+    <string name="m04_nombre">Nombre</string>
+    <string name="m04_descripcion">Descripción corta</string>
+    <string name="m04_tonos">Tonos</string>
+    <string name="m04_tonos_ayuda">Sepáralos con comas, de 1 a 5. Por ejemplo: Cercano, Tradicional, Apetitoso</string>
+    <string name="m04_frase">Frase de ejemplo</string>
+    <string name="m04_guardar">Guardar</string>
+    <string name="m04_cancelar">Cancelar</string>
+    <string name="m04_error_nombre">El nombre debe tener entre 2 y 80 caracteres</string>
+    <string name="m04_error_vacio">No puede quedar vacío</string>
+    <string name="m04_error_largo">Como mucho 200 caracteres</string>
+    <string name="m04_error_tonos_vacios">Escribe al menos un tono</string>
+    <string name="m04_error_tonos_demasiados">Como mucho 5 tonos</string>
+    <string name="m04_error_tono_largo">Cada tono, como mucho 30 caracteres</string>
+    <string name="m04_error_tonos_repetidos">No repitas tonos</string>
 </resources>

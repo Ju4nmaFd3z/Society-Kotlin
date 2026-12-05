@@ -100,8 +100,19 @@ fun SocietyNavHost(
             }
         )
 
-        asiTeVeInternetDestination (
-            onConfirmar = { navController.navigateToHome() } // TODO: vaciar la pila del alta, o volver a Perfil si viene en modo edición
+        // Al confirmar la ficha termina el alta: se vacía la pila para que «atrás» no vuelva a 04
+        asiTeVeInternetDestination(
+            onTerminado = {
+                navController.navigate(HomeRoute) {
+                    popUpTo(navController.graph.id) { inclusive = true }
+                }
+            },
+            onVolver = { navController.popBackStack() },
+            onSesionCaducada = {
+                navController.navigate(AccesoRoute) {
+                    popUpTo(navController.graph.id) { inclusive = true }
+                }
+            }
         )
 
         homeDestination(

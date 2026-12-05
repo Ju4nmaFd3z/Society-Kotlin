@@ -2,11 +2,15 @@ package com.alanturing.society.core.network
 
 import com.alanturing.society.feature.acceso.data.remote.SocietyAuthApi
 import com.alanturing.society.feature.analisis.data.remote.AnalisisResponse
+import com.alanturing.society.feature.asiteveinternet.data.remote.CambioFichaRequest
+import com.alanturing.society.feature.asiteveinternet.data.remote.FichaResponse
+import com.alanturing.society.feature.asiteveinternet.data.remote.ResumenGoogleResponse
 import com.alanturing.society.feature.empezamos.data.remote.PhotoResponse
 import com.alanturing.society.feature.empezamos.data.remote.SearchResponse
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.Query
@@ -43,6 +47,21 @@ interface SocietyApi : SocietyAuthApi {
     // Modal M03: cancela el análisis y lo devuelve ya CANCELADO
     @POST("analisis/{id}/cancelar")
     suspend fun cancelarAnalisis(@Path("id") analisisId: String): Response<AnalisisResponse>
+
+    // S04: la ficha del local, con el origen de cada campo y su versión
+    @GET("restaurantes/{id}/ficha")
+    suspend fun obtenerFicha(@Path("id") restauranteId: String): Response<FichaResponse>
+
+    // M04 y «Todo correcto, seguir»: cambia campos o confirma. 409 si otro cambio llegó antes
+    @PATCH("restaurantes/{id}/ficha")
+    suspend fun cambiarFicha(
+        @Path("id") restauranteId: String,
+        @Body body: CambioFichaRequest
+    ): Response<FichaResponse>
+
+    // Valoración y reseñas de Google Maps en vivo. disponible = false si el alta fue a mano
+    @GET("restaurantes/{id}/resumen-google")
+    suspend fun resumenGoogle(@Path("id") restauranteId: String): Response<ResumenGoogleResponse>
 
     // Busca locales por texto. Sin pageToken pide la primera página; con él, la siguiente.
     // Si pageToken es null, Retrofit no lo añade a la URL

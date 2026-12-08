@@ -9,6 +9,7 @@ import dagger.hilt.components.SingletonComponent
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import javax.inject.Named
 import javax.inject.Singleton
 
 @Module
@@ -25,6 +26,12 @@ object NetworkModule {
         OkHttpClient.Builder()
             .addInterceptor(authInterceptor)
             .build()
+
+    // Cliente sin AuthInterceptor para subir a las URL firmadas: el Bearer no sale de nuestra API
+    @Provides
+    @Singleton
+    @Named("subida")
+    fun provideClienteSubida(): OkHttpClient = OkHttpClient.Builder().build()
 
     // Construye Retrofit una sola vez para toda la app, con la URL de API_BASE y el cliente anterior
     @Provides

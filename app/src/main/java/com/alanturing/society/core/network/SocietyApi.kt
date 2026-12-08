@@ -5,6 +5,10 @@ import com.alanturing.society.feature.analisis.data.remote.AnalisisResponse
 import com.alanturing.society.feature.asiteveinternet.data.remote.CambioFichaRequest
 import com.alanturing.society.feature.asiteveinternet.data.remote.FichaResponse
 import com.alanturing.society.feature.asiteveinternet.data.remote.ResumenGoogleResponse
+import com.alanturing.society.feature.crearcontenidograph.data.remote.ReferenciaRequest
+import com.alanturing.society.feature.crearcontenidograph.data.remote.ReferenciaResponse
+import com.alanturing.society.feature.crearcontenidograph.data.remote.SubidaRequest
+import com.alanturing.society.feature.crearcontenidograph.data.remote.SubidaResponse
 import com.alanturing.society.feature.empezamos.data.remote.PhotoResponse
 import com.alanturing.society.feature.empezamos.data.remote.SearchResponse
 import retrofit2.Response
@@ -62,6 +66,17 @@ interface SocietyApi : SocietyAuthApi {
     // Valoración y reseñas de Google Maps en vivo. disponible = false si el alta fue a mano
     @GET("restaurantes/{id}/resumen-google")
     suspend fun resumenGoogle(@Path("id") restauranteId: String): Response<ResumenGoogleResponse>
+
+    // S07: catálogo de referencias y las subidas por el usuario (SOCIETY-77)
+    @GET("referencias-esteticas")
+    suspend fun referenciasEsteticas(): Response<List<ReferenciaResponse>>
+
+    // URL firmada para subir un archivo con el cliente "subida"
+    @POST("recursos/subida")
+    suspend fun pedirSubida(@Body body: SubidaRequest): Response<SubidaResponse>
+
+    @POST("referencias-esteticas")
+    suspend fun crearReferencia(@Body body: ReferenciaRequest): Response<ReferenciaResponse>
 
     // Busca locales por texto. Sin pageToken pide la primera página; con él, la siguiente.
     // Si pageToken es null, Retrofit no lo añade a la URL

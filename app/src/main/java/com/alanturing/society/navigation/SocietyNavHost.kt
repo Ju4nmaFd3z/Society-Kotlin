@@ -117,11 +117,16 @@ fun SocietyNavHost(
 
         homeDestination(
             onCrearContenido = { navController.navigateToCrearContenido() },
-            onOportunidad = { navController.navigateToCampanaPropuesta("oportunidad_demo") }, // TODO: oportunidadId de la tarjeta tocada
-            onPieza = { navController.navigateToContenidoCreado("pieza_demo") }, // TODO: piezaId de la pieza tocada
+            onOportunidad = { oportunidadId -> navController.navigateToCampanaPropuesta(oportunidadId) },
+            onPieza = { piezaId -> navController.navigateToContenidoCreado(piezaId) },
             onCampanaMedida = { navController.navigateToCampanaMedida() },
             onCalendario = { navController.navigateToCalendario() },
             onPerfil = { navController.navigateToPerfil() },
+            onSesionCaducada = {
+                navController.navigate(AccesoRoute) {
+                    popUpTo(navController.graph.id) { inclusive = true }
+                }
+            }
         )
 
         crearContenidoGraph(

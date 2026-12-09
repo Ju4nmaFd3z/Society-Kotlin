@@ -30,8 +30,8 @@ Todas las rutas están en `navigation/Rutas.kt`, una por pantalla, con los datos
 | `AsiTeVeInternetRoute` | 04 Así te ve internet | `asiteveinternet` | `restauranteId`, `modoEdicion` | Todo correcto, seguir → 05, o atrás en modo edición · Lápiz → M04 · Sesión caducada → 01A |
 | `HomeRoute` | 05 Home | `home` | Nada | Oportunidad → 11 · Pieza → 09 · + y Crear contenido → 06 · Campaña a tu medida → 12 · Calendario → 15 · Perfil → 13 · Sesión caducada → 01A |
 | `CrearContenidoGraph` | Grafo de 06 a 08 | `crearcontenidograph` | `campanaId`, opcional | Empieza en 06 |
-| `CrearContenidoRoute` | 06 Crear contenido | `crearcontenidograph` | Nada | Siguiente → 07 |
-| `EleccionEstiloRoute` | 07 Elección de estilo | `crearcontenidograph` | Nada | Siguiente → 08 |
+| `CrearContenidoRoute` | 06 Crear contenido | `crearcontenidograph` | Nada, usa el borrador del grafo | Siguiente: estética → 07 (si el borrador es válido) · Atrás → sale del grafo |
+| `EleccionEstiloRoute` | 07 Elección de estilo | `crearcontenidograph` | Nada, usa el borrador del grafo | Siguiente: local → 08 (con una referencia elegida) · Atrás → 06 · Sesión caducada → 01A |
 | `FotosLocalRoute` | 08 Fotos del local | `crearcontenidograph` | Nada | Generar contenido → 09 |
 | `ContenidoCreadoRoute` | 09 Contenido creado | `contenidocreado` | `piezaId` | Descripción y hashtags → 09P |
 | `PublicarContenidoRoute` | 09P Publicar contenido | `publicarcontenido` | `piezaId` | Publicar en Instagram → 05 |
@@ -47,7 +47,7 @@ Cada pantalla sigue el mismo patrón, dentro de su carpeta de `feature/`:
 - `XNavigation.kt`: `navigateToX()`, que navega a la ruta con sus datos, y `xDestination()`, que saca los datos de la ruta con `toRoute()` y muestra la pantalla. La pantalla no conoce el `navController`: solo avisa de que se ha pulsado un botón y es `SocietyNavHost` quien decide a dónde va.
 - `ui/XScreen.kt`: la pantalla. Salvo 02, de momento es provisional: el título, los datos que recibe y los botones que llevan a la siguiente.
 
-Los pasos de 06 a 08 van dentro del grafo anidado `CrearContenidoGraph` (`crearcontenidograph/CrearContenidoNavigation.kt`), para que más adelante compartan un ViewModel con el borrador de la pieza.
+Los pasos de 06 a 08 van dentro del grafo anidado `CrearContenidoGraph` (`crearcontenidograph/CrearContenidoNavigation.kt`) y comparten `CrearContenidoViewModel`, que se pide a la entrada del grafo con `hiltViewModel(navController.getBackStackEntry<CrearContenidoGraph>())`. Guarda el borrador de la pieza (formato, idea, tipo, condiciones y la referencia de 07) hasta 08 y se pierde al salir del grafo. 06 no llama a la API; 07 pide el catálogo de referencias con `RecursoFakeDataSource` hasta que `/referencias-esteticas` y `/recursos/subida` estén en la API (SOCIETY-77).
 
 Lo simulado está marcado con un TODO en el código. Los IDs que todavía no devuelve la API se pasan inventados (`restaurante_demo`, `pieza_demo`, `oportunidad_demo` y `campana_demo`). También falta vaciar la pila al cerrar sesión.
 

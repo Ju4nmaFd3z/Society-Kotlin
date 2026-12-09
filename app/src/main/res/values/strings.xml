@@ -238,4 +238,21 @@
     <string name="crear_error_idea_corta">Al menos %1$d caracteres</string>
     <string name="crear_error_tipo">Elige el tipo de publicación</string>
     <string name="crear_error_condiciones">Indica precio o fechas</string>
+    <string name="estetica_sube">Sube tus referencias</string>
+    <string name="estetica_sube_ayuda">JPEG o PNG, hasta 10 MB. Solo sirve de inspiración: nunca se publica.</string>
+    <string name="estetica_subiendo">Subiendo tu referencia…</string>
+    <string name="estetica_titulo_subida">Mi referencia</string>
+    <string name="estetica_local">Estética de tu local</string>
+    <string name="estetica_local_vacia">Tu ficha todavía no tiene colores ni tonos.</string>
+    <string name="estetica_elige">Elige las mejores</string>
+    <string name="estetica_elegida">Elegida</string>
+    <string name="estetica_vacio">Todavía no hay referencias en el catálogo. Sube la tuya.</string>
+    <string name="estetica_siguiente">Siguiente: local</string>
+    <string name="estetica_error_cargar">No se han podido cargar las referencias. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="estetica_reintentar">Reintentar</string>
+    <string name="estetica_aviso_sin_referencia">Elige o sube una referencia</string>
+    <string name="estetica_aviso_formato">Solo se pueden subir imágenes JPEG o PNG</string>
+    <string name="estetica_aviso_tamano">La imagen pesa más de 10 MB</string>
+    <string name="estetica_aviso_subida">No se ha podido subir. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="estetica_aviso_invalida">La API no acepta esta imagen.</string>
 </resources>

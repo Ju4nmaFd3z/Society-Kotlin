@@ -64,8 +64,30 @@ fun NavGraphBuilder.crearContenidoGraph(
                 onSiguiente = viewModel::siguienteDesdeIdea
             )
         }
-        composable<EleccionEstiloRoute> {
-            EleccionEstiloScreen(onSiguiente = onEstiloElegido)
+        composable<EleccionEstiloRoute> { entrada ->
+            val viewModel = viewModelDelGrafo(navController, entrada)
+            val estado by viewModel.estado.collectAsState()
+            val salida by viewModel.salida.collectAsState()
+
+            LaunchedEffect(Unit) { viewModel.entrarEnEstetica() }
+
+            LaunchedEffect(salida) {
+                when (salida) {
+                    SalidaCrear.FOTOS -> onEstiloElegido()
+                    SalidaCrear.ACCESO -> onSesionCaducada()
+                    else -> return@LaunchedEffect
+                }
+                viewModel.navegacionHecha()
+            }
+
+            EleccionEstiloScreen(
+                estado = estado,
+                onVolver = onVolver,
+                onReintentar = viewModel::cargarEstetica,
+                onElegir = viewModel::elegirReferencia,
+                onSubir = viewModel::subirReferencia,
+                onSiguiente = viewModel::siguienteDesdeEstetica
+            )
         }
         composable<FotosLocalRoute> {
             FotosLocalScreen(onGenerar = onGenerar)

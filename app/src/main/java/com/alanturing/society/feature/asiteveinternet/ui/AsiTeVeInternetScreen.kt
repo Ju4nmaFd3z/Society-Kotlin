@@ -47,9 +47,9 @@ import com.alanturing.society.feature.asiteveinternet.model.TipoCanal
 import com.alanturing.society.feature.asiteveinternet.model.Tipografia
 import com.alanturing.society.feature.asiteveinternet.ui.component.EditarFichaDialog
 import com.alanturing.society.ui.component.BotonCristal
+import com.alanturing.society.ui.component.Estrellas
 import com.alanturing.society.ui.component.PantallaAlta
 import com.alanturing.society.ui.theme.Alerta
-import com.alanturing.society.ui.theme.AmarilloInterfaz
 import com.alanturing.society.ui.theme.AzulInterfaz
 import com.alanturing.society.ui.theme.DynaPuff
 import com.alanturing.society.ui.theme.Nunito
@@ -236,22 +236,6 @@ private fun TarjetaValoracion(resumen: ResumenGoogle?, altaManual: Boolean) {
             Text(
                 text = pluralStringResource(R.plurals.ficha_resenas, resumen.numResenas, resumen.numResenas),
                 style = estiloAviso
-            )
-        }
-    }
-}
-
-// Cinco estrellas: llenas hasta la nota redondeada y el resto en gris claro
-@Composable
-private fun Estrellas(valoracion: Double) {
-    val llenas = Math.round(valoracion).toInt()
-    Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-        for (i in 1..5) {
-            Icon(
-                painter = painterResource(R.drawable.ic_estrella),
-                contentDescription = null,
-                tint = if (i <= llenas) AmarilloInterfaz else TintaInterfaz.copy(alpha = 0.15f),
-                modifier = Modifier.size(20.dp)
             )
         }
     }

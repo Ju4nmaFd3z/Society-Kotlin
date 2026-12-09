@@ -28,7 +28,7 @@ Todas las rutas están en `navigation/Rutas.kt`, una por pantalla, con los datos
 | `AltaManualRoute` | 02M Alta manual | `altamanual` | Nada | Guardar y analizar → 03 · Atrás → 02 · Sesión caducada → 01A |
 | `AnalisisRoute` | 03 Análisis | `analisis` | `analisisId` | Termina → 04 · Seguir a mano → 04 · Atrás → M03 → 02 · Sesión caducada → 01A |
 | `AsiTeVeInternetRoute` | 04 Así te ve internet | `asiteveinternet` | `restauranteId`, `modoEdicion` | Todo correcto, seguir → 05, o atrás en modo edición · Lápiz → M04 · Sesión caducada → 01A |
-| `HomeRoute` | 05 Home | `home` | Nada | 06, 11, 09, 12, 15 y 13 |
+| `HomeRoute` | 05 Home | `home` | Nada | Oportunidad → 11 · Pieza → 09 · + y Crear contenido → 06 · Campaña a tu medida → 12 · Calendario → 15 · Perfil → 13 · Sesión caducada → 01A |
 | `CrearContenidoGraph` | Grafo de 06 a 08 | `crearcontenidograph` | `campanaId`, opcional | Empieza en 06 |
 | `CrearContenidoRoute` | 06 Crear contenido | `crearcontenidograph` | Nada | Siguiente → 07 |
 | `EleccionEstiloRoute` | 07 Elección de estilo | `crearcontenidograph` | Nada | Siguiente → 08 |
@@ -139,3 +139,31 @@ Se editan dos bloques: «Tu local» (nombre y descripción) y «Cómo hablas» (
 Al confirmar durante el alta se va a 05 y se vacía la pila. Desde 13 · Perfil, en modo edición, se vuelve atrás. Perfil todavía pasa un `restauranteId` inventado (SOCIETY-96), así que de momento ese camino muestra el error de ficha no encontrada.
 
 Estado: funcional con la API de Society (`GET` y `PATCH /restaurantes/{id}/ficha` y `GET /restaurantes/{id}/resumen-google`). Con el alta real, la ficha se revisa, se edita y se confirma hasta 05.
+
+## 05. Home
+
+Especificación: [05. Home](https://github.com/Ju4nmaFd3z/Society/blob/main/docs/diseno/pantallas/05-home.md).
+
+Carpeta: `feature/home/`, dentro de `app/src/main/java/com/alanturing/society/`.
+
+| Archivo | Función |
+| --- | --- |
+| `HomeNavigation.kt` | El destino de la ruta `HomeRoute`. Pasa el id de la oportunidad o la pieza tocada y navega a 01A cuando el ViewModel lo pide. |
+| `ui/HomeScreen.kt` | La pantalla en Compose: un `Scaffold` con la barra inferior y, encima, la cabecera con el nombre, las estrellas y las reseñas, y la campana desactivada; una tarjeta por oportunidad o «Crea tu primera pieza» si no hay; «Crea algo nuevo»; «Estilos que funcionan» en una fila con las imágenes de Coil; y hasta cinco piezas recientes. Mientras carga, esqueletos; si falla, «Reintentar». |
+| `ui/HomeViewModel.kt` | Pide `GET /restaurantes/mio` para saber qué local es y, con su id, lanza a la vez con `async` el resumen de Google, las oportunidades, las piezas y los estilos. Sin local u oportunidades, error; sin resumen, la cabecera va sin estrellas; sin piezas o estilos, listas vacías. Ante un 401 cierra la sesión y avisa de ir a 01A. |
+| `ui/HomeUiState.kt` | El estado de la pantalla (cargando, error o con datos) y `SalidaHome`, la salida a 01A. |
+| `ui/component/TarjetaOportunidad.kt` | La tarjeta de cristal de una oportunidad: categoría, etiqueta de confianza, título, motivo y piezas sugeridas. |
+| `ui/component/EtiquetaConfianza.kt` | Tres barras y la palabra (Observado, Estimado o Hipótesis), como la etiqueta del panel web (D-23). |
+| `ui/component/BarraInferiorHome.kt` | Inicio, Calendario, +, Estadísticas desactivada con «Próximamente» y Perfil. |
+| `ui/component/EsqueletoHome.kt` | La forma de la Home mientras carga, con bloques que laten. |
+| `ui/component/IconosHome.kt` | Los iconos de la barra y la campana, dibujados en código porque la app no incluye `material-icons`. |
+| `data/remote/HomeDataSource.kt` | Lo que la Home pide al servidor: oportunidades (con la respuesta sellada `RespuestaOportunidades`), piezas recientes y estilos. |
+| `data/remote/HomeFakeDataSource.kt` | Los datos del local ficticio mientras no existan las rutas (SOCIETY-77): tres oportunidades, una por nivel de confianza y sin cifras (D-11), dos piezas y cuatro estilos con imágenes de relleno. |
+| `data/repository/HomeRepository.kt` y `HomeRepositoryImpl.kt` | Lo que usa el ViewModel. Ordena las piezas de la más nueva a la más vieja y se queda con cinco. El resumen de Google lo pide con `FichaDataSource`, el mismo de 04. |
+| `model/Home.kt` | Oportunidad, con su categoría y su confianza, pieza reciente y estilo, tal como los usa la interfaz. |
+
+`Estrellas` pasó de 04 a `ui/component/Estrellas.kt`, porque la usan las dos pantallas.
+
+Para pasar a datos reales hay que crear `HomeRemoteDataSource` con las rutas de SOCIETY-77 y cambiar el `@Binds` de `AppModule`, que tiene un TODO.
+
+Estado: el local y la valoración salen de la API de Society; las oportunidades, las piezas y los estilos son simulados.

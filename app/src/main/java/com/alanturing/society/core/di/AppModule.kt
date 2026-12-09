@@ -31,6 +31,10 @@ import com.alanturing.society.feature.asiteveinternet.data.remote.FichaDataSourc
 import com.alanturing.society.feature.asiteveinternet.data.remote.FichaRemoteDataSource
 import com.alanturing.society.feature.asiteveinternet.data.repository.FichaRepository
 import com.alanturing.society.feature.asiteveinternet.data.repository.FichaRepositoryImpl
+import com.alanturing.society.feature.home.data.remote.HomeDataSource
+import com.alanturing.society.feature.home.data.remote.HomeFakeDataSource
+import com.alanturing.society.feature.home.data.repository.HomeRepository
+import com.alanturing.society.feature.home.data.repository.HomeRepositoryImpl
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -90,4 +94,14 @@ interface AppModule {
     @Binds
     @Singleton
     fun bindsFichaRepository(repo: FichaRepositoryImpl): FichaRepository
+
+    // Oportunidades, piezas y estilos de la Home, simulados (SOCIETY-80)
+    // TODO: HomeRemoteDataSource cuando existan las rutas (SOCIETY-77)
+    @Binds
+    @Singleton
+    fun bindsHomeDataSource(ds: HomeFakeDataSource): HomeDataSource
+
+    @Binds
+    @Singleton
+    fun bindsHomeRepository(repo: HomeRepositoryImpl): HomeRepository
 }

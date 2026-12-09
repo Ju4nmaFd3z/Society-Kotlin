@@ -165,4 +165,46 @@
     <string name="m04_error_tonos_demasiados">Como mucho 5 tonos</string>
     <string name="m04_error_tono_largo">Cada tono, como mucho 30 caracteres</string>
     <string name="m04_error_tonos_repetidos">No repitas tonos</string>
+
+    <!-- Pantalla 05 · Home -->
+    <string name="home_tu_local">Tu local</string>
+    <plurals name="home_resenas">
+        <item quantity="one">%d reseña</item>
+        <item quantity="other">%d reseñas</item>
+    </plurals>
+    <string name="home_notificaciones">Notificaciones</string>
+    <string name="home_oportunidades">Oportunidades para tu local</string>
+    <plurals name="home_piezas_sugeridas">
+        <item quantity="one">%d pieza sugerida</item>
+        <item quantity="other">%d piezas sugeridas</item>
+    </plurals>
+    <string name="home_categoria_producto">Producto</string>
+    <string name="home_categoria_experiencia">Experiencia</string>
+    <string name="home_categoria_novedad">Novedad</string>
+    <string name="home_categoria_participacion">Participación</string>
+    <string name="home_categoria_evento">Evento</string>
+    <string name="home_categoria_fidelizacion">Fidelización</string>
+    <string name="home_confianza_observado">Observado</string>
+    <string name="home_confianza_estimado">Estimado</string>
+    <string name="home_confianza_hipotesis">Hipótesis</string>
+    <string name="home_primera_pieza_titulo">Crea tu primera pieza</string>
+    <string name="home_primera_pieza_texto">Todavía no hemos encontrado oportunidades para tu local. Mientras tanto, crea una publicación a tu gusto.</string>
+    <string name="home_primera_pieza_boton">Crear pieza</string>
+    <string name="home_crea_algo_nuevo">Crea algo nuevo</string>
+    <string name="home_crear_contenido">Crear contenido</string>
+    <string name="home_campana_medida">Campaña a tu medida</string>
+    <string name="home_estilos">Estilos que funcionan</string>
+    <string name="home_piezas_recientes">Tus piezas recientes</string>
+    <string name="home_sin_piezas">Todavía no has creado ninguna pieza.</string>
+    <string name="home_formato_carrusel">Carrusel</string>
+    <string name="home_formato_historia">Historia</string>
+    <string name="home_estado_borrador">Borrador</string>
+    <string name="home_estado_publicada">Publicada</string>
+    <string name="home_error">No se ha podido cargar tu Home. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="home_reintentar">Reintentar</string>
+    <string name="home_inicio">Inicio</string>
+    <string name="home_calendario">Calendario</string>
+    <string name="home_estadisticas">Estadísticas</string>
+    <string name="home_proximamente">Próximamente</string>
+    <string name="home_perfil">Perfil</string>
 </resources>

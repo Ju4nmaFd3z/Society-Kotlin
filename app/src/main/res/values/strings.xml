@@ -207,4 +207,35 @@
     <string name="home_estadisticas">Estadísticas</string>
     <string name="home_proximamente">Próximamente</string>
     <string name="home_perfil">Perfil</string>
+
+    <!-- Pantallas 06 y 07 · Crear contenido -->
+    <string name="crear_titulo">Crear</string>
+    <string name="crear_titulo_azul">contenido</string>
+    <string name="crear_paso_idea">Idea</string>
+    <string name="crear_paso_estetica">Estética</string>
+    <string name="crear_paso_local">Local</string>
+    <string name="crear_formato">Formato</string>
+    <string name="crear_carrusel">Carrusel</string>
+    <string name="crear_carrusel_detalle">3 a 5 imágenes 4:5</string>
+    <string name="crear_historia">Historia</string>
+    <string name="crear_historia_detalle">1 a 3 pantallas 9:16</string>
+    <string name="crear_idea">Tu idea</string>
+    <string name="crear_idea_ayuda">¿Qué quieres contar? Por ejemplo: hoy hay boquerones recién traídos de la lonja</string>
+    <string name="crear_contador">%1$d/%2$d</string>
+    <string name="crear_tipo">Tipo de publicación</string>
+    <string name="crear_tipo_plato_estrella">Plato estrella</string>
+    <string name="crear_tipo_novedad">Novedad</string>
+    <string name="crear_tipo_oferta">Oferta</string>
+    <string name="crear_tipo_evento">Evento</string>
+    <string name="crear_condiciones">Condiciones</string>
+    <string name="crear_condiciones_ayuda">La IA solo usa los precios y las fechas que escribas tú.</string>
+    <string name="crear_precio">Precio</string>
+    <string name="crear_fechas">Fechas</string>
+    <string name="crear_limites">Límites</string>
+    <string name="crear_siguiente_estetica">Siguiente: estética</string>
+    <string name="crear_error_formato">Elige carrusel o historia</string>
+    <string name="crear_error_idea_vacia">Escribe tu idea</string>
+    <string name="crear_error_idea_corta">Al menos %1$d caracteres</string>
+    <string name="crear_error_tipo">Elige el tipo de publicación</string>
+    <string name="crear_error_condiciones">Indica precio o fechas</string>
 </resources>

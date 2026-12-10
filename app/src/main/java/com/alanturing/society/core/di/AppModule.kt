@@ -31,6 +31,10 @@ import com.alanturing.society.feature.asiteveinternet.data.remote.FichaDataSourc
 import com.alanturing.society.feature.asiteveinternet.data.remote.FichaRemoteDataSource
 import com.alanturing.society.feature.asiteveinternet.data.repository.FichaRepository
 import com.alanturing.society.feature.asiteveinternet.data.repository.FichaRepositoryImpl
+import com.alanturing.society.feature.crearcontenidograph.data.remote.RecursoDataSource
+import com.alanturing.society.feature.crearcontenidograph.data.remote.RecursoFakeDataSource
+import com.alanturing.society.feature.crearcontenidograph.data.repository.RecursoRepository
+import com.alanturing.society.feature.crearcontenidograph.data.repository.RecursoRepositoryImpl
 import com.alanturing.society.feature.home.data.remote.HomeDataSource
 import com.alanturing.society.feature.home.data.remote.HomeFakeDataSource
 import com.alanturing.society.feature.home.data.repository.HomeRepository
@@ -104,4 +108,14 @@ interface AppModule {
     @Binds
     @Singleton
     fun bindsHomeRepository(repo: HomeRepositoryImpl): HomeRepository
+
+    // Referencias y subida de 07, simuladas (SOCIETY-81)
+    // TODO: RecursoRemoteDataSource cuando existan las rutas (SOCIETY-77)
+    @Binds
+    @Singleton
+    fun bindsRecursoDataSource(ds: RecursoFakeDataSource): RecursoDataSource
+
+    @Binds
+    @Singleton
+    fun bindsRecursoRepository(repo: RecursoRepositoryImpl): RecursoRepository
 }

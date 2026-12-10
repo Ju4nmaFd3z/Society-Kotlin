@@ -130,9 +130,16 @@ fun SocietyNavHost(
         )
 
         crearContenidoGraph(
+            navController = navController,
             onIdeaLista = { navController.navigateToEleccionEstilo() },
             onEstiloElegido = { navController.navigateToFotosLocal() },
             onGenerar = { navController.navigateToContenidoCreado("pieza_demo") }, // TODO: piezaId real que devuelve la API
+            onVolver = { navController.popBackStack() },
+            onSesionCaducada = {
+                navController.navigate(AccesoRoute) {
+                    popUpTo(navController.graph.id) { inclusive = true } // «atrás» no vuelve al borrador
+                }
+            }
         )
 
         contenidoCreadoDestination(

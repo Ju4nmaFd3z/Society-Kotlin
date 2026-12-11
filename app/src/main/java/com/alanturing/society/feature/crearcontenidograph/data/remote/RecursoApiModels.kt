@@ -2,7 +2,6 @@ package com.alanturing.society.feature.crearcontenidograph.data.remote
 
 import com.alanturing.society.feature.crearcontenidograph.model.Referencia
 
-// Forma según el drawio: aún no está en openapi.yaml (SOCIETY-77)
 data class ReferenciaResponse(
     val id: String?,
     val titulo: String?,

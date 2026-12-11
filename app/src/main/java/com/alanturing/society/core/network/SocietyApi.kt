@@ -11,14 +11,11 @@ import com.alanturing.society.feature.crearcontenidograph.data.remote.SubidaRequ
 import com.alanturing.society.feature.crearcontenidograph.data.remote.SubidaResponse
 import com.alanturing.society.feature.empezamos.data.remote.PhotoResponse
 import com.alanturing.society.feature.empezamos.data.remote.SearchResponse
-import com.alanturing.society.feature.crearcontenidograph.data.remote.PaginaRecursosResponse
 import com.alanturing.society.feature.crearcontenidograph.data.remote.PiezaCreadaResponse
 import com.alanturing.society.feature.crearcontenidograph.data.remote.PiezaRequest
+import com.alanturing.society.feature.crearcontenidograph.data.remote.PaginaRecursosResponse
 import com.alanturing.society.feature.crearcontenidograph.data.remote.RecursoRequest
 import com.alanturing.society.feature.crearcontenidograph.data.remote.RecursoResponse
-import com.alanturing.society.feature.crearcontenidograph.model.PaginaRecursosResponse
-import com.alanturing.society.feature.crearcontenidograph.model.RecursoRequest
-import com.alanturing.society.feature.crearcontenidograph.model.RecursoResponse
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET

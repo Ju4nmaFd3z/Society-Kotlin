@@ -11,6 +11,14 @@ import com.alanturing.society.feature.crearcontenidograph.data.remote.SubidaRequ
 import com.alanturing.society.feature.crearcontenidograph.data.remote.SubidaResponse
 import com.alanturing.society.feature.empezamos.data.remote.PhotoResponse
 import com.alanturing.society.feature.empezamos.data.remote.SearchResponse
+import com.alanturing.society.feature.crearcontenidograph.data.remote.PaginaRecursosResponse
+import com.alanturing.society.feature.crearcontenidograph.data.remote.PiezaCreadaResponse
+import com.alanturing.society.feature.crearcontenidograph.data.remote.PiezaRequest
+import com.alanturing.society.feature.crearcontenidograph.data.remote.RecursoRequest
+import com.alanturing.society.feature.crearcontenidograph.data.remote.RecursoResponse
+import com.alanturing.society.feature.crearcontenidograph.model.PaginaRecursosResponse
+import com.alanturing.society.feature.crearcontenidograph.model.RecursoRequest
+import com.alanturing.society.feature.crearcontenidograph.model.RecursoResponse
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -92,6 +100,26 @@ interface SocietyApi : SocietyAuthApi {
         @Query("name") name: String,
         @Query("maxWidthPx") maxWidthPx: Int
     ): Response<PhotoResponse>
+
+    // S08 «Ya subidas»: fotos del local, de la más reciente a la más antigua
+    @GET("recursos")
+    suspend fun fotosSubidas(
+        @Query("naturaleza") naturaleza: String,
+        @Query("pagina") pagina: Int,
+        @Query("tamano") tamano: Int
+    ): Response<PaginaRecursosResponse>
+
+    // Registra la foto después del PUT.
+    @POST("recursos")
+    suspend fun crearRecurso(@Body body: RecursoRequest): Response<RecursoResponse>
+
+    // Guarda la pieza en BORRADOR con sus fotos en orden
+    @POST("piezas")
+    suspend fun crearPieza(@Body body: PiezaRequest): Response<PiezaCreadaResponse>
+
+    // Empieza a generar la pieza
+    @POST("piezas/{id}/generar")
+    suspend fun generarPieza(@Path("id") piezaId: String): Response<PiezaCreadaResponse>
 }
 
 data class AnalisisLanzadoResponse(val analisisId: String?)
@@ -125,3 +153,5 @@ data class CreateManualRestaurantRequest(
     val origen: String = "MANUAL",
     val declaraGestor: Boolean = true
 )
+
+

@@ -133,7 +133,11 @@ fun SocietyNavHost(
             navController = navController,
             onIdeaLista = { navController.navigateToEleccionEstilo() },
             onEstiloElegido = { navController.navigateToFotosLocal() },
-            onGenerar = { navController.navigateToContenidoCreado("pieza_demo") }, // TODO: piezaId real que devuelve la API
+            onGenerar = { piezaId ->
+                navController.navigate(ContenidoCreadoRoute(piezaId)) {
+                    popUpTo<CrearContenidoGraph> { inclusive = true } // el borrador ya es una pieza: «atrás» no vuelve a 08
+                }
+            },
             onVolver = { navController.popBackStack() },
             onSesionCaducada = {
                 navController.navigate(AccesoRoute) {

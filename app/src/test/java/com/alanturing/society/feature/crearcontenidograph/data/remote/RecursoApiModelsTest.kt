@@ -60,4 +60,47 @@ class RecursoApiModelsTest {
         assertEquals("""{"destino":"REFERENCIA","mime":"image/png"}""", gson.toJson(SubidaRequest("REFERENCIA", "image/png")))
         assertEquals("""{"storagePath":"referencias/u1/a.png","titulo":"Mi bar"}""", gson.toJson(ReferenciaRequest("referencias/u1/a.png", "Mi bar")))
     }
+
+    @Test
+    fun `lee una página de fotos y descarta las que no se pueden usar`() {
+        val pagina = gson.fromJson(
+            """
+            {"datos":[
+              {"id":"0f8fad5b-d9cb-469f-a165-70867728950e","url":"https://s.example/r1.jpg?token=c","mime":"image/jpeg","ancho":1080,"alto":1350,"bytes":420000,"naturaleza":"REAL","procedencia":"CAMARA","creadoEn":"2026-12-12T10:00:00Z"},
+              {"url":"https://s.example/sin-id.jpg","ancho":10,"alto":10},
+              {"id":"7c9e6679-7425-40de-944b-e07fc1f90ae7","url":"","ancho":10,"alto":10}
+            ],"total":45,"pagina":2,"tamano":20}
+            """,
+            PaginaRecursosResponse::class.java
+        ).toModel()
+
+        val foto = pagina.fotos.single()
+        assertEquals("0f8fad5b-d9cb-469f-a165-70867728950e", foto.recursoId)
+        assertEquals(1080, foto.ancho)
+        assertTrue(pagina.hayMas) // 2 × 20 = 40 de 45
+    }
+
+    @Test
+    fun `en la última página ya no hay más`() {
+        val pagina = gson.fromJson("""{"datos":[],"total":40,"pagina":2,"tamano":20}""", PaginaRecursosResponse::class.java).toModel()
+        assertEquals(false, pagina.hayMas)
+        assertEquals(false, gson.fromJson("{}", PaginaRecursosResponse::class.java).toModel().hayMas)
+    }
+
+    @Test
+    fun `el cuerpo de la foto lleva los nombres del contrato`() {
+        val cuerpo = RecursoRequest(
+            storagePath = "u1/a.jpg",
+            mime = "image/jpeg",
+            ancho = 1080,
+            alto = 1350,
+            bytes = 420000,
+            sha256 = "ab",
+            procedencia = "GALERIA"
+        )
+        assertEquals(
+            """{"storagePath":"u1/a.jpg","mime":"image/jpeg","ancho":1080,"alto":1350,"bytes":420000,"sha256":"ab","procedencia":"GALERIA","derechosAceptados":true}""",
+            gson.toJson(cuerpo)
+        )
+    }
 }

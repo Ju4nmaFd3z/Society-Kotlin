@@ -31,8 +31,12 @@ import com.alanturing.society.feature.asiteveinternet.data.remote.FichaDataSourc
 import com.alanturing.society.feature.asiteveinternet.data.remote.FichaRemoteDataSource
 import com.alanturing.society.feature.asiteveinternet.data.repository.FichaRepository
 import com.alanturing.society.feature.asiteveinternet.data.repository.FichaRepositoryImpl
+import com.alanturing.society.feature.crearcontenidograph.data.remote.PiezaDataSource
+import com.alanturing.society.feature.crearcontenidograph.data.remote.PiezaRemoteDataSource
 import com.alanturing.society.feature.crearcontenidograph.data.remote.RecursoDataSource
 import com.alanturing.society.feature.crearcontenidograph.data.remote.RecursoRemoteDataSource
+import com.alanturing.society.feature.crearcontenidograph.data.repository.PiezaRepository
+import com.alanturing.society.feature.crearcontenidograph.data.repository.PiezaRepositoryImpl
 import com.alanturing.society.feature.crearcontenidograph.data.repository.RecursoRepository
 import com.alanturing.society.feature.crearcontenidograph.data.repository.RecursoRepositoryImpl
 import com.alanturing.society.feature.home.data.remote.HomeDataSource
@@ -118,4 +122,13 @@ interface AppModule {
     @Binds
     @Singleton
     fun bindsRecursoRepository(repo: RecursoRepositoryImpl): RecursoRepository
+
+    // POST /piezas y /piezas/{id}/generar de 08 (SOCIETY-88)
+    @Binds
+    @Singleton
+    fun bindsPiezaDataSource(ds: PiezaRemoteDataSource): PiezaDataSource
+
+    @Binds
+    @Singleton
+    fun bindsPiezaRepository(repo: PiezaRepositoryImpl): PiezaRepository
 }

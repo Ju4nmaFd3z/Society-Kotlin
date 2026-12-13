@@ -34,7 +34,7 @@ fun NavGraphBuilder.crearContenidoGraph(
     navController: NavController,
     onIdeaLista: () -> Unit,      // S06 validada → 07
     onEstiloElegido: () -> Unit,  // referencia elegida → 08
-    onGenerar: () -> Unit,
+    onGenerar: (piezaId: String) -> Unit, // pieza en GENERANDO → 09
     onVolver: () -> Unit,
     onSesionCaducada: () -> Unit  // la sesión ha caducado → 01A
 ) {
@@ -89,8 +89,33 @@ fun NavGraphBuilder.crearContenidoGraph(
                 onSiguiente = viewModel::siguienteDesdeEstetica
             )
         }
-        composable<FotosLocalRoute> {
-            FotosLocalScreen(onGenerar = onGenerar)
+        composable<FotosLocalRoute> { entrada ->
+            val viewModel = viewModelDelGrafo(navController, entrada)
+            val estado by viewModel.estado.collectAsState()
+            val salida by viewModel.salida.collectAsState()
+
+            LaunchedEffect(salida) {
+                when (salida) {
+                    SalidaCrear.CONTENIDO -> estado.piezaId?.let(onGenerar)
+                    SalidaCrear.ACCESO -> onSesionCaducada()
+                    else -> return@LaunchedEffect
+                }
+                viewModel.navegacionHecha()
+            }
+
+            FotosLocalScreen(
+                estado = estado,
+                onVolver = onVolver,
+                onAnadir = viewModel::anadirFotos,
+                onQuitar = viewModel::quitarFoto,
+                onReintentar = viewModel::reintentarFoto,
+                onAbrirSubidas = viewModel::abrirSubidas,
+                onElegirSubida = viewModel::elegirSubida,
+                onVerMasSubidas = viewModel::verMasSubidas,
+                onCerrarSubidas = viewModel::cerrarSubidas,
+                onDerechos = viewModel::marcarDerechos,
+                onGenerar = viewModel::generar
+            )
         }
     }
 }

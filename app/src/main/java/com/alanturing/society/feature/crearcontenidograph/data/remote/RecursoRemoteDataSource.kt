@@ -2,6 +2,9 @@ package com.alanturing.society.feature.crearcontenidograph.data.remote
 
 import com.alanturing.society.core.network.SocietyApi
 import com.alanturing.society.feature.acceso.data.remote.ErrorResponse
+import com.alanturing.society.feature.crearcontenidograph.model.FotoPreparada
+import com.alanturing.society.feature.crearcontenidograph.model.MIME_FOTO
+import com.alanturing.society.feature.crearcontenidograph.model.Procedencia
 import com.google.gson.Gson
 import com.google.gson.JsonParseException
 import kotlinx.coroutines.Dispatchers
@@ -58,6 +61,56 @@ class RecursoRemoteDataSource @Inject constructor(
         }
     }
 
+    override suspend fun subirFoto(foto: FotoPreparada, procedencia: Procedencia): RespuestaFoto {
+        return try {
+            val subida = api.pedirSubida(SubidaRequest(destino = "RECURSO", mime = MIME_FOTO))
+            val url = subida.body()?.urlSubida?.toHttpUrlOrNull()
+            val storagePath = subida.body()?.storagePath
+            if (!subida.isSuccessful || url == null || storagePath == null) return falloFoto(subida)
+            if (!subirBytes(url, MIME_FOTO, foto.bytes)) return RespuestaFoto.Error
+            val creado = api.crearRecurso(
+                RecursoRequest(
+                    storagePath = storagePath,
+                    mime = MIME_FOTO,
+                    ancho = foto.ancho,
+                    alto = foto.alto,
+                    bytes = foto.bytes.size,
+                    sha256 = foto.sha256,
+                    procedencia = procedencia.name
+                )
+            )
+            val subidaFoto = creado.body()?.toModel()
+            // 200 y 201 valen igual: con 200 la API devuelve la foto que ya tenía
+            if (creado.isSuccessful && subidaFoto != null) RespuestaFoto.Ok(subidaFoto) else falloFoto(creado)
+        } catch (e: IOException) {
+            RespuestaFoto.Error
+        } catch (e: JsonParseException) {
+            RespuestaFoto.Error
+        }
+    }
+
+    override suspend fun fotosSubidas(pagina: Int): RespuestaFotos {
+        return try {
+            val respuesta = api.fotosSubidas(naturaleza = "REAL", pagina = pagina, tamano = FOTOS_POR_PAGINA)
+            val cuerpo = respuesta.body()
+            when {
+                respuesta.isSuccessful && cuerpo != null -> RespuestaFotos.Ok(cuerpo.toModel())
+                respuesta.code() == 401 -> RespuestaFotos.SesionCaducada
+                else -> RespuestaFotos.Error
+            }
+        } catch (e: IOException) {
+            RespuestaFotos.Error
+        } catch (e: JsonParseException) {
+            RespuestaFotos.Error
+        }
+    }
+
+    private fun falloFoto(respuesta: Response<*>): RespuestaFoto = when (respuesta.code()) {
+        400 -> RespuestaFoto.Invalida(mensajeDeError(respuesta))
+        401 -> RespuestaFoto.SesionCaducada
+        else -> RespuestaFoto.Error
+    }
+
     // execute() bloquea, por eso va en IO
     private suspend fun subirBytes(url: HttpUrl, mime: String, bytes: ByteArray): Boolean =
         withContext(Dispatchers.IO) {
@@ -82,4 +135,7 @@ class RecursoRemoteDataSource @Inject constructor(
             null
         }
     }
+
 }
+
+private const val FOTOS_POR_PAGINA = 20

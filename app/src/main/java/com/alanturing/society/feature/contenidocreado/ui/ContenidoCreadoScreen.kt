@@ -3,6 +3,8 @@ package com.alanturing.society.feature.contenidocreado.ui
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,6 +15,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -27,6 +31,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -46,6 +51,7 @@ import com.alanturing.society.ui.component.PantallaAlta
 import com.alanturing.society.ui.theme.Alerta
 import com.alanturing.society.ui.theme.AzulInterfaz
 import com.alanturing.society.ui.theme.Nunito
+import com.alanturing.society.ui.theme.Positivo
 import com.alanturing.society.ui.theme.TextoSecundario
 import com.alanturing.society.ui.theme.TextoTerciario
 import com.alanturing.society.ui.theme.TintaInterfaz
@@ -119,6 +125,7 @@ private fun ColumnScope.PiezaConDiapositivas(
         val diapositiva = estado.diapositivaActual
         if (diapositiva != null) {
             DiapositivaGrande(diapositiva, pieza.formato, total = pieza.diapositivas.size)
+            TiraDiapositivas(pieza, actual = estado.actual, onElegir = onElegir)
         }
     }
 
@@ -241,6 +248,65 @@ private fun Capa(contenido: @Composable ColumnScope.() -> Unit) {
     )
 }
 
+// Todas las diapositivas en pequeño; tocar una la pone en grande
+@Composable
+private fun TiraDiapositivas(pieza: PiezaGenerada, actual: Int, onElegir: (Int) -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        pieza.diapositivas.forEach { diapositiva ->
+            Miniatura(
+                diapositiva = diapositiva,
+                formato = pieza.formato,
+                elegida = diapositiva.posicion == actual,
+                onClick = { onElegir(diapositiva.posicion) }
+            )
+        }
+    }
+}
+
+@Composable
+private fun Miniatura(diapositiva: Diapositiva, formato: Formato, elegida: Boolean, onClick: () -> Unit) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Box(
+            modifier = Modifier
+                .width(64.dp)
+                .aspectRatio(if (formato == Formato.HISTORIA) 9f / 16f else 4f / 5f)
+                .clip(formaTarjeta)
+                .background(Color.White.copy(alpha = 0.6f))
+                .border(if (elegida) 3.dp else 1.dp, if (elegida) AzulInterfaz else Color.White, formaTarjeta)
+                .clickable(role = Role.Tab, onClick = onClick),
+            contentAlignment = Alignment.Center
+        ) {
+            if (diapositiva.imagenUrl != null) {
+                AsyncImage(
+                    model = diapositiva.imagenUrl,
+                    contentDescription = stringResource(R.string.contenido_diapositiva, diapositiva.posicion),
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
+            if (diapositiva.estado == EstadoDiapositiva.GENERANDO) {
+                CircularProgressIndicator(color = AzulInterfaz, modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+            }
+        }
+        Text(
+            text = stringResource(nombreDeEstado(diapositiva.estado)),
+            style = estiloAviso.copy(
+                fontSize = 11.sp,
+                fontWeight = FontWeight.ExtraBold,
+                color = when (diapositiva.estado) {
+                    EstadoDiapositiva.GENERADA -> Positivo
+                    EstadoDiapositiva.GENERANDO -> AzulInterfaz
+                    EstadoDiapositiva.ERROR -> Alerta
+                    EstadoDiapositiva.PENDIENTE -> TextoTerciario
+                }
+            )
+        )
+    }
+}
+
 @Composable
 private fun PanelError(motivo: MotivoError, onReintentar: () -> Unit, onVolver: () -> Unit) {
     Column(modifier = Modifier.tarjetaBlanca().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -257,6 +323,14 @@ private fun PanelError(motivo: MotivoError, onReintentar: () -> Unit, onVolver: 
             Text(stringResource(R.string.contenido_volver), style = estiloAviso.copy(color = AzulInterfaz, fontWeight = FontWeight.Black))
         }
     }
+}
+
+@StringRes
+private fun nombreDeEstado(estado: EstadoDiapositiva): Int = when (estado) {
+    EstadoDiapositiva.PENDIENTE -> R.string.contenido_estado_pendiente
+    EstadoDiapositiva.GENERANDO -> R.string.contenido_estado_generando
+    EstadoDiapositiva.GENERADA -> R.string.contenido_estado_generada
+    EstadoDiapositiva.ERROR -> R.string.contenido_estado_error
 }
 
 @StringRes

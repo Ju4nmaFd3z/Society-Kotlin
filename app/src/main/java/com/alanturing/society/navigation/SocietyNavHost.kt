@@ -147,7 +147,14 @@ fun SocietyNavHost(
         )
 
         contenidoCreadoDestination(
-            onPublicar = { piezaId -> navController.navigateToPublicarContenido(piezaId) }
+            onPublicar = { piezaId -> navController.navigateToPublicarContenido(piezaId) },
+            // Desde la Home vuelve a ella, y desde 08 también: al generar se quitó el grafo de la pila
+            onVolver = { navController.popBackStack() },
+            onSesionCaducada = {
+                navController.navigate(AccesoRoute) {
+                    popUpTo(navController.graph.id) { inclusive = true }
+                }
+            }
         )
 
         publicarContenidoDestination(

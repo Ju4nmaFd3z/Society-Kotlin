@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -40,6 +41,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.alanturing.society.R
+import com.alanturing.society.feature.contenidocreado.model.CAMBIOS_MAX
+import com.alanturing.society.feature.contenidocreado.model.COMENTARIO_MAX
 import com.alanturing.society.feature.contenidocreado.model.Diapositiva
 import com.alanturing.society.feature.contenidocreado.model.ErrorDiapositiva
 import com.alanturing.society.feature.contenidocreado.model.EstadoDiapositiva
@@ -126,6 +129,7 @@ private fun ColumnScope.PiezaConDiapositivas(
         if (diapositiva != null) {
             DiapositivaGrande(diapositiva, pieza.formato, total = pieza.diapositivas.size)
             TiraDiapositivas(pieza, actual = estado.actual, onElegir = onElegir)
+            PanelCambio(estado, pieza, diapositiva, onComentario, onRegenerar)
         }
     }
 
@@ -307,6 +311,80 @@ private fun Miniatura(diapositiva: Diapositiva, formato: Formato, elegida: Boole
     }
 }
 
+// «¿Cambiar algo?» de la diapositiva elegida, con sus «N/3 cambios» (D-17)
+@Composable
+private fun PanelCambio(
+    estado: ContenidoCreadoUiState,
+    pieza: PiezaGenerada,
+    diapositiva: Diapositiva,
+    onComentario: (String) -> Unit,
+    onRegenerar: () -> Unit
+) {
+    Column(modifier = Modifier.tarjetaBlanca().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.contenido_cambiar).uppercase(), style = estiloEtiqueta, modifier = Modifier.weight(1f))
+            Text(
+                text = stringResource(R.string.contenido_cambios, diapositiva.regeneracionesUsadas, CAMBIOS_MAX),
+                style = estiloAviso.copy(color = AzulInterfaz, fontWeight = FontWeight.Black)
+            )
+        }
+        when {
+            diapositiva.regeneracionesUsadas >= CAMBIOS_MAX -> Text(stringResource(R.string.contenido_sin_cambios), style = estiloAviso)
+            pieza.estado != EstadoPieza.LISTA -> Text(stringResource(R.string.contenido_espera_pieza), style = estiloAviso)
+            diapositiva.estado == EstadoDiapositiva.GENERANDO -> Text(stringResource(R.string.contenido_espera_diapositiva), style = estiloAviso)
+            else -> {
+                OutlinedTextField(
+                    value = estado.comentario,
+                    onValueChange = onComentario,
+                    placeholder = { Text(stringResource(R.string.contenido_cambio_ayuda)) },
+                    isError = estado.avisoCambio == AvisoCambio.COMENTARIO,
+                    supportingText = { Text(stringResource(R.string.contenido_contador, estado.comentario.length, COMENTARIO_MAX)) },
+                    minLines = 2,
+                    maxLines = 4,
+                    enabled = !estado.enviandoCambio,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                estado.avisoCambio?.let { aviso ->
+                    Text(
+                        text = estado.mensajeCambio ?: stringResource(textoAviso(aviso)),
+                        style = estiloAviso.copy(color = Alerta, fontWeight = FontWeight.ExtraBold)
+                    )
+                }
+                BotonSecundario(
+                    texto = stringResource(if (estado.enviandoCambio) R.string.contenido_regenerando else R.string.contenido_regenerar),
+                    activo = pieza.puedeCambiar(diapositiva) && !estado.enviandoCambio,
+                    onClick = onRegenerar
+                )
+            }
+        }
+    }
+}
+
+// Borde azul sobre blanco: el amarillo queda para «Descripción y hashtags»
+@Composable
+private fun BotonSecundario(texto: String, activo: Boolean, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(formaTarjeta)
+            .background(Color.White.copy(alpha = if (activo) 0.85f else 0.4f))
+            .border(1.5.dp, AzulInterfaz.copy(alpha = if (activo) 0.5f else 0.15f), formaTarjeta)
+            .clickable(enabled = activo, role = Role.Button, onClick = onClick)
+            .padding(vertical = 14.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = texto,
+            style = TextStyle(
+                fontFamily = Nunito,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 14.sp,
+                color = AzulInterfaz.copy(alpha = if (activo) 1f else 0.4f)
+            )
+        )
+    }
+}
+
 @Composable
 private fun PanelError(motivo: MotivoError, onReintentar: () -> Unit, onVolver: () -> Unit) {
     Column(modifier = Modifier.tarjetaBlanca().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -338,6 +416,15 @@ private fun textoError(error: ErrorDiapositiva?): Int = when (error) {
     ErrorDiapositiva.MODERACION -> R.string.contenido_error_moderacion
     ErrorDiapositiva.PROVEEDOR_NO_DISPONIBLE -> R.string.contenido_error_proveedor
     ErrorDiapositiva.INTERNO, null -> R.string.contenido_error_interno
+}
+
+@StringRes
+private fun textoAviso(aviso: AvisoCambio): Int = when (aviso) {
+    AvisoCambio.COMENTARIO -> R.string.contenido_aviso_comentario
+    AvisoCambio.INVALIDO -> R.string.contenido_aviso_invalido
+    AvisoCambio.LIMITE -> R.string.contenido_aviso_limite
+    AvisoCambio.CONFLICTO -> R.string.contenido_aviso_conflicto
+    AvisoCambio.CONEXION -> R.string.contenido_aviso_conexion
 }
 
 @StringRes

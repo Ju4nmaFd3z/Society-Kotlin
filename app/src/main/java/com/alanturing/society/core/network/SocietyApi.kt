@@ -2,6 +2,9 @@ package com.alanturing.society.core.network
 
 import com.alanturing.society.feature.acceso.data.remote.SocietyAuthApi
 import com.alanturing.society.feature.analisis.data.remote.AnalisisResponse
+import com.alanturing.society.feature.contenidocreado.data.remote.DiapositivaResponse
+import com.alanturing.society.feature.contenidocreado.data.remote.PiezaResponse
+import com.alanturing.society.feature.contenidocreado.data.remote.RegenerarRequest
 import com.alanturing.society.feature.asiteveinternet.data.remote.CambioFichaRequest
 import com.alanturing.society.feature.asiteveinternet.data.remote.FichaResponse
 import com.alanturing.society.feature.asiteveinternet.data.remote.ResumenGoogleResponse
@@ -117,6 +120,18 @@ interface SocietyApi : SocietyAuthApi {
     // Empieza a generar la pieza
     @POST("piezas/{id}/generar")
     suspend fun generarPieza(@Path("id") piezaId: String): Response<PiezaCreadaResponse>
+
+    // 09: la pieza con sus diapositivas. Se pide cada 3 s mientras algo se genera
+    @GET("piezas/{id}")
+    suspend fun obtenerPieza(@Path("id") piezaId: String): Response<PiezaResponse>
+
+    // 09 «¿Cambiar algo?». 429 si la diapositiva ya lleva 3 cambios (D-17) o el local 40 imágenes hoy (D-32)
+    @POST("piezas/{id}/diapositivas/{n}/regenerar")
+    suspend fun regenerarDiapositiva(
+        @Path("id") piezaId: String,
+        @Path("n") posicion: Int,
+        @Body body: RegenerarRequest
+    ): Response<DiapositivaResponse>
 }
 
 data class AnalisisLanzadoResponse(val analisisId: String?)

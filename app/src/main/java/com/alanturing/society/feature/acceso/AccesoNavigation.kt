@@ -10,6 +10,7 @@ import com.alanturing.society.feature.acceso.ui.AccesoUiState
 import com.alanturing.society.navigation.AccesoRoute
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalContext
 import com.alanturing.society.feature.acceso.ui.AccesoViewModel
 
 // Lo llama quien quiera navegar aquí
@@ -22,6 +23,14 @@ fun NavGraphBuilder.accesoDestination(onSesionIniciada: (Any) -> Unit, onVolver:
         val viewModel: AccesoViewModel = hiltViewModel()
         val estado by viewModel.estado.collectAsState()
 
+        // En esta app de una sola Activity, LocalContext es la Activity que necesita Credential Manager
+        val actividad = LocalContext.current
+
+        // Al entrar, ofrece las credenciales guardadas en el gestor del sistema
+        LaunchedEffect(Unit) {
+            viewModel.recuperarGuardadas(actividad)
+        }
+
         //La navegacions se ejecuta cuando cambia el estado
         LaunchedEffect(estado){
             val actual = estado
@@ -33,7 +42,9 @@ fun NavGraphBuilder.accesoDestination(onSesionIniciada: (Any) -> Unit, onVolver:
         // La pantalla pinta el estado y avisa de lo que pulsa el usuario
         AccesoScreen(
             estado=estado,
-            onContinuar=viewModel::continuar,
+            onContinuar={ creando, email, password ->
+                viewModel.continuar(actividad, creando, email, password)
+            },
             onVolver=onVolver
         )
 

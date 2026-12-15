@@ -4,6 +4,8 @@ import com.alanturing.society.core.network.SaludDataSource
 import com.alanturing.society.core.network.SaludRemoteDataSource
 import com.alanturing.society.core.network.SaludRepository
 import com.alanturing.society.core.network.SaludRepositoryImpl
+import com.alanturing.society.feature.acceso.data.local.CredencialesLocalDataSource
+import com.alanturing.society.feature.acceso.data.local.CredencialesSistema
 import com.alanturing.society.feature.acceso.data.local.SesionDataStore
 import com.alanturing.society.feature.acceso.data.local.SesionLocalDataSource
 import dagger.Binds
@@ -73,6 +75,11 @@ interface AppModule {
     @Binds
     @Singleton
     fun bindsSesionLocalDataSource(ds: SesionDataStore): SesionLocalDataSource
+
+    // Gestor de contraseñas del sistema con Credential Manager (SOCIETY-164)
+    @Binds
+    @Singleton
+    fun bindsCredencialesLocalDataSource(ds: CredencialesSistema): CredencialesLocalDataSource
 
     @Binds
     @Singleton

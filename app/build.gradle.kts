@@ -67,4 +67,6 @@ dependencies {
     implementation(libs.retrofit.converter.gson) // JSON a clases de Kotlin con Gson
     implementation(libs.androidx.datastore.preferences) // DataStore: guarda los tokens
     implementation(libs.okhttp) // Cliente HTTP con el AuthInterceptor
+    implementation(libs.androidx.credentials) // Credential Manager: correo y contraseña guardados en el sistema
+    implementation(libs.androidx.credentials.play.services.auth) // Credential Manager en Android 13 o menos
 }

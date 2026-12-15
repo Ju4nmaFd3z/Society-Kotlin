@@ -19,6 +19,7 @@ hiltNavigationCompose = "1.3.0"
 retrofit = "3.0.0" # La misma versión que usa el repositorio de clase PokeDex2627, para Retrofit y su conversor
 datastore = "1.3.0"
 okhttp = "4.12.0"
+credentials = "1.6.0" # Credential Manager: guarda y recupera el correo y la contraseña del gestor del sistema
 
 
 [libraries]
@@ -56,6 +57,9 @@ retrofit-converter-gson = { group = "com.squareup.retrofit2", name = "converter-
 # DataStore: guarda los tokens de la sesión en el móvil
 androidx-datastore-preferences = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
 okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp"}
+# Credential Manager y su puente con Google Play Services, que hace falta en Android 13 o menos (minSdk 31)
+androidx-credentials = { group = "androidx.credentials", name = "credentials", version.ref = "credentials" }
+androidx-credentials-play-services-auth = { group = "androidx.credentials", name = "credentials-play-services-auth", version.ref = "credentials" }
 
 
 [plugins]

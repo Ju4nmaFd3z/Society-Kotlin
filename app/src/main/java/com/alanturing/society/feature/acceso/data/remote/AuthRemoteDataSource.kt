@@ -43,7 +43,7 @@ class AuthRemoteDataSource @Inject constructor(
         }
     }
 
-    // Lee el "code" del cuerpo de error y lo pasa a ErrorAcceso (si no se puede, usa el código HTTP)
+    // Lee el cuerpo de error y lo pasa a ErrorAcceso.  Si no se puede, usa el código HTTP
     private fun traducirError(respuesta: Response<*>): ErrorAcceso {
         val codigo = try {
             Gson().fromJson(respuesta.errorBody()?.string(), ErrorResponse::class.java)?.error?.code

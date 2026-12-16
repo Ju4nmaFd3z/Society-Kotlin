@@ -24,11 +24,18 @@ class DataStoreModule {
     @Provides
     fun providesPreferences(
         @ApplicationContext context: Context,
+        scope: CoroutineScope
     ): DataStore<Preferences> = PreferenceDataStoreFactory.create(
         // Corrutinas propias del DataStore: lee y escribe en segundo plano
-        scope = CoroutineScope(Dispatchers.IO + SupervisorJob()),
+        scope = scope,
     ) {
         // Fichero donde se guardan los datos de la sesión
         context.preferencesDataStoreFile(name = "sesion")
     }
+
+    @Provides
+    @Singleton
+    fun providesScope(): CoroutineScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
 }
+
+

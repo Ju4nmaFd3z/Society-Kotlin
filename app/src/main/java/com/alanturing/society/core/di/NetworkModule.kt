@@ -9,6 +9,7 @@ import dagger.hilt.components.SingletonComponent
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import retrofit2.create
 import javax.inject.Named
 import javax.inject.Singleton
 
@@ -33,15 +34,23 @@ object NetworkModule {
     @Named("subida")
     fun provideClienteSubida(): OkHttpClient = OkHttpClient.Builder().build()
 
-    // Construye Retrofit una sola vez para toda la app, con la URL de API_BASE y el cliente anterior
+    // Pasa el JSON de la API a los DTO de ApiModels.kt
     @Provides
     @Singleton
-    fun provideSocietyApi(cliente: OkHttpClient): SocietyApi {
-        val retrofit: Retrofit = Retrofit.Builder()
+    fun provideGsonConverter(): GsonConverterFactory = GsonConverterFactory.create()
+
+    // Construye Retrofit una sola vez con la URL de API_BASE y el cliente que lleva el token
+    @Provides
+    @Singleton
+    fun provideRetrofit(cliente: OkHttpClient, conversor: GsonConverterFactory):
+         Retrofit = Retrofit.Builder()
             .baseUrl(API_BASE)
             .client(cliente)
-            .addConverterFactory(GsonConverterFactory.create())
+            .addConverterFactory(conversor)
             .build()
-        return retrofit.create(SocietyApi::class.java)
-    }
+
+    //Implementacion de SocietyApi en RemoteDataSource y AuthInterceptor
+    @Provides
+    @Singleton
+    fun providesSocietyApi(retrofit: Retrofit): SocietyApi=retrofit.create(SocietyApi::class.java)
 }

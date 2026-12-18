@@ -26,7 +26,7 @@ class DataStoreModule {
         @ApplicationContext context: Context,
         scope: CoroutineScope
     ): DataStore<Preferences> = PreferenceDataStoreFactory.create(
-        // Corrutinas propias del DataStore: lee y escribe en segundo plano
+        // Corrutinas propias del DataStore
         scope = scope,
     ) {
         // Fichero donde se guardan los datos de la sesión

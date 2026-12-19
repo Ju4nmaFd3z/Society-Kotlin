@@ -28,6 +28,8 @@ import com.alanturing.society.feature.crearcontenidograph.navigateToCrearConteni
 import com.alanturing.society.feature.crearcontenidograph.navigateToEleccionEstilo
 import com.alanturing.society.feature.crearcontenidograph.navigateToFotosLocal
 import com.alanturing.society.feature.empezamos.empezamosDestination
+import com.alanturing.society.feature.favoritos.favoritosDestination
+import com.alanturing.society.feature.favoritos.navigateToFavoritos
 import com.alanturing.society.feature.home.homeDestination
 import com.alanturing.society.feature.home.navigateToHome
 import com.alanturing.society.feature.perfil.navigateToPerfil
@@ -171,7 +173,13 @@ fun SocietyNavHost(
 
         perfilDestination(
             onDatosLocal = { navController.navigateToAsiTeVeInternet("restaurante_demo", true) }, // TODO: restauranteId real del local
+            onFavoritos = { navController.navigateToFavoritos() },
             onCerrarSesion = { navController.navigateToBienvenida() } // TODO: vaciar la pila para que atrás no vuelva al Perfil
+        )
+
+        favoritosDestination(
+            onPieza = { piezaId -> navController.navigateToContenidoCreado(piezaId) },
+            onVolver = { navController.popBackStack() }
         )
 
         calendarioDestination(

@@ -12,11 +12,13 @@ fun NavController.navigateToPerfil() = navigate(PerfilRoute)
 // Lo que se muestra cuando la ruta está activa
 fun NavGraphBuilder.perfilDestination(
     onDatosLocal: () -> Unit,
+    onFavoritos: () -> Unit,
     onCerrarSesion: () -> Unit,
 ) {
     composable<PerfilRoute> {
         PerfilScreen(
             onDatosLocal = onDatosLocal,
+            onFavoritos = onFavoritos,
             onCerrarSesion = onCerrarSesion
         )
     }

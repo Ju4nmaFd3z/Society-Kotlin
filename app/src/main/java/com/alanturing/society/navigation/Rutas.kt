@@ -70,6 +70,10 @@ data object CampanaMedidaRoute
 @Serializable
 data object PerfilRoute
 
+// Favoritas, desde 13 Perfil (SOCIETY-167). No recibe datos: las piezas salen de Room
+@Serializable
+data object FavoritosRoute
+
 // 15 Calendario (P1). No recibe datos
 @Serializable
 data object CalendarioRoute

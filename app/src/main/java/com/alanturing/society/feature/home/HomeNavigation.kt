@@ -29,6 +29,7 @@ fun NavGraphBuilder.homeDestination(
         val viewModel: HomeViewModel = hiltViewModel()
         val estado by viewModel.estado.collectAsState()
         val salida by viewModel.salida.collectAsState()
+        val favoritas by viewModel.favoritas.collectAsState()
 
         // Navega una sola vez cuando el ViewModel decide salir
         LaunchedEffect(salida) {
@@ -45,6 +46,8 @@ fun NavGraphBuilder.homeDestination(
             onCrearContenido = onCrearContenido,
             onOportunidad = onOportunidad,
             onPieza = onPieza,
+            favoritas = favoritas,
+            onFavorita = viewModel::alternarFavorita,
             onCampanaMedida = onCampanaMedida,
             onCalendario = onCalendario,
             onPerfil = onPerfil

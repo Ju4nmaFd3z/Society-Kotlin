@@ -196,6 +196,10 @@
     <string name="home_estilos">Estilos que funcionan</string>
     <string name="home_piezas_recientes">Tus piezas recientes</string>
     <string name="home_sin_piezas">Todavía no has creado ninguna pieza.</string>
+    <string name="home_marcar_favorita">Marcar como favorita</string>
+    <string name="home_quitar_favorita">Quitar de favoritas</string>
+    <string name="favoritos_titulo">Mis favoritas</string>
+    <string name="favoritos_vacia">Todavía no tienes favoritas. Toca el corazón de una pieza en la Home para guardarla aquí.</string>
     <string name="home_formato_carrusel">Carrusel</string>
     <string name="home_formato_historia">Historia</string>
     <string name="home_estado_borrador">Borrador</string>

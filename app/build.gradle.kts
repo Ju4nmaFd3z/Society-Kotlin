@@ -69,4 +69,7 @@ dependencies {
     implementation(libs.okhttp) // Cliente HTTP con el AuthInterceptor
     implementation(libs.androidx.credentials) // Credential Manager: correo y contraseña guardados en el sistema
     implementation(libs.androidx.credentials.play.services.auth) // Credential Manager en Android 13 o menos
+    implementation(libs.androidx.room.runtime) // Room: favoritos guardados en el móvil
+    implementation(libs.androidx.room.ktx) // Flow y corrutinas en los DAO
+    ksp(libs.androidx.room.compiler) // Genera el código de los DAO y la base de datos
 }

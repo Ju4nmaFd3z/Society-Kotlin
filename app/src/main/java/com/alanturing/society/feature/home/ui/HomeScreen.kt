@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -53,6 +54,7 @@ import com.alanturing.society.ui.component.BotonCristal
 import com.alanturing.society.ui.component.Estrellas
 import com.alanturing.society.ui.component.TarjetaCristal
 import com.alanturing.society.ui.theme.AzulInterfaz
+import com.alanturing.society.ui.theme.Blanco
 import com.alanturing.society.ui.theme.DynaPuff
 import com.alanturing.society.ui.theme.Nunito
 import com.alanturing.society.ui.theme.PapelInterfaz
@@ -85,6 +87,8 @@ fun HomeScreen(
     onCrearContenido: () -> Unit,
     onOportunidad: (String) -> Unit,
     onPieza: (String) -> Unit,
+    favoritas: Set<String>,                // ids de las piezas marcadas
+    onFavorita: (PiezaReciente) -> Unit,
     onCampanaMedida: () -> Unit,
     onCalendario: () -> Unit,
     onPerfil: () -> Unit,
@@ -104,6 +108,8 @@ fun HomeScreen(
                 onCrearContenido = onCrearContenido,
                 onOportunidad = onOportunidad,
                 onPieza = onPieza,
+                favoritas = favoritas,
+                onFavorita = onFavorita,
                 onCampanaMedida = onCampanaMedida,
                 modifier = Modifier.padding(relleno)
             )
@@ -117,6 +123,8 @@ private fun ContenidoHome(
     onCrearContenido: () -> Unit,
     onOportunidad: (String) -> Unit,
     onPieza: (String) -> Unit,
+    favoritas: Set<String>,
+    onFavorita: (PiezaReciente) -> Unit,
     onCampanaMedida: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -146,7 +154,7 @@ private fun ContenidoHome(
         }
 
         item { TituloSeccion(R.string.home_piezas_recientes) }
-        item { FilaPiezasRecientes(estado.piezasRecientes, onPieza) }
+        item { FilaPiezasRecientes(estado.piezasRecientes, favoritas, onPieza, onFavorita) }
     }
 }
 
@@ -246,7 +254,12 @@ private fun FilaEstilos(estilos: List<Estilo>) {
 }
 
 @Composable
-private fun FilaPiezasRecientes(piezas: List<PiezaReciente>, onPieza: (String) -> Unit) {
+private fun FilaPiezasRecientes(
+    piezas: List<PiezaReciente>,
+    favoritas: Set<String>,
+    onPieza: (String) -> Unit,
+    onFavorita: (PiezaReciente) -> Unit
+) {
     if (piezas.isEmpty()) {
         Text(text = stringResource(R.string.home_sin_piezas), style = estiloAviso)
         return
@@ -260,7 +273,15 @@ private fun FilaPiezasRecientes(piezas: List<PiezaReciente>, onPieza: (String) -
                     .clickable { onPieza(pieza.id) },
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                MiniaturaPieza(pieza.miniaturaUrl)
+                Box {
+                    MiniaturaPieza(pieza.miniaturaUrl)
+                    // Botón propio encima de la miniatura: tocar el corazón no abre la pieza
+                    BotonFavorita(
+                        esFavorita = pieza.id in favoritas,
+                        onClick = { onFavorita(pieza) },
+                        modifier = Modifier.align(Alignment.TopEnd).padding(4.dp)
+                    )
+                }
                 Text(
                     text = stringResource(nombreDeFormato(pieza.formato)),
                     style = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp, color = TintaInterfaz)
@@ -285,6 +306,23 @@ private fun MiniaturaPieza(miniaturaUrl: String?) {
         AsyncImage(model = miniaturaUrl, contentDescription = null, contentScale = ContentScale.Crop, modifier = cuadro)
     } else {
         Box(modifier = cuadro)
+    }
+}
+
+@Composable
+private fun BotonFavorita(esFavorita: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    IconButton(
+        onClick = onClick,
+        modifier = modifier
+            .size(32.dp)
+            .background(Blanco.copy(alpha = 0.85f), CircleShape)
+    ) {
+        Icon(
+            imageVector = if (esFavorita) IconosHome.CorazonRelleno else IconosHome.Corazon,
+            contentDescription = stringResource(if (esFavorita) R.string.home_quitar_favorita else R.string.home_marcar_favorita),
+            tint = if (esFavorita) AzulInterfaz else TintaInterfaz,
+            modifier = Modifier.size(18.dp)
+        )
     }
 }
 
@@ -328,6 +366,7 @@ private fun PreviewHome(estado: HomeUiState) {
     HomeScreen(
         estado = estado,
         onReintentar = {}, onCrearContenido = {}, onOportunidad = {}, onPieza = {},
+        favoritas = setOf(piezasFicticias.first().id), onFavorita = {},
         onCampanaMedida = {}, onCalendario = {}, onPerfil = {}
     )
 }

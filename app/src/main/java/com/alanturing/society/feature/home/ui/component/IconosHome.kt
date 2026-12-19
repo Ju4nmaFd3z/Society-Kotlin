@@ -9,7 +9,7 @@ import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
 
 /**
- * Iconos de trazo de la barra inferior y la campana. Van en código porque la app no
+ * Iconos de trazo de la barra inferior, la campana y el corazón de favoritas. Van en código porque la app no
  * incluye material-icons y la issue no toca res/drawable. Icon los tiñe con su tint.
  */
 object IconosHome {
@@ -32,10 +32,18 @@ object IconosHome {
     val Campana: ImageVector by lazy {
         icono("Campana", "M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z", "M10 20.5a2 2 0 0 0 4 0")
     }
+    val Corazon: ImageVector by lazy {
+        icono("Corazon", CORAZON)
+    }
+    val CorazonRelleno: ImageVector by lazy {
+        icono("CorazonRelleno", CORAZON, relleno = true)
+    }
 }
 
+private const val CORAZON = "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"
+
 // Un icono de 24 dp hecho con trazos redondeados, como los de res/drawable
-private fun icono(nombre: String, vararg trazos: String): ImageVector =
+private fun icono(nombre: String, vararg trazos: String, relleno: Boolean = false): ImageVector =
     ImageVector.Builder(
         name = nombre,
         defaultWidth = 24.dp,
@@ -46,6 +54,7 @@ private fun icono(nombre: String, vararg trazos: String): ImageVector =
         trazos.forEach { trazo ->
             addPath(
                 pathData = addPathNodes(trazo),
+                fill = if (relleno) SolidColor(Color.Black) else null,
                 stroke = SolidColor(Color.Black),
                 strokeLineWidth = 2f,
                 strokeLineCap = StrokeCap.Round,

@@ -20,6 +20,7 @@ retrofit = "3.0.0" # La misma versión que usa el repositorio de clase PokeDex26
 datastore = "1.3.0"
 okhttp = "4.12.0"
 credentials = "1.6.0" # Credential Manager: guarda y recupera el correo y la contraseña del gestor del sistema
+room = "2.8.4" # Room: base de datos local con SQLite, la usan los favoritos
 
 
 [libraries]
@@ -60,6 +61,12 @@ okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhtt
 # Credential Manager y su puente con Google Play Services, que hace falta en Android 13 o menos (minSdk 31)
 androidx-credentials = { group = "androidx.credentials", name = "credentials", version.ref = "credentials" }
 androidx-credentials-play-services-auth = { group = "androidx.credentials", name = "credentials-play-services-auth", version.ref = "credentials" }
+# Room: tablas en el móvil que se leen sin red
+androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+# Flow y suspend en los DAO
+androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
+# Genera el código de los @Dao y la @Database, se usa con ksp(...)
+androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
 
 
 [plugins]

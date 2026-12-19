@@ -49,6 +49,10 @@ import com.alanturing.society.feature.home.data.remote.HomeDataSource
 import com.alanturing.society.feature.home.data.remote.HomeFakeDataSource
 import com.alanturing.society.feature.home.data.repository.HomeRepository
 import com.alanturing.society.feature.home.data.repository.HomeRepositoryImpl
+import com.alanturing.society.feature.favoritos.data.local.FavoritoLocalDataSource
+import com.alanturing.society.feature.favoritos.data.local.FavoritoRoom
+import com.alanturing.society.feature.favoritos.data.repository.FavoritoRepository
+import com.alanturing.society.feature.favoritos.data.repository.FavoritoRepositoryImpl
 
 
 @Module
@@ -152,4 +156,13 @@ interface AppModule {
     @Binds
     @Singleton
     fun bindsContenidoRepository(repo: ContenidoRepositoryImpl): ContenidoRepository
+
+    // Piezas favoritas guardadas en Room, se ven sin red (SOCIETY-167)
+    @Binds
+    @Singleton
+    fun bindsFavoritoLocalDataSource(ds: FavoritoRoom): FavoritoLocalDataSource
+
+    @Binds
+    @Singleton
+    fun bindsFavoritoRepository(repo: FavoritoRepositoryImpl): FavoritoRepository
 }

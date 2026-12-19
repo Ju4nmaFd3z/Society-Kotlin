@@ -37,7 +37,8 @@ Todas las rutas están en `navigation/Rutas.kt`, una por pantalla, con los datos
 | `PublicarContenidoRoute` | 09P Publicar contenido | `publicarcontenido` | `piezaId` | Publicar en Instagram → 05 |
 | `CampanaPropuestaRoute` | 11 Campaña propuesta | `campanapropuesta` | `oportunidadId` | Crear campaña → 06 |
 | `CampanaMedidaRoute` | 12 Campaña a medida (P1) | `campanamedida` | Nada | Crear plan de campaña → 11 |
-| `PerfilRoute` | 13 Perfil | `perfil` | Nada | Datos del local → 04 en modo edición · Cerrar sesión → 01 |
+| `PerfilRoute` | 13 Perfil | `perfil` | Nada | Datos del local → 04 en modo edición · Mis favoritas → Favoritas · Cerrar sesión → 01 |
+| `FavoritosRoute` | Favoritas (fuera de S01–S15) | `favoritos` | Nada, las piezas salen de Room | Pieza → 09 · Atrás → 13 |
 | `CalendarioRoute` | 15 Calendario (P1) | `calendario` | Nada | Ver pieza → 09 |
 
 10 Notificaciones y 14 Estadísticas quedan fuera del MVP y no tienen ruta.
@@ -152,13 +153,13 @@ Carpeta: `feature/home/`, dentro de `app/src/main/java/com/alanturing/society/`.
 | --- | --- |
 | `HomeNavigation.kt` | El destino de la ruta `HomeRoute`. Pasa el id de la oportunidad o la pieza tocada y navega a 01A cuando el ViewModel lo pide. |
 | `ui/HomeScreen.kt` | La pantalla en Compose: un `Scaffold` con la barra inferior y, encima, la cabecera con el nombre, las estrellas y las reseñas, y la campana desactivada; una tarjeta por oportunidad o «Crea tu primera pieza» si no hay; «Crea algo nuevo»; «Estilos que funcionan» en una fila con las imágenes de Coil; y hasta cinco piezas recientes. Mientras carga, esqueletos; si falla, «Reintentar». |
-| `ui/HomeViewModel.kt` | Pide `GET /restaurantes/mio` para saber qué local es y, con su id, lanza a la vez con `async` el resumen de Google, las oportunidades, las piezas y los estilos. Sin local u oportunidades, error; sin resumen, la cabecera va sin estrellas; sin piezas o estilos, listas vacías. Ante un 401 cierra la sesión y avisa de ir a 01A. |
+| `ui/HomeViewModel.kt` | Pide `GET /restaurantes/mio` para saber qué local es y, con su id, lanza a la vez con `async` el resumen de Google, las oportunidades, las piezas y los estilos. Sin local u oportunidades, error; sin resumen, la cabecera va sin estrellas; sin piezas o estilos, listas vacías. Ante un 401 cierra la sesión y avisa de ir a 01A. Aparte de ese estado expone `favoritas`, los ids marcados que lee de Room, y `alternarFavorita` para el corazón de cada pieza. |
 | `ui/HomeUiState.kt` | El estado de la pantalla (cargando, error o con datos) y `SalidaHome`, la salida a 01A. |
 | `ui/component/TarjetaOportunidad.kt` | La tarjeta de cristal de una oportunidad: categoría, etiqueta de confianza, título, motivo y piezas sugeridas. |
 | `ui/component/EtiquetaConfianza.kt` | Tres barras y la palabra (Observado, Estimado o Hipótesis), como la etiqueta del panel web (D-23). |
 | `ui/component/BarraInferiorHome.kt` | Inicio, Calendario, +, Estadísticas desactivada con «Próximamente» y Perfil. |
 | `ui/component/EsqueletoHome.kt` | La forma de la Home mientras carga, con bloques que laten. |
-| `ui/component/IconosHome.kt` | Los iconos de la barra y la campana, dibujados en código porque la app no incluye `material-icons`. |
+| `ui/component/IconosHome.kt` | Los iconos de la barra, la campana y el corazón de favoritas (vacío y relleno), dibujados en código porque la app no incluye `material-icons`. |
 | `data/remote/HomeDataSource.kt` | Lo que la Home pide al servidor: oportunidades (con la respuesta sellada `RespuestaOportunidades`), piezas recientes y estilos. |
 | `data/remote/HomeFakeDataSource.kt` | Los datos del local ficticio mientras no existan las rutas (SOCIETY-77): tres oportunidades, una por nivel de confianza y sin cifras (D-11), dos piezas y cuatro estilos con imágenes de relleno. |
 | `data/repository/HomeRepository.kt` y `HomeRepositoryImpl.kt` | Lo que usa el ViewModel. Ordena las piezas de la más nueva a la más vieja y se queda con cinco. El resumen de Google lo pide con `FichaDataSource`, el mismo de 04. |
@@ -169,3 +170,25 @@ Carpeta: `feature/home/`, dentro de `app/src/main/java/com/alanturing/society/`.
 Para pasar a datos reales hay que crear `HomeRemoteDataSource` con las rutas de SOCIETY-77 y cambiar el `@Binds` de `AppModule`, que tiene un TODO.
 
 Estado: el local y la valoración salen de la API de Society; las oportunidades, las piezas y los estilos son simulados.
+
+## Favoritas (SOCIETY-167)
+
+No es una pantalla del diseño: la pidió el profesor de Kotlin para usar Room. Se marca una pieza con el corazón de «Tus piezas recientes» en 05 y la lista se abre desde 13 · Perfil, botón «Mis favoritas». Como solo lee Room, funciona con el móvil sin conexión.
+
+Carpeta: `feature/favoritos/`, dentro de `app/src/main/java/com/alanturing/society/`. La base de datos y su módulo de Hilt están en `core/`.
+
+| Archivo | Función |
+| --- | --- |
+| `core/AppDatabase.kt` | La base de datos de Room de toda la app, versión 1, con la tabla `pieza_favorita`. Si cambia una tabla hay que subir la versión y escribir una `Migration`. |
+| `core/di/DatabaseModule.kt` | Crea la base de datos una sola vez (fichero `society.db`) y da el DAO. |
+| `data/local/PiezaFavoritaEntity.kt` | La fila de la tabla: id, formato y estado como texto, miniatura, fecha en días (`toEpochDay`) y cuándo se marcó. |
+| `data/local/FavoritoDao.kt` | Las consultas: todas las favoritas como `Flow`, de la última marcada a la primera; guardar con `@Upsert`; quitar por id. |
+| `data/local/FavoritoLocalDataSource.kt` y `FavoritoRoom.kt` | La interfaz y su versión con Room. `FavoritoRoom` traduce entre la fila y `PiezaReciente`, y descarta las filas con un formato o un estado que la app ya no conoce. |
+| `data/repository/FavoritoRepository.kt` y `FavoritoRepositoryImpl.kt` | Lo que usan la Home y la lista. Solo tiene la fuente local, porque el contrato no tiene ruta de favoritos. |
+| `FavoritosNavigation.kt` | El destino de la ruta `FavoritosRoute`. |
+| `ui/FavoritosScreen.kt` | La lista: miniatura, formato, estado y fecha, y el corazón para quitarla. Sin favoritas, un aviso. |
+| `ui/FavoritosViewModel.kt` y `FavoritosUiState.kt` | Convierte el `Flow` de Room en el estado de la pantalla: cargando, vacía o con favoritas. No hay estado de error. |
+
+Pruebas: `FavoritoRoomTest` (traducción entre fila y pieza, en `app/src/test`) y `FavoritoDaoTest` (consultas contra un SQLite en memoria, en `app/src/androidTest`, necesita emulador).
+
+Estado: funciona con las piezas simuladas de la Home. Las miniaturas son URL firmadas que caducan en una hora, así que sin red solo se ven si Coil las tiene en caché. La tabla no se vacía al cerrar sesión.

@@ -6,8 +6,8 @@ Recursos de otros autores que la app incluye y la licencia con la que se distrib
 
 | Fuente | Archivos | Licencia |
 | --- | --- | --- |
-| DynaPuff | `app/src/main/res/font/dynapuff_bold.ttf` | SIL Open Font License 1.1 |
-| Nunito | `app/src/main/res/font/nunito_medium.ttf`, `nunito_semibold.ttf`, `nunito_bold.ttf`, `nunito_extrabold.ttf` | SIL Open Font License 1.1 |
+| DynaPuff | `app/src/main/res/font/dynapuff_variable.ttf` | SIL Open Font License 1.1 |
+| Nunito | `app/src/main/res/font/nunito_variable.ttf` | SIL Open Font License 1.1 |
 
 - Nunito: Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
 - DynaPuff: Copyright 2021 The DynaPuff Project Authors (https://github.com/googlefonts/dynapuff)

@@ -54,9 +54,6 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             SocietyTheme {
-                // Sin Scaffold ni padding: la navegación ocupa toda la pantalla, también debajo de
-                // las barras del sistema. Cada pantalla se aparta de ellas una sola vez, y las del
-                // alta pintan el fondo de grafiti de borde a borde (SOCIETY-162)
                 Box(
                     modifier = Modifier
                         .fillMaxSize()

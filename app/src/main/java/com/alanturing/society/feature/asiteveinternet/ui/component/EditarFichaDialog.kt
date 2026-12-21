@@ -1,39 +1,17 @@
 package com.alanturing.society.feature.asiteveinternet.ui.component
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.*
 import com.alanturing.society.R
 import com.alanturing.society.feature.asiteveinternet.model.Ficha
-import com.alanturing.society.feature.asiteveinternet.ui.BloqueFicha
-import com.alanturing.society.feature.asiteveinternet.ui.ErrorCampo
-import com.alanturing.society.feature.asiteveinternet.ui.ErrorGuardar
-import com.alanturing.society.feature.asiteveinternet.ui.errorNombre
-import com.alanturing.society.feature.asiteveinternet.ui.errorTexto
-import com.alanturing.society.feature.asiteveinternet.ui.errorTonos
-import com.alanturing.society.feature.asiteveinternet.ui.separarTonos
+import com.alanturing.society.feature.asiteveinternet.ui.*
+import com.alanturing.society.ui.component.*
+import com.alanturing.society.ui.theme.*
 
-/**
- * Modal M04 · Edición de un bloque de la ficha. Se abre con el lápiz de «Tu local» o de
- * «Cómo hablas», empieza con lo que hay ahora y solo deja guardar si los campos cumplen las
- * reglas de la API. Mientras guarda, los botones se bloquean.
- */
 @Composable
 fun EditarFichaDialog(
     bloque: BloqueFicha,
@@ -62,70 +40,26 @@ fun EditarFichaDialog(
     }
     val sePuedeGuardar = error1 == null && error2 == null && !guardando
 
-    AlertDialog(
-        onDismissRequest = onCerrar,
-        title = {
-            Text(stringResource(if (bloque == BloqueFicha.TU_LOCAL) R.string.m04_titulo_tu_local else R.string.m04_titulo_como_hablas))
+    val local = bloque == BloqueFicha.TU_LOCAL
+    DialogoSociety(
+        stringResource(if (local) R.string.m04_titulo_tu_local else R.string.m04_titulo_como_hablas),
+        stringResource(R.string.m04_guardar), stringResource(R.string.m04_cancelar), guardando,
+        onConfirmar = {
+            if (local) onGuardarTuLocal(campo1, campo2)
+            else onGuardarComoHablas(separarTonos(campo1), campo2)
         },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                OutlinedTextField(
-                    value = campo1,
-                    onValueChange = { campo1 = it },
-                    label = { Text(stringResource(if (bloque == BloqueFicha.TU_LOCAL) R.string.m04_nombre else R.string.m04_tonos)) },
-                    isError = error1 != null,
-                    supportingText = {
-                        when {
-                            error1 != null -> Text(stringResource(textoErrorCampo(error1)))
-                            bloque == BloqueFicha.COMO_HABLAS -> Text(stringResource(R.string.m04_tonos_ayuda))
-                        }
-                    },
-                    singleLine = true,
-                    enabled = !guardando,
-                    modifier = Modifier.fillMaxWidth()
-                )
-                OutlinedTextField(
-                    value = campo2,
-                    onValueChange = { campo2 = it },
-                    label = { Text(stringResource(if (bloque == BloqueFicha.TU_LOCAL) R.string.m04_descripcion else R.string.m04_frase)) },
-                    isError = error2 != null,
-                    supportingText = { if (error2 != null) Text(stringResource(textoErrorCampo(error2))) },
-                    minLines = 2,
-                    maxLines = 4,
-                    enabled = !guardando,
-                    modifier = Modifier.fillMaxWidth()
-                )
-                // Por qué no se ha guardado: el mensaje de la API si lo hay, o uno nuestro
-                if (error != null) {
-                    Text(
-                        text = if (error == ErrorGuardar.INVALIDO && mensajeApi != null) mensajeApi else stringResource(textoErrorGuardar(error)),
-                        color = MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                }
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = {
-                    if (bloque == BloqueFicha.TU_LOCAL) onGuardarTuLocal(campo1, campo2)
-                    else onGuardarComoHablas(separarTonos(campo1), campo2)
-                },
-                enabled = sePuedeGuardar
-            ) {
-                if (guardando) {
-                    CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
-                } else {
-                    Text(stringResource(R.string.m04_guardar))
-                }
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onCerrar, enabled = !guardando) {
-                Text(stringResource(R.string.m04_cancelar))
-            }
-        }
-    )
+        onCerrar = onCerrar, activo = sePuedeGuardar
+    ) {
+        Campo(campo1, { campo1 = it }, stringResource(if (local) R.string.m04_nombre else R.string.m04_tonos),
+            !guardando, error1?.let { stringResource(textoErrorCampo(it)) })
+        if (!local && error1 == null) Text(stringResource(R.string.m04_tonos_ayuda), style = TextoParrafo)
+        Campo(campo2, { campo2 = it }, stringResource(if (local) R.string.m04_descripcion else R.string.m04_frase),
+            !guardando, error2?.let { stringResource(textoErrorCampo(it)) }, lineas = 3)
+        if (error != null) Aviso(
+            if (error == ErrorGuardar.INVALIDO && mensajeApi != null) mensajeApi
+            else stringResource(textoErrorGuardar(error))
+        )
+    }
 }
 
 private fun textoErrorCampo(error: ErrorCampo): Int = when (error) {

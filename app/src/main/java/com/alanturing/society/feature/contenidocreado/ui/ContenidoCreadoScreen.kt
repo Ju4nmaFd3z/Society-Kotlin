@@ -3,33 +3,19 @@ package com.alanturing.society.feature.contenidocreado.ui
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -49,28 +35,13 @@ import com.alanturing.society.feature.contenidocreado.model.EstadoDiapositiva
 import com.alanturing.society.feature.contenidocreado.model.EstadoPieza
 import com.alanturing.society.feature.contenidocreado.model.PiezaGenerada
 import com.alanturing.society.feature.crearcontenidograph.model.Formato
-import com.alanturing.society.ui.component.BotonCristal
-import com.alanturing.society.ui.component.PantallaAlta
-import com.alanturing.society.ui.theme.Alerta
-import com.alanturing.society.ui.theme.AzulInterfaz
-import com.alanturing.society.ui.theme.Nunito
-import com.alanturing.society.ui.theme.Positivo
-import com.alanturing.society.ui.theme.TextoSecundario
-import com.alanturing.society.ui.theme.TextoTerciario
-import com.alanturing.society.ui.theme.TintaInterfaz
+import com.alanturing.society.ui.component.*
+import com.alanturing.society.ui.theme.*
 
-// Las tarjetas blancas de dentro de la hoja, como en el resto de pantallas
 private val formaTarjeta = RoundedCornerShape(20.dp)
-
-private fun Modifier.tarjetaBlanca(): Modifier = this
-    .fillMaxWidth()
-    .clip(formaTarjeta)
-    .background(Color.White.copy(alpha = 0.85f))
-    .border(1.dp, Color.White, formaTarjeta)
-
-private val estiloEtiqueta = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Black, fontSize = 12.sp, letterSpacing = 1.sp, color = TextoTerciario)
-private val estiloTexto = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Medium, fontSize = 14.sp, lineHeight = 20.sp, color = TextoSecundario)
-private val estiloAviso = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, lineHeight = 18.sp, color = TextoTerciario)
+private val estiloEtiqueta = TituloSeccion.copy(fontSize = 18.sp)
+private val estiloTexto = TextoParrafo.copy(color = TextoClaro)
+private val estiloAviso = TextoParrafo.copy(fontSize = 14.sp, lineHeight = 19.sp)
 
 /**
  * Pantalla 09 · Contenido creado: el progreso mientras se genera, la diapositiva elegida en
@@ -88,61 +59,39 @@ fun ContenidoCreadoScreen(
     onReintentar: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    PantallaAlta(
-        titulo = stringResource(R.string.crear_titulo),
-        tituloAzul = stringResource(R.string.crear_titulo_azul),
-        mascota = R.drawable.mascota_destellos,
-        onVolver = onVolver,
-        modifier = modifier
+    val pieza = estado.pieza
+    val titulo = when {
+        pieza == null -> R.string.contenido_titulo
+        pieza.enMarcha() -> R.string.contenido_creando
+        pieza.formato == Formato.HISTORIA -> R.string.contenido_historia
+        else -> R.string.contenido_carrusel
+    }
+    PantallaSociety(
+        stringResource(titulo), R.drawable.escena_listo, onVolver, modifier,
+        pie = {
+            if (pieza != null) {
+                if (pieza.todasGeneradas()) {
+                    BotonPrincipal(stringResource(R.string.contenido_publicar), onPublicar, enabled = !estado.enviandoCambio)
+                }
+                BotonTexto(stringResource(R.string.contenido_seguir_luego), onVolver)
+            }
+        }
     ) {
         when (val pantalla = estado.pantalla) {
-            PantallaContenido.Cargando -> Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = AzulInterfaz)
+            PantallaContenido.Cargando -> EstadoOcupado(stringResource(R.string.cargando))
+            is PantallaContenido.Error -> PanelError(pantalla.motivo, onReintentar, onVolver)
+            is PantallaContenido.ConPieza -> {
+                val actual = pantalla.pieza
+                if (actual.enMarcha()) TarjetaProgreso(actual)
+                estado.diapositivaActual?.let { diapositiva ->
+                    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        DiapositivaGrande(diapositiva, actual.formato, actual.diapositivas.size)
+                        TiraDiapositivas(actual, estado.actual, onElegir)
+                    }
+                    PanelCambio(estado, actual, diapositiva, onComentario, onRegenerar)
+                }
             }
-            is PantallaContenido.Error -> PanelError(pantalla.motivo, onReintentar = onReintentar, onVolver = onVolver)
-            is PantallaContenido.ConPieza -> PiezaConDiapositivas(estado, pantalla.pieza, onElegir, onComentario, onRegenerar, onPublicar, onVolver)
-        }
-    }
-}
-
-@Composable
-private fun ColumnScope.PiezaConDiapositivas(
-    estado: ContenidoCreadoUiState,
-    pieza: PiezaGenerada,
-    onElegir: (Int) -> Unit,
-    onComentario: (String) -> Unit,
-    onRegenerar: () -> Unit,
-    onPublicar: () -> Unit,
-    onVolver: () -> Unit
-) {
-    // La pieza se desplaza; los botones se quedan siempre abajo
-    Column(
-        modifier = Modifier
-            .weight(1f)
-            .verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        if (pieza.enMarcha()) TarjetaProgreso(pieza)
-
-        val diapositiva = estado.diapositivaActual
-        if (diapositiva != null) {
-            DiapositivaGrande(diapositiva, pieza.formato, total = pieza.diapositivas.size)
-            TiraDiapositivas(pieza, actual = estado.actual, onElegir = onElegir)
-            PanelCambio(estado, pieza, diapositiva, onComentario, onRegenerar)
-        }
-    }
-
-    Column(modifier = Modifier.fillMaxWidth().padding(top = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        BotonCristal(
-            texto = stringResource(R.string.contenido_publicar),
-            onClick = onPublicar,
-            enabled = pieza.todasGeneradas(),
-            modifier = Modifier.fillMaxWidth()
-        )
-        // La pieza ya está guardada en la API: se puede volver a ella desde la Home
-        TextButton(onClick = onVolver) {
-            Text(stringResource(R.string.contenido_seguir_luego), style = estiloAviso.copy(color = AzulInterfaz, fontWeight = FontWeight.Black))
         }
     }
 }
@@ -152,7 +101,7 @@ private fun ColumnScope.PiezaConDiapositivas(
 private fun TarjetaProgreso(pieza: PiezaGenerada) {
     val total = pieza.diapositivas.size
     Column(
-        modifier = Modifier.tarjetaBlanca().padding(16.dp),
+        modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -163,7 +112,7 @@ private fun TarjetaProgreso(pieza: PiezaGenerada) {
                     stringResource(R.string.contenido_progreso, minOf(pieza.generadas() + 1, total), total)
                 },
                 modifier = Modifier.weight(1f),
-                style = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Black, fontSize = 20.sp, color = TintaInterfaz)
+                style = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Black, fontSize = 20.sp, color = TextoClaro)
             )
             // D-19: tiempo estimado, solo si la API lo manda
             pieza.tiempoRestanteSeg?.let {
@@ -174,8 +123,8 @@ private fun TarjetaProgreso(pieza: PiezaGenerada) {
             LinearProgressIndicator(
                 progress = { pieza.generadas() / total.toFloat() },
                 modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(50)),
-                color = AzulInterfaz,
-                trackColor = AzulInterfaz.copy(alpha = 0.12f)
+                color = Hielo,
+                trackColor = Capa, gapSize = 0.dp, drawStopIndicator = {}
             )
         }
         // D-19: no hay «Avisarme cuando termine», así que se pide no salir
@@ -188,11 +137,11 @@ private fun TarjetaProgreso(pieza: PiezaGenerada) {
 private fun DiapositivaGrande(diapositiva: Diapositiva, formato: Formato, total: Int) {
     Box(
         modifier = Modifier
-            .fillMaxWidth(if (formato == Formato.HISTORIA) 0.7f else 1f)
+            .fillMaxWidth(if (formato == Formato.HISTORIA) 0.49f else 0.76f)
             .aspectRatio(if (formato == Formato.HISTORIA) 9f / 16f else 4f / 5f)
             .clip(formaTarjeta)
-            .background(Color.White.copy(alpha = 0.6f))
-            .border(1.dp, Color.White, formaTarjeta),
+            .background(CampoFondo)
+            .border(1.dp, CampoBorde, formaTarjeta),
         contentAlignment = Alignment.Center
     ) {
         if (diapositiva.imagenUrl != null) {
@@ -206,7 +155,7 @@ private fun DiapositivaGrande(diapositiva: Diapositiva, formato: Formato, total:
         when (diapositiva.estado) {
             EstadoDiapositiva.GENERADA -> Unit
             EstadoDiapositiva.GENERANDO -> Capa {
-                CircularProgressIndicator(color = AzulInterfaz)
+                CircularProgressIndicator(color = Hielo)
                 Text(stringResource(R.string.contenido_estado_generando), style = estiloAviso)
             }
             EstadoDiapositiva.PENDIENTE -> Capa {
@@ -223,17 +172,17 @@ private fun DiapositivaGrande(diapositiva: Diapositiva, formato: Formato, total:
         Text(
             text = stringResource(R.string.contenido_posicion, diapositiva.posicion, total),
             modifier = Modifier
-                .align(Alignment.TopStart)
+                .align(Alignment.TopEnd)
                 .padding(10.dp)
                 .clip(RoundedCornerShape(50))
-                .background(Color.White.copy(alpha = 0.9f))
+                .background(Fondo.copy(alpha = 0.90f))
                 .padding(horizontal = 10.dp, vertical = 4.dp),
-            style = estiloAviso.copy(color = TintaInterfaz, fontWeight = FontWeight.Black)
+            style = estiloAviso.copy(color = TextoClaro, fontWeight = FontWeight.Black)
         )
     }
     if (diapositiva.estado == EstadoDiapositiva.GENERADA && (diapositiva.funcion != null || diapositiva.texto != null)) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            diapositiva.funcion?.let { Text(it.uppercase(), style = estiloEtiqueta) }
+            diapositiva.funcion?.let { Text(it, style = estiloEtiqueta) }
             diapositiva.texto?.let { Text(it, style = estiloTexto) }
         }
     }
@@ -244,7 +193,7 @@ private fun Capa(contenido: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White.copy(alpha = 0.75f))
+            .background(Fondo.copy(alpha = 0.82f))
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -256,7 +205,7 @@ private fun Capa(contenido: @Composable ColumnScope.() -> Unit) {
 @Composable
 private fun TiraDiapositivas(pieza: PiezaGenerada, actual: Int, onElegir: (Int) -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        modifier = Modifier.horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         pieza.diapositivas.forEach { diapositiva ->
@@ -275,12 +224,12 @@ private fun Miniatura(diapositiva: Diapositiva, formato: Formato, elegida: Boole
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Box(
             modifier = Modifier
-                .width(64.dp)
+                .width(56.dp)
                 .aspectRatio(if (formato == Formato.HISTORIA) 9f / 16f else 4f / 5f)
                 .clip(formaTarjeta)
-                .background(Color.White.copy(alpha = 0.6f))
-                .border(if (elegida) 3.dp else 1.dp, if (elegida) AzulInterfaz else Color.White, formaTarjeta)
-                .clickable(role = Role.Tab, onClick = onClick),
+                .background(CampoFondo)
+                .border(if (elegida) 3.dp else 1.dp, if (elegida) Hielo else CampoBorde, formaTarjeta)
+                .selectable(elegida, role = Role.Tab, onClick = onClick),
             contentAlignment = Alignment.Center
         ) {
             if (diapositiva.imagenUrl != null) {
@@ -292,19 +241,19 @@ private fun Miniatura(diapositiva: Diapositiva, formato: Formato, elegida: Boole
                 )
             }
             if (diapositiva.estado == EstadoDiapositiva.GENERANDO) {
-                CircularProgressIndicator(color = AzulInterfaz, modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+                CircularProgressIndicator(color = Hielo, modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
             }
         }
         Text(
             text = stringResource(nombreDeEstado(diapositiva.estado)),
             style = estiloAviso.copy(
-                fontSize = 11.sp,
+                fontSize = 13.sp,
                 fontWeight = FontWeight.ExtraBold,
                 color = when (diapositiva.estado) {
-                    EstadoDiapositiva.GENERADA -> Positivo
-                    EstadoDiapositiva.GENERANDO -> AzulInterfaz
+                    EstadoDiapositiva.GENERADA -> Hielo
+                    EstadoDiapositiva.GENERANDO -> Hielo
                     EstadoDiapositiva.ERROR -> Alerta
-                    EstadoDiapositiva.PENDIENTE -> TextoTerciario
+                    EstadoDiapositiva.PENDIENTE -> TextoTenue
                 }
             )
         )
@@ -320,12 +269,12 @@ private fun PanelCambio(
     onComentario: (String) -> Unit,
     onRegenerar: () -> Unit
 ) {
-    Column(modifier = Modifier.tarjetaBlanca().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.contenido_cambiar).uppercase(), style = estiloEtiqueta, modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.contenido_cambiar), style = estiloEtiqueta, modifier = Modifier.weight(1f))
             Text(
                 text = stringResource(R.string.contenido_cambios, diapositiva.regeneracionesUsadas, CAMBIOS_MAX),
-                style = estiloAviso.copy(color = AzulInterfaz, fontWeight = FontWeight.Black)
+                style = estiloAviso.copy(color = Hielo, fontWeight = FontWeight.Black)
             )
         }
         when {
@@ -333,26 +282,20 @@ private fun PanelCambio(
             pieza.estado != EstadoPieza.LISTA -> Text(stringResource(R.string.contenido_espera_pieza), style = estiloAviso)
             diapositiva.estado == EstadoDiapositiva.GENERANDO -> Text(stringResource(R.string.contenido_espera_diapositiva), style = estiloAviso)
             else -> {
-                OutlinedTextField(
-                    value = estado.comentario,
-                    onValueChange = onComentario,
-                    placeholder = { Text(stringResource(R.string.contenido_cambio_ayuda)) },
-                    isError = estado.avisoCambio == AvisoCambio.COMENTARIO,
-                    supportingText = { Text(stringResource(R.string.contenido_contador, estado.comentario.length, COMENTARIO_MAX)) },
-                    minLines = 2,
-                    maxLines = 4,
-                    enabled = !estado.enviandoCambio,
-                    modifier = Modifier.fillMaxWidth()
-                )
+                Campo(estado.comentario, onComentario, stringResource(R.string.contenido_comentario),
+                    activo = !estado.enviandoCambio, ejemplo = stringResource(R.string.contenido_cambio_ayuda), lineas = 2)
+                Text(stringResource(R.string.contenido_contador, estado.comentario.length, COMENTARIO_MAX),
+                    Modifier.align(Alignment.End), style = estiloAviso)
                 estado.avisoCambio?.let { aviso ->
                     Text(
                         text = estado.mensajeCambio ?: stringResource(textoAviso(aviso)),
                         style = estiloAviso.copy(color = Alerta, fontWeight = FontWeight.ExtraBold)
                     )
                 }
-                BotonSecundario(
+                BotonPrincipal(
+                    fondo = CampoFondo, conFlecha = false,
                     texto = stringResource(if (estado.enviandoCambio) R.string.contenido_regenerando else R.string.contenido_regenerar),
-                    activo = pieza.puedeCambiar(diapositiva) && !estado.enviandoCambio,
+                    enabled = pieza.puedeCambiar(diapositiva) && !estado.enviandoCambio,
                     onClick = onRegenerar
                 )
             }
@@ -360,45 +303,20 @@ private fun PanelCambio(
     }
 }
 
-// Borde azul sobre blanco: el amarillo queda para «Descripción y hashtags»
-@Composable
-private fun BotonSecundario(texto: String, activo: Boolean, onClick: () -> Unit) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(formaTarjeta)
-            .background(Color.White.copy(alpha = if (activo) 0.85f else 0.4f))
-            .border(1.5.dp, AzulInterfaz.copy(alpha = if (activo) 0.5f else 0.15f), formaTarjeta)
-            .clickable(enabled = activo, role = Role.Button, onClick = onClick)
-            .padding(vertical = 14.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = texto,
-            style = TextStyle(
-                fontFamily = Nunito,
-                fontWeight = FontWeight.ExtraBold,
-                fontSize = 14.sp,
-                color = AzulInterfaz.copy(alpha = if (activo) 1f else 0.4f)
-            )
-        )
-    }
-}
-
 @Composable
 private fun PanelError(motivo: MotivoError, onReintentar: () -> Unit, onVolver: () -> Unit) {
-    Column(modifier = Modifier.tarjetaBlanca().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(
             text = stringResource(R.string.contenido_error_titulo),
-            style = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Black, fontSize = 18.sp, color = TintaInterfaz)
+            style = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Black, fontSize = 18.sp, color = TextoClaro)
         )
         Text(stringResource(textoMotivo(motivo)), style = estiloTexto)
         // Solo tiene sentido volver a mirar si la pieza puede seguir generándose en el servidor
         if (motivo == MotivoError.TIEMPO_AGOTADO) {
-            BotonCristal(texto = stringResource(R.string.contenido_reintentar), onClick = onReintentar, modifier = Modifier.fillMaxWidth())
+            BotonPrincipal(texto = stringResource(R.string.contenido_reintentar), onClick = onReintentar, modifier = Modifier.fillMaxWidth())
         }
         TextButton(onClick = onVolver, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-            Text(stringResource(R.string.contenido_volver), style = estiloAviso.copy(color = AzulInterfaz, fontWeight = FontWeight.Black))
+            Text(stringResource(R.string.contenido_volver), style = estiloAviso.copy(color = Hielo, fontWeight = FontWeight.Black))
         }
     }
 }

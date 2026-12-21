@@ -47,7 +47,8 @@ fun SocietyNavHost(
         modifier = modifier,
     ) {
         bienvenidaDestination(
-            onDescubrir = { navController.navigateToAcceso() }
+            onCrearCuenta = { navController.navigateToAcceso() },
+            onYaTengoCuenta = { navController.navigateToAcceso(iniciarSesion = true) }
         )
 
         accesoDestination(
@@ -157,9 +158,9 @@ fun SocietyNavHost(
             }
         )
 
-        publicarContenidoDestination(
-            onPublicado = { navController.navigateToHome() } // TODO: volver a la Home que ya está en la pila, sin crear otra
-        )
+        publicarContenidoDestination(navController) {
+            if (!navController.popBackStack<HomeRoute>(inclusive = false)) navController.navigateToHome()
+        }
 
         campanaPropuestaDestination(
             onCrearCampana = { navController.navigateToCrearContenido("campana_demo") } // TODO: campanaId real que devuelve la API

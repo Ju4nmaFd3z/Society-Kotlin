@@ -2,39 +2,44 @@
     <string name="app_name">society</string>
 
     <!-- Pantalla 02 · Empezamos -->
-    <!-- Pantallas del alta: segunda línea del título, en azul -->
-    <string name="alta_tu_local">tu local</string>
-    <string name="empezamos_titulo">Busca</string>
+    <string name="empezamos_titulo">Busca\ntu local</string>
+    <string name="empezamos_volver">Volver</string>
     <string name="empezamos_buscador">Nombre del local o zona</string>
-    <string name="empezamos_estado_inicial">No se han buscado locales todavía</string>
-    <string name="empezamos_estado_vacio">No encontramos tu local</string>
-    <string name="empezamos_estado_error">Error de red. Revisa tu conexión e inténtalo de nuevo.</string>
-    <string name="empezamos_reintentar">Reintentar</string>
-    <string name="empezamos_alta_manual">¿No aparece tu local? Añádelo a mano</string>
     <string name="empezamos_buscar">Buscar</string>
-    <plurals name="empezamos_resumen">
-        <item quantity="one">%d resultado en Google Maps</item>
-        <item quantity="other">%d resultados en Google Maps</item>
-    </plurals>
+    <string name="empezamos_no_aparece">¿No aparece?</string>
+    <string name="empezamos_alta_manual">Añádelo a mano</string>
+    <string name="empezamos_inicial_titulo">¿Dónde te encontramos?</string>
+    <string name="empezamos_inicial_texto">Busca el nombre o la calle de tu local en Google Maps.</string>
+    <string name="empezamos_cargando">Buscando en Google Maps…</string>
+    <string name="empezamos_vacio_titulo">No hay coincidencias</string>
+    <string name="empezamos_vacio_texto">Prueba con el nombre de la calle o añade los datos a mano.</string>
+    <string name="empezamos_error">No se pudo completar la búsqueda.</string>
+    <string name="empezamos_reintentar">Reintentar</string>
+    <string name="empezamos_resultados">Resultados</string>
+    <string name="empezamos_fuente">Google Maps · %d</string>
+    <string name="empezamos_fuente_cargando">Buscando más…</string>
+    <string name="empezamos_fuente_error">No se pudo ampliar</string>
     <string name="empezamos_ver_mas">Ver más resultados</string>
-    <string name="empezamos_ver_mas_error">No se han podido cargar más resultados</string>
+    <string name="empezamos_cargando_mas">Buscando más locales…</string>
+    <string name="empezamos_ver_mas_error">No se han cargado más locales.</string>
 
     <!-- Tarjeta de local -->
     <string name="local_es_mi_local">Es mi local</string>
-    <string name="local_sin_resenas">Sin reseñas</string>
     <string name="local_foto_de">Foto: %s</string>
     <string name="local_google_maps">Google Maps</string>
 
     <!-- Modal M02 · ¿Es tu local? -->
     <string name="m02_titulo">¿Es tu local?</string>
-    <string name="m02_gestor">Soy propietario o gestor</string>
-    <string name="m02_confirmar">Sí, es mi local</string>
-    <string name="m02_cancelar">Cancelar</string>
-    <string name="m02_error_duplicado">Este local ya está dado de alta con otra cuenta</string>
-    <string name="m02_error_conexion">No se ha podido dar de alta. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="m02_texto">Al confirmar, Society analizará la información pública del local.</string>
+    <string name="m02_gestor">Declaro que gestiono este local.</string>
+    <string name="m02_confirmar">Es mi local</string>
+    <string name="m02_cancelar">Seguir buscando</string>
+    <string name="m02_guardando">Guardando…</string>
+    <string name="m02_error_duplicado">Este local ya está dado de alta con otra cuenta.</string>
+    <string name="m02_error_conexion">No se ha podido guardar. Comprueba tu conexión.</string>
 
     <!-- Pantalla 02M · Alta manual -->
-    <string name="altamanual_titulo">Añade tu local</string>
+    <string name="altamanual_titulo">Añade\ntu local</string>
     <string name="altamanual_nombre">Nombre del local</string>
     <string name="altamanual_tipo">Tipo de local</string>
     <string name="altamanual_tipo_restaurante">Restaurante</string>
@@ -61,27 +66,26 @@
     <string name="altamanual_error_servidor">No se ha podido guardar. Revisa tu conexión e inténtalo de nuevo.</string>
 
     <!-- Pantalla 03 · Análisis -->
-    <string name="analisis_titulo">Estudiando</string>
-    <string name="analisis_texto">Buscamos lo que internet sabe de %1$s. Tarda unos minutos.</string>
-    <string name="analisis_progreso">%1$d de %2$d</string>
+    <string name="analisis_titulo">Analizando\ntu local</string>
+    <string name="analisis_progreso">%1$d%%</string>
     <plurals name="analisis_quedan">
         <item quantity="one">Queda un minuto</item>
         <item quantity="other">Quedan unos %d min</item>
     </plurals>
     <string name="analisis_casi_listo">Casi listo…</string>
-    <string name="analisis_no_salgas">ⓘ No salgas de la aplicación. Seguimos trabajando.</string>
+    <string name="analisis_no_salgas">Mantén la aplicación abierta.</string>
     <string name="analisis_fuente_google_maps">Google Maps</string>
     <string name="analisis_fuente_web">Tu web</string>
     <string name="analisis_fuente_instagram">Instagram</string>
     <string name="analisis_fuente_colores">Colores y letras</string>
-    <string name="analisis_fuente_ficha">Ficha con IA</string>
+    <string name="analisis_fuente_ficha">Ficha del local</string>
     <string name="analisis_desc_google_maps">Reseñas y valoración</string>
     <string name="analisis_desc_web">Carta y redes</string>
     <string name="analisis_desc_instagram">Conéctalo cuando quieras</string>
     <string name="analisis_desc_colores">Del rótulo, la web y las fotos</string>
     <string name="analisis_desc_ficha">Descripción, tono y oportunidades</string>
     <string name="analisis_paso_pendiente">Pendiente</string>
-    <string name="analisis_paso_en_curso">Ahora</string>
+    <string name="analisis_paso_en_curso">En curso</string>
     <string name="analisis_paso_hecho">Hecho</string>
     <string name="analisis_paso_omitido">Omitido</string>
     <string name="analisis_paso_error">Error</string>
@@ -101,17 +105,13 @@
     <string name="m03_error">No se ha podido cancelar. Revisa tu conexión e inténtalo de nuevo.</string>
 
     <!-- Pantalla 04 · Así te ve internet -->
-    <string name="ficha_titulo">Así te ve</string>
-    <string name="ficha_titulo_azul">internet</string>
-    <string name="ficha_texto">Si algo no está bien, toca el lápiz y cámbialo.</string>
+    <string name="ficha_titulo">Así te ve\ninternet</string>
     <string name="ficha_tu_local">Tu local</string>
-    <string name="ficha_valoracion">Valoración</string>
     <string name="ficha_como_hablas">Cómo hablas</string>
     <string name="ficha_colores_letras">Tus colores y letras</string>
     <string name="ficha_donde_te_encuentran">Dónde te encuentran</string>
     <string name="ficha_editar">Editar</string>
     <string name="ficha_sin_descripcion">Todavía no hay descripción. Toca el lápiz para escribirla.</string>
-    <string name="ficha_google_en_vivo">Google Maps · en vivo</string>
     <plurals name="ficha_resenas">
         <item quantity="one">%d reseña en Google Maps</item>
         <item quantity="other">%d reseñas en Google Maps</item>
@@ -119,7 +119,6 @@
     <string name="ficha_sin_google_manual">Diste de alta tu local a mano: sin ficha de Google no hay valoración ni reseñas.</string>
     <string name="ficha_sin_google">La valoración de Google no está disponible ahora.</string>
     <string name="ficha_sin_tonos">Todavía no hay tonos. Toca el lápiz para elegirlos.</string>
-    <string name="ficha_frase_ejemplo">Frase de ejemplo</string>
     <string name="ficha_frase_entre_comillas">«%1$s»</string>
     <string name="ficha_sin_colores">No hemos encontrado colores ni letras en tu web.</string>
     <string name="ficha_tipografia_titulos">Títulos</string>
@@ -173,7 +172,6 @@
         <item quantity="other">%d reseñas</item>
     </plurals>
     <string name="home_notificaciones">Notificaciones</string>
-    <string name="home_oportunidades">Oportunidades para tu local</string>
     <plurals name="home_piezas_sugeridas">
         <item quantity="one">%d pieza sugerida</item>
         <item quantity="other">%d piezas sugeridas</item>
@@ -188,12 +186,9 @@
     <string name="home_confianza_estimado">Estimado</string>
     <string name="home_confianza_hipotesis">Hipótesis</string>
     <string name="home_primera_pieza_titulo">Crea tu primera pieza</string>
-    <string name="home_primera_pieza_texto">Todavía no hemos encontrado oportunidades para tu local. Mientras tanto, crea una publicación a tu gusto.</string>
-    <string name="home_primera_pieza_boton">Crear pieza</string>
-    <string name="home_crea_algo_nuevo">Crea algo nuevo</string>
     <string name="home_crear_contenido">Crear contenido</string>
-    <string name="home_campana_medida">Campaña a tu medida</string>
-    <string name="home_estilos">Estilos que funcionan</string>
+    <string name="home_campana_medida">Campaña a medida</string>
+    <string name="home_estilos">Estilos</string>
     <string name="home_piezas_recientes">Tus piezas recientes</string>
     <string name="home_sin_piezas">Todavía no has creado ninguna pieza.</string>
     <string name="home_formato_carrusel">Carrusel</string>
@@ -204,23 +199,19 @@
     <string name="home_reintentar">Reintentar</string>
     <string name="home_inicio">Inicio</string>
     <string name="home_calendario">Calendario</string>
-    <string name="home_estadisticas">Estadísticas</string>
-    <string name="home_proximamente">Próximamente</string>
     <string name="home_perfil">Perfil</string>
 
     <!-- Pantallas 06 y 07 · Crear contenido -->
-    <string name="crear_titulo">Crear</string>
-    <string name="crear_titulo_azul">contenido</string>
+    <string name="crear_titulo">¿Qué vas\na crear?</string>
     <string name="crear_paso_idea">Idea</string>
     <string name="crear_paso_estetica">Estética</string>
-    <string name="crear_paso_local">Local</string>
-    <string name="crear_formato">Formato</string>
+    <string name="crear_paso_local">Fotos</string>
     <string name="crear_carrusel">Carrusel</string>
-    <string name="crear_carrusel_detalle">3 a 5 imágenes 4:5</string>
+    <string name="crear_carrusel_detalle">3 a 5 fotos · 4:5</string>
     <string name="crear_historia">Historia</string>
-    <string name="crear_historia_detalle">1 a 3 pantallas 9:16</string>
-    <string name="crear_idea">Tu idea</string>
-    <string name="crear_idea_ayuda">¿Qué quieres contar? Por ejemplo: hoy hay boquerones recién traídos de la lonja</string>
+    <string name="crear_historia_detalle">1 a 3 fotos · 9:16</string>
+    <string name="crear_idea">¿Qué quieres contar?</string>
+    <string name="crear_idea_ayuda">Por ejemplo, los boquerones recién fritos del mediodía.</string>
     <string name="crear_contador">%1$d/%2$d</string>
     <string name="crear_tipo">Tipo de publicación</string>
     <string name="crear_tipo_plato_estrella">Plato estrella</string>
@@ -232,22 +223,22 @@
     <string name="crear_precio">Precio</string>
     <string name="crear_fechas">Fechas</string>
     <string name="crear_limites">Límites</string>
-    <string name="crear_siguiente_estetica">Siguiente: estética</string>
+    <string name="crear_siguiente_estetica">Siguiente · Estética</string>
     <string name="crear_error_formato">Elige carrusel o historia</string>
     <string name="crear_error_idea_vacia">Escribe tu idea</string>
     <string name="crear_error_idea_corta">Al menos %1$d caracteres</string>
     <string name="crear_error_tipo">Elige el tipo de publicación</string>
     <string name="crear_error_condiciones">Indica precio o fechas</string>
-    <string name="estetica_sube">Sube tus referencias</string>
-    <string name="estetica_sube_ayuda">JPEG o PNG, hasta 10 MB. Solo sirve de inspiración: nunca se publica.</string>
+    <string name="estetica_sube">Añadir referencia</string>
+    <string name="estetica_sube_ayuda">Solo sirve de inspiración. No se publica.</string>
     <string name="estetica_subiendo">Subiendo tu referencia…</string>
     <string name="estetica_titulo_subida">Mi referencia</string>
-    <string name="estetica_local">Estética de tu local</string>
+    <string name="estetica_local">Tu identidad</string>
     <string name="estetica_local_vacia">Tu ficha todavía no tiene colores ni tonos.</string>
-    <string name="estetica_elige">Elige las mejores</string>
+    <string name="estetica_elige">Elige un estilo</string>
     <string name="estetica_elegida">Elegida</string>
     <string name="estetica_vacio">Todavía no hay referencias en el catálogo. Sube la tuya.</string>
-    <string name="estetica_siguiente">Siguiente: local</string>
+    <string name="estetica_siguiente">Siguiente · Fotos</string>
     <string name="estetica_error_cargar">No se han podido cargar las referencias. Revisa tu conexión e inténtalo de nuevo.</string>
     <string name="estetica_reintentar">Reintentar</string>
     <string name="estetica_aviso_sin_referencia">Elige o sube una referencia</string>
@@ -255,12 +246,12 @@
     <string name="estetica_aviso_tamano">La imagen pesa más de 10 MB</string>
     <string name="estetica_aviso_subida">No se ha podido subir. Revisa tu conexión e inténtalo de nuevo.</string>
     <string name="estetica_aviso_invalida">La API no acepta esta imagen.</string>
-    <string name="fotos_titulo">Fotos del local</string>
+    <string name="fotos_titulo">Fotos del\nlocal</string>
     <string name="fotos_contador">%1$d / %2$d</string>
     <string name="fotos_galeria">Galería</string>
     <string name="fotos_camara">Cámara</string>
     <string name="fotos_subidas">Ya subidas</string>
-    <string name="fotos_ayuda">Se pasan a JPEG y pueden pesar hasta 10 MB. Mejor si el lado corto mide 1080 px o más.</string>
+    <string name="fotos_ayuda">Hasta 10 MB por foto. Para que salga nítida, usa imágenes de al menos 1080 píxeles de ancho.</string>
     <string name="fotos_preparando">Preparando…</string>
     <string name="fotos_subiendo">Subiendo…</string>
     <string name="fotos_pixelada">Saldrá pixelada</string>
@@ -286,7 +277,7 @@
     <string name="contenido_preparando">Preparando el plan…</string>
     <string name="contenido_progreso">Generando %1$d de %2$d</string>
     <string name="contenido_quedan">Quedan unos %1$d s</string>
-    <string name="contenido_no_salgas">ⓘ No salgas de la aplicación. Seguimos trabajando.</string>
+    <string name="contenido_no_salgas">Mantén la aplicación abierta.</string>
     <string name="contenido_diapositiva">Diapositiva %1$d</string>
     <string name="contenido_posicion">%1$d / %2$d</string>
     <string name="contenido_estado_pendiente">Pendiente</string>
@@ -319,4 +310,27 @@
     <string name="contenido_error_no_encontrado">No encontramos esta pieza.</string>
     <string name="contenido_reintentar">Volver a mirar</string>
     <string name="contenido_volver">Volver al inicio</string>
+    <string name="cargando">Cargando…</string>
+    <string name="home_crear">Crear</string>
+    <string name="home_plan">Tu plan</string>
+    <string name="home_formatos">Carrusel o historia</string>
+    <string name="estetica_titulo">Tu estilo</string>
+    <string name="estetica_archivos">JPEG o PNG · Hasta 10 MB</string>
+    <string name="fotos_seleccion">Tu selección</string>
+    <string name="fotos_quitar">Quitar foto</string>
+    <string name="contenido_titulo">Tu\ncontenido</string>
+    <string name="contenido_creando">Creando tu\ncontenido</string>
+    <string name="contenido_carrusel">Tu\ncarrusel</string>
+    <string name="contenido_historia">Tu\nhistoria</string>
+    <string name="contenido_comentario">Tu cambio</string>
+    <string name="publicacion_titulo">Último\nvistazo</string>
+    <string name="publicacion_descripcion">Descripción</string>
+    <string name="publicacion_etiquetas">Hashtags</string>
+    <string name="publicacion_aviso">La publicación automática en Instagram está pendiente de integración. Esta simulación no enviará nada.</string>
+    <string name="publicacion_simular">Simular publicación</string>
+    <string name="publicacion_simulada">Simulación terminada. No se ha publicado nada.</string>
+    <string name="publicacion_fotos">%1$s · %2$d imágenes</string>
+    <string name="publicacion_foto">%1$s · 1 imagen</string>
+    <string name="publicacion_volver">Volver a la pieza</string>
+    <string name="publicacion_resumen">Tu contenido</string>
 </resources>

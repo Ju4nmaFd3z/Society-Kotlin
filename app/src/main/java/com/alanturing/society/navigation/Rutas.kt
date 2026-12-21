@@ -6,9 +6,12 @@ import kotlinx.serialization.Serializable
 @Serializable
 data object BienvenidaRoute
 
-// 01A Acceso, crear cuenta o iniciar sesión. No recibe datos
+// 01A · Dos entradas al mismo formulario de acceso.
 @Serializable
 data object AccesoRoute
+
+@Serializable
+data object IniciarSesionRoute
 
 // 02 Busca tu local. No recibe datos
 @Serializable

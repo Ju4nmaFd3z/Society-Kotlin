@@ -1,40 +1,26 @@
 package com.alanturing.society.ui.theme
 
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.lightColorScheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.material3.LocalContentColor
 
-// Hemos quitado el color dinámico, para que la app use siempre su paleta y no la del fondo de pantalla
-private val EsquemaSociety = lightColorScheme(
-    primary = AzulInterfaz,
-    onPrimary = Blanco,
-    secondary = AmarilloInterfaz,
-    onSecondary = TintaInterfaz,
-    tertiary = Positivo,
-    onTertiary = Blanco,
-    error = Alerta,
-    onError = Blanco,
-    background = PapelInterfaz,
-    onBackground = TintaInterfaz,
-    surface = Blanco,
-    onSurface = TintaInterfaz,
-    surfaceVariant = Piedra,
-    onSurfaceVariant = TextoSecundario,
-    outline = TextoTerciario,
-    outlineVariant = Piedra,
 
-    surfaceContainerLowest = Blanco,
-    surfaceContainerLow = Blanco,
-    surfaceContainer = Blanco,
-    surfaceContainerHigh = Blanco,
-    surfaceContainerHighest = Blanco
+private val EsquemaSociety = darkColorScheme(
+    primary = Hielo, onPrimary = Tinta,
+    secondary = Limon, onSecondary = Tinta,
+    background = Fondo, onBackground = TextoClaro,
+    surface = Superficie, onSurface = TextoClaro,
+    surfaceVariant = CampoFondo, onSurfaceVariant = TextoTenue,
+    surfaceContainer = Superficie, surfaceContainerHigh = Superficie,
+    outline = CampoBorde, outlineVariant = CampoBorde,
+    error = Alerta, onError = Tinta
 )
 
 @Composable
 fun SocietyTheme(content: @Composable () -> Unit) {
-    MaterialTheme(
-        colorScheme = EsquemaSociety,
-        typography = Typography,
-        content = content
-    )
+    MaterialTheme(colorScheme = EsquemaSociety, typography = Typography) {
+        CompositionLocalProvider(LocalContentColor provides TextoClaro, content = content)
+    }
 }

@@ -18,16 +18,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import com.alanturing.society.ui.theme.Capa
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-/**
- * La forma de la Home mientras carga: la cabecera, tres tarjetas de oportunidad y la fila
- * de estilos, en bloques blancos que laten. Así la pantalla no da saltos al llegar los datos.
- */
 @Composable
 fun EsqueletoHome(modifier: Modifier = Modifier) {
     val latido by rememberInfiniteTransition(label = "esqueleto").animateFloat(
@@ -40,17 +36,14 @@ fun EsqueletoHome(modifier: Modifier = Modifier) {
         modifier = modifier.padding(16.dp).alpha(latido),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Bloque(ancho = 220.dp, alto = 30.dp)
-        Bloque(ancho = 150.dp, alto = 18.dp)
-        Bloque(ancho = 180.dp, alto = 14.dp, modifier = Modifier.padding(top = 12.dp))
-        repeat(3) { Bloque(alto = 130.dp, esquina = 28.dp) }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            repeat(3) { Bloque(ancho = 120.dp, alto = 150.dp, esquina = 20.dp) }
-        }
+        Bloque(alto = 48.dp)
+        Bloque(alto = 194.dp, esquina = 22.dp)
+        Bloque(alto = 68.dp, esquina = 30.dp)
+        Bloque(alto = 230.dp, esquina = 22.dp)
     }
 }
 
-// Un bloque blanco. Sin ancho, ocupa toda la fila
+// Un bloque. Sin ancho, ocupa toda la fila
 @Composable
 private fun Bloque(
     alto: Dp,
@@ -63,6 +56,6 @@ private fun Bloque(
             .then(if (ancho != null) Modifier.width(ancho) else Modifier.fillMaxWidth())
             .height(alto)
             .clip(RoundedCornerShape(esquina))
-            .background(Color.White)
+            .background(Capa)
     )
 }

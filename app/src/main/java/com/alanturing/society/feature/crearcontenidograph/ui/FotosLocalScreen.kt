@@ -61,11 +61,11 @@ import com.alanturing.society.feature.crearcontenidograph.model.FotoSubida
 import com.alanturing.society.feature.crearcontenidograph.model.Procedencia
 import com.alanturing.society.feature.crearcontenidograph.model.maxFotos
 import com.alanturing.society.feature.crearcontenidograph.model.minFotos
-import com.alanturing.society.ui.component.BotonCristal
-import com.alanturing.society.ui.component.PantallaAlta
-import com.alanturing.society.ui.theme.Alerta
-import com.alanturing.society.ui.theme.AzulInterfaz
-import com.alanturing.society.ui.theme.Nunito
+import com.alanturing.society.core.ui.component.BotonCristal
+import com.alanturing.society.core.ui.component.PantallaAlta
+import com.alanturing.society.core.ui.theme.Alerta
+import com.alanturing.society.core.ui.theme.AzulInterfaz
+import com.alanturing.society.core.ui.theme.Nunito
 import java.io.File
 
 // Pantalla 08 · Fotos del local: elegir de 1 a 5 fotos reales y crear la pieza

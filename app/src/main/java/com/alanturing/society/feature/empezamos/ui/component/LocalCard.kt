@@ -27,8 +27,8 @@ import coil.compose.AsyncImage
 import com.alanturing.society.R
 import com.alanturing.society.feature.empezamos.model.Local
 import com.alanturing.society.feature.empezamos.model.PlacePhoto
-import com.alanturing.society.ui.theme.GrisTexto
-import com.alanturing.society.ui.theme.Piedra
+import com.alanturing.society.core.ui.theme.GrisTexto
+import com.alanturing.society.core.ui.theme.Piedra
 
 // Composable para tarjeta de cada local
 @Composable

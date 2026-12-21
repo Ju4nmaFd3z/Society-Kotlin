@@ -46,16 +46,16 @@ import com.alanturing.society.feature.asiteveinternet.model.ResumenGoogle
 import com.alanturing.society.feature.asiteveinternet.model.TipoCanal
 import com.alanturing.society.feature.asiteveinternet.model.Tipografia
 import com.alanturing.society.feature.asiteveinternet.ui.component.EditarFichaDialog
-import com.alanturing.society.ui.component.BotonCristal
-import com.alanturing.society.ui.component.Estrellas
-import com.alanturing.society.ui.component.PantallaAlta
-import com.alanturing.society.ui.theme.Alerta
-import com.alanturing.society.ui.theme.AzulInterfaz
-import com.alanturing.society.ui.theme.DynaPuff
-import com.alanturing.society.ui.theme.Nunito
-import com.alanturing.society.ui.theme.TextoSecundario
-import com.alanturing.society.ui.theme.TextoTerciario
-import com.alanturing.society.ui.theme.TintaInterfaz
+import com.alanturing.society.core.ui.component.BotonCristal
+import com.alanturing.society.core.ui.component.Estrellas
+import com.alanturing.society.core.ui.component.PantallaAlta
+import com.alanturing.society.core.ui.theme.Alerta
+import com.alanturing.society.core.ui.theme.AzulInterfaz
+import com.alanturing.society.core.ui.theme.DynaPuff
+import com.alanturing.society.core.ui.theme.Nunito
+import com.alanturing.society.core.ui.theme.TextoSecundario
+import com.alanturing.society.core.ui.theme.TextoTerciario
+import com.alanturing.society.core.ui.theme.TintaInterfaz
 import java.util.Locale
 
 // Las tarjetas blancas de la hoja, igual que en 03 · Análisis

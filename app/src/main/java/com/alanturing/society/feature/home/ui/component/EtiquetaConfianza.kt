@@ -23,11 +23,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.alanturing.society.R
 import com.alanturing.society.feature.home.model.Confianza
-import com.alanturing.society.ui.theme.AzulInterfaz
-import com.alanturing.society.ui.theme.Nunito
-import com.alanturing.society.ui.theme.Positivo
-import com.alanturing.society.ui.theme.TextoTerciario
-import com.alanturing.society.ui.theme.TintaInterfaz
+import com.alanturing.society.core.ui.theme.AzulInterfaz
+import com.alanturing.society.core.ui.theme.Nunito
+import com.alanturing.society.core.ui.theme.Positivo
+import com.alanturing.society.core.ui.theme.TextoTerciario
+import com.alanturing.society.core.ui.theme.TintaInterfaz
 
 /**
  * Tres barras y la palabra, como la etiqueta del panel web, para que las dos se vean igual (D-23).

@@ -18,10 +18,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.alanturing.society.R
-import com.alanturing.society.ui.theme.AmarilloInterfaz
-import com.alanturing.society.ui.theme.AzulInterfaz
-import com.alanturing.society.ui.theme.TextoTerciario
-import com.alanturing.society.ui.theme.TintaInterfaz
+import com.alanturing.society.core.ui.theme.AmarilloInterfaz
+import com.alanturing.society.core.ui.theme.AzulInterfaz
+import com.alanturing.society.core.ui.theme.TextoTerciario
+import com.alanturing.society.core.ui.theme.TintaInterfaz
 
 /**
  * Barra inferior de la Home: Inicio · Calendario · + · Estadísticas · Perfil.

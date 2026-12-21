@@ -37,14 +37,14 @@ import com.alanturing.society.feature.crearcontenidograph.model.Borrador
 import com.alanturing.society.feature.crearcontenidograph.model.Condiciones
 import com.alanturing.society.feature.crearcontenidograph.model.Formato
 import com.alanturing.society.feature.crearcontenidograph.model.TipoPieza
-import com.alanturing.society.ui.component.BotonCristal
-import com.alanturing.society.ui.component.PantallaAlta
-import com.alanturing.society.ui.theme.Alerta
-import com.alanturing.society.ui.theme.AzulInterfaz
-import com.alanturing.society.ui.theme.Nunito
-import com.alanturing.society.ui.theme.TextoSecundario
-import com.alanturing.society.ui.theme.TextoTerciario
-import com.alanturing.society.ui.theme.TintaInterfaz
+import com.alanturing.society.core.ui.component.BotonCristal
+import com.alanturing.society.core.ui.component.PantallaAlta
+import com.alanturing.society.core.ui.theme.Alerta
+import com.alanturing.society.core.ui.theme.AzulInterfaz
+import com.alanturing.society.core.ui.theme.Nunito
+import com.alanturing.society.core.ui.theme.TextoSecundario
+import com.alanturing.society.core.ui.theme.TextoTerciario
+import com.alanturing.society.core.ui.theme.TintaInterfaz
 
 // Estilos y piezas que comparten 06 y 07
 internal val formaTarjeta = RoundedCornerShape(20.dp)

@@ -21,13 +21,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.alanturing.society.core.network.SaludRepository
 import com.alanturing.society.feature.arranque.ArranqueUiState
 import com.alanturing.society.feature.arranque.ArranqueViewModel
 import com.alanturing.society.navigation.SocietyNavHost
-import com.alanturing.society.ui.theme.SocietyTheme
+import com.alanturing.society.core.ui.theme.SocietyTheme
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -35,6 +36,7 @@ import javax.inject.Inject
 @AndroidEntryPoint // Permite que Hilt inyecte el ViewModel en las pantallas
 class MainActivity : ComponentActivity() {
 
+    // TODO remove
     @Inject
     lateinit var saludRepository: SaludRepository
 
@@ -42,11 +44,18 @@ class MainActivity : ComponentActivity() {
     private val arranqueViewModel: ArranqueViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
+
+        // Install the splash screen before calling super.onCreate().
+        val splashScreen = installSplashScreen()
+        // Comprobad el viewModel que teneís abajo
+        splashScreen.setKeepOnScreenCondition { false }
+
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
         // Comprobación temporal de la capa de red: llama a GET /salud y escribe el resultado en el log.
         // Se quita cuando haya pantallas que usen la API de verdad.
+        // TODO remove
         lifecycleScope.launch {
             val salud = saludRepository.comprobarSalud()
             Log.d("SocietyApi", "GET /salud -> ok=${salud.ok}")
@@ -70,6 +79,11 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+
+
+        // TODO hacerlo con SplashScreen API
+        // https://developer.android.com/develop/ui/views/launch/splash-screen#getting-started
+
 
         // Mantiene el splash del sistema en pantalla hasta que se sabe el destino
         val contenido: View = findViewById(android.R.id.content)

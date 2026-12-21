@@ -1,4 +1,4 @@
-package com.alanturing.society.ui.component
+package com.alanturing.society.core.ui.component
 
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -9,8 +9,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.alanturing.society.ui.theme.AmarilloInterfaz
-import com.alanturing.society.ui.theme.TintaInterfaz
+import com.alanturing.society.core.ui.theme.AmarilloInterfaz
+import com.alanturing.society.core.ui.theme.TintaInterfaz
 
 /**
  * Botón amarillo de Society: avisa con [onClick] y la pantalla decide qué ocurre.

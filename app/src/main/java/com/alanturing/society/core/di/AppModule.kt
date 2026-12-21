@@ -46,7 +46,7 @@ import com.alanturing.society.feature.crearcontenidograph.data.repository.PiezaR
 import com.alanturing.society.feature.crearcontenidograph.data.repository.RecursoRepository
 import com.alanturing.society.feature.crearcontenidograph.data.repository.RecursoRepositoryImpl
 import com.alanturing.society.feature.home.data.remote.HomeDataSource
-import com.alanturing.society.feature.home.data.remote.HomeFakeDataSource
+import com.alanturing.society.feature.home.data.remote.HomeRemoteDataSource
 import com.alanturing.society.feature.home.data.repository.HomeRepository
 import com.alanturing.society.feature.home.data.repository.HomeRepositoryImpl
 
@@ -115,11 +115,10 @@ interface AppModule {
     @Singleton
     fun bindsFichaRepository(repo: FichaRepositoryImpl): FichaRepository
 
-    // Oportunidades, piezas y estilos de la Home, simulados (SOCIETY-80)
-    // TODO: HomeRemoteDataSource cuando existan las rutas (SOCIETY-77)
+    // Estilos de la Home contra la API (SOCIETY-177). Oportunidades y piezas, todavía simuladas
     @Binds
     @Singleton
-    fun bindsHomeDataSource(ds: HomeFakeDataSource): HomeDataSource
+    fun bindsHomeDataSource(ds: HomeRemoteDataSource): HomeDataSource
 
     @Binds
     @Singleton

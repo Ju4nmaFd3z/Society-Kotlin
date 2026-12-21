@@ -1,65 +1,40 @@
 package com.alanturing.society.feature.home.ui
 
 import androidx.annotation.StringRes
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.pluralStringResource
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.*
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.alanturing.society.R
 import com.alanturing.society.feature.asiteveinternet.model.ResumenGoogle
-import com.alanturing.society.feature.home.data.remote.estilosFicticios
-import com.alanturing.society.feature.home.data.remote.oportunidadesFicticias
-import com.alanturing.society.feature.home.data.remote.piezasFicticias
-import com.alanturing.society.feature.home.model.EstadoPieza
-import com.alanturing.society.feature.home.model.Estilo
-import com.alanturing.society.feature.home.model.FormatoPieza
-import com.alanturing.society.feature.home.model.PiezaReciente
-import com.alanturing.society.feature.home.ui.component.BarraInferiorHome
-import com.alanturing.society.feature.home.ui.component.EsqueletoHome
-import com.alanturing.society.feature.home.ui.component.IconosHome
-import com.alanturing.society.feature.home.ui.component.TarjetaOportunidad
-import com.alanturing.society.ui.component.BotonCristal
-import com.alanturing.society.ui.component.Estrellas
-import com.alanturing.society.ui.component.TarjetaCristal
-import com.alanturing.society.ui.theme.AzulInterfaz
-import com.alanturing.society.ui.theme.DynaPuff
-import com.alanturing.society.ui.theme.Nunito
-import com.alanturing.society.ui.theme.PapelInterfaz
-import com.alanturing.society.ui.theme.Piedra
-import com.alanturing.society.ui.theme.TextoSecundario
-import com.alanturing.society.ui.theme.TextoTerciario
-import com.alanturing.society.ui.theme.TintaInterfaz
+import com.alanturing.society.feature.home.data.remote.*
+import com.alanturing.society.feature.home.model.*
+import com.alanturing.society.feature.home.ui.component.*
+import com.alanturing.society.ui.component.*
+import com.alanturing.society.ui.theme.*
+import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
@@ -68,16 +43,8 @@ private val espanol = Locale.forLanguageTag("es-ES")
 // «4 dic»
 private val formatoFecha = DateTimeFormatter.ofPattern("d MMM", espanol)
 
-// Estilos de texto que se repiten en la Home
-private val estiloSeccion = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Black, fontSize = 12.sp, letterSpacing = 1.sp, color = TextoTerciario)
-private val estiloTexto = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Medium, fontSize = 14.sp, lineHeight = 20.sp, color = TextoSecundario)
-private val estiloAviso = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, lineHeight = 18.sp, color = TextoTerciario)
+private val estiloAviso = TextoParrafo.copy(fontSize = 14.sp, lineHeight = 19.sp)
 
-/**
- * Pantalla 05 · Home: el local con su valoración de Google, sus oportunidades con la etiqueta
- * de confianza, «Crea algo nuevo», los estilos que funcionan y las piezas recientes.
- * Abajo, la barra con Inicio, Calendario, +, Estadísticas (próximamente) y Perfil.
- */
 @Composable
 fun HomeScreen(
     estado: HomeUiState,
@@ -90,156 +57,124 @@ fun HomeScreen(
     onPerfil: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    // Scaffold aparta el contenido de la barra de estado y de la barra inferior
-    Scaffold(
-        modifier = modifier,
-        containerColor = PapelInterfaz,
-        bottomBar = { BarraInferiorHome(onCalendario = onCalendario, onCrearContenido = onCrearContenido, onPerfil = onPerfil) }
-    ) { relleno ->
-        when (estado) {
-            HomeUiState.Cargando -> EsqueletoHome(Modifier.padding(relleno))
-            HomeUiState.Error -> PanelError(onReintentar, Modifier.padding(relleno))
-            is HomeUiState.ConDatos -> ContenidoHome(
-                estado = estado,
-                onCrearContenido = onCrearContenido,
-                onOportunidad = onOportunidad,
-                onPieza = onPieza,
-                onCampanaMedida = onCampanaMedida,
-                modifier = Modifier.padding(relleno)
-            )
-        }
-    }
-}
-
-@Composable
-private fun ContenidoHome(
-    estado: HomeUiState.ConDatos,
-    onCrearContenido: () -> Unit,
-    onOportunidad: (String) -> Unit,
-    onPieza: (String) -> Unit,
-    onCampanaMedida: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        item { CabeceraHome(estado.nombreLocal, estado.resumen) }
-
-        item { TituloSeccion(R.string.home_oportunidades) }
-        if (estado.oportunidades.isEmpty()) {
-            item { TarjetaPrimeraPieza(onCrearContenido) }
-        } else {
-            items(estado.oportunidades, key = { it.id }) { oportunidad ->
-                TarjetaOportunidad(oportunidad, onClick = onOportunidad)
-            }
-        }
-
-        item { TituloSeccion(R.string.home_crea_algo_nuevo) }
-        item { CreaAlgoNuevo(onCrearContenido, onCampanaMedida) }
-
-        // Sin catálogo, el bloque no se enseña
-        if (estado.estilos.isNotEmpty()) {
-            item { TituloSeccion(R.string.home_estilos) }
-            item { FilaEstilos(estado.estilos) }
-        }
-
-        item { TituloSeccion(R.string.home_piezas_recientes) }
-        item { FilaPiezasRecientes(estado.piezasRecientes, onPieza) }
-    }
-}
-
-// El nombre del local y, si Google tiene datos, la nota, las estrellas y las reseñas
-@Composable
-private fun CabeceraHome(nombreLocal: String?, resumen: ResumenGoogle?) {
-    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(
-                text = nombreLocal ?: stringResource(R.string.home_tu_local),
-                style = TextStyle(fontFamily = DynaPuff, fontWeight = FontWeight.Bold, fontSize = 28.sp, lineHeight = 32.sp, color = TintaInterfaz)
-            )
-            if (resumen != null) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    // 4.8 → «4,8», como se escribe en español
-                    Text(
-                        text = String.format(espanol, "%.1f", resumen.valoracion),
-                        style = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Black, fontSize = 16.sp, color = TintaInterfaz)
-                    )
-                    Estrellas(resumen.valoracion)
-                    Text(
-                        text = pluralStringResource(R.plurals.home_resenas, resumen.numResenas, resumen.numResenas),
-                        style = estiloAviso
-                    )
+    Column(modifier.fillMaxSize().background(Fondo).statusBarsPadding()) {
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            when (estado) {
+                HomeUiState.Cargando -> EsqueletoHome()
+                HomeUiState.Error -> Aviso(stringResource(R.string.home_error), Modifier.padding(20.dp),
+                    stringResource(R.string.home_reintentar), onReintentar)
+                is HomeUiState.ConDatos -> LazyColumn(
+                    contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
+                    val hoy = LocalDate.now()
+                    item { CabeceraHome(estado, hoy, onPerfil) }
+                    item {
+                        val ideas = estado.oportunidades
+                        if (ideas.isEmpty()) TarjetaOportunidad(null, onCrearContenido)
+                        else {
+                            val pager = rememberPagerState { ideas.size }
+                            HorizontalPager(pager, pageSpacing = 12.dp) { i ->
+                                val idea = ideas[i]
+                                TarjetaOportunidad(idea) { onOportunidad(idea.id) }
+                            }
+                            Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                                ideas.getOrNull(pager.currentPage)?.let { EtiquetaConfianza(it.confianza) }
+                                if (ideas.size > 1) {
+                                    Text(stringResource(R.string.contenido_posicion, pager.currentPage + 1, ideas.size),
+                                        style = MaterialTheme.typography.labelMedium, color = TextoTenue)
+                                }
+                            }
+                        }
+                    }
+                    item { Semana(hoy, estado.piezasRecientes, onCalendario) }
+                    item { Text(stringResource(R.string.home_plan), style = TituloSeccion) }
+                    item { Plan(estado.estilos, onCrearContenido, onCampanaMedida) }
+                    if (estado.estilos.isNotEmpty()) item {
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            items(estado.estilos, key = { it.id }) { estilo ->
+                                Column(Modifier.width(116.dp)) {
+                                    MiniaturaPieza(estilo.imagenUrl)
+                                    Text(estilo.titulo, style = MaterialTheme.typography.titleMedium)
+                                }
+                            }
+                        }
+                    }
+                    item { Text(stringResource(R.string.home_piezas_recientes), style = TituloSeccion) }
+                    item { FilaPiezasRecientes(estado.piezasRecientes, onPieza) }
                 }
             }
         }
-        // 10 · Notificaciones queda fuera del MVP: la campana se ve, pero no hace nada
-        IconButton(onClick = {}, enabled = false) {
-            Icon(IconosHome.Campana, contentDescription = stringResource(R.string.home_notificaciones))
+        BarraInferiorHome(onCalendario, onCrearContenido, onPerfil)
+    }
+}
+
+@Composable
+private fun CabeceraHome(estado: HomeUiState.ConDatos, hoy: LocalDate, onPerfil: () -> Unit) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        val nombre = estado.nombreLocal ?: stringResource(R.string.home_tu_local)
+        val perfil = stringResource(R.string.home_perfil)
+        // Todavía no guardamos la foto del local, así que va la inicial
+        Box(
+            Modifier.size(48.dp).clip(CircleShape).background(Crema).clickable(onClick = onPerfil)
+                .semantics { contentDescription = perfil },
+            contentAlignment = Alignment.Center
+        ) {
+            Text(nombre.take(1).uppercase(), style = TituloSeccion, color = Tinta)
+        }
+        Column(Modifier.weight(1f).padding(horizontal = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(nombre, style = TituloSeccion,
+                fontSize = 20.sp, textAlign = TextAlign.Center)
+            val fecha = hoy.format(DateTimeFormatter.ofPattern("EEEE, d 'de' MMMM", espanol)).replaceFirstChar { it.uppercase() }
+            val nota = estado.resumen?.let { String.format(espanol, " · ★ %.1f", it.valoracion) }.orEmpty()
+            Text(fecha + nota, style = MaterialTheme.typography.bodyMedium, color = TextoTenue)
+        }
+        Icon(IconosHome.Campana, stringResource(R.string.home_notificaciones), Modifier.size(48.dp).padding(12.dp))
+    }
+}
+
+@Composable
+private fun Semana(hoy: LocalDate, piezas: List<PiezaReciente>, onCalendario: () -> Unit) {
+    Row(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onCalendario),
+        horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+        for (i in -2L..4L) {
+            val fecha = hoy.plusDays(i)
+            val actual = fecha == hoy
+            val color = if (actual) Tinta else Crema
+            Column(Modifier.weight(1f).clip(CircleShape).background(if (actual) Crema else Fondo)
+                .border(1.dp, if (actual) Crema else CampoBorde, CircleShape).padding(vertical = 9.dp),
+                horizontalAlignment = Alignment.CenterHorizontally) {
+                val marcado = piezas.any { it.fecha == fecha }
+                Spacer(Modifier.size(5.dp).background(if (actual) Tinta else if (marcado) Limon else Fondo, CircleShape))
+                Text(fecha.format(DateTimeFormatter.ofPattern("EEE", espanol)).removeSuffix(".").replaceFirstChar { it.uppercase() },
+                    style = MaterialTheme.typography.labelMedium, color = color)
+                Text(fecha.dayOfMonth.toString(), style = MaterialTheme.typography.labelLarge, color = color)
+            }
         }
     }
 }
 
 @Composable
-private fun TituloSeccion(@StringRes texto: Int) {
-    Text(
-        text = stringResource(texto).uppercase(),
-        style = estiloSeccion,
-        modifier = Modifier.padding(top = 12.dp)
-    )
-}
-
-// Sin oportunidades todavía: se invita a crear la primera pieza
-@Composable
-private fun TarjetaPrimeraPieza(onCrearContenido: () -> Unit) {
-    TarjetaCristal(modifier = Modifier.fillMaxWidth()) {
-        Text(
-            text = stringResource(R.string.home_primera_pieza_titulo),
-            style = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp, color = TintaInterfaz)
-        )
-        Text(text = stringResource(R.string.home_primera_pieza_texto), style = estiloTexto)
-        BotonCristal(
-            texto = stringResource(R.string.home_primera_pieza_boton),
-            onClick = onCrearContenido,
-            modifier = Modifier.fillMaxWidth().padding(top = 4.dp)
-        )
-    }
-}
-
-@Composable
-private fun CreaAlgoNuevo(onCrearContenido: () -> Unit, onCampanaMedida: () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        BotonCristal(
-            texto = stringResource(R.string.home_crear_contenido),
-            onClick = onCrearContenido,
-            modifier = Modifier.fillMaxWidth()
-        )
-        OutlinedButton(onClick = onCampanaMedida, modifier = Modifier.fillMaxWidth()) {
-            Text(
-                text = stringResource(R.string.home_campana_medida),
-                style = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, color = AzulInterfaz)
-            )
+private fun Plan(estilos: List<Estilo>, crear: () -> Unit, campana: () -> Unit) {
+    Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(20.dp)).background(CelesteMapa)
+            .clickable(role = Role.Button, onClick = crear).padding(14.dp)) {
+            Text(stringResource(R.string.home_crear_contenido).replace(" ", "\n"), style = TituloSeccion, color = Tinta)
+            Text(stringResource(R.string.home_formatos), style = MaterialTheme.typography.labelMedium, color = Tinta)
+            Image(painterResource(R.drawable.escena_camara), null, Modifier.fillMaxWidth().height(150.dp))
+            Icon(IconosHome.Mas, null, Modifier.size(38.dp).background(Tinta, CircleShape).padding(8.dp), tint = Crema)
         }
-    }
-}
-
-@Composable
-private fun FilaEstilos(estilos: List<Estilo>) {
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        items(estilos, key = { it.id }) { estilo ->
-            Column(modifier = Modifier.width(130.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                // Mientras llega la imagen se ve el fondo, así la fila no da saltos
-                AsyncImage(
-                    model = estilo.imagenUrl,
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier
-                        .size(width = 130.dp, height = 160.dp)
-                        .clip(RoundedCornerShape(20.dp))
-                        .background(Piedra)
-                )
-                Text(text = estilo.titulo, style = estiloAviso, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Crema)
+                .clickable(role = Role.Button, onClick = campana).padding(14.dp)) {
+                Text(stringResource(R.string.home_campana_medida), style = TituloSeccion, color = Tinta)
+                Image(painterResource(R.drawable.escena_megafono), null, Modifier.fillMaxWidth().height(130.dp))
+            }
+            if (estilos.isNotEmpty()) Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
+                .background(CampoFondo).padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.home_estilos), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                AsyncImage(estilos.first().imagenUrl, null, Modifier.size(32.dp).clip(CircleShape).background(Capa),
+                    contentScale = ContentScale.Crop)
             }
         }
     }
@@ -263,7 +198,7 @@ private fun FilaPiezasRecientes(piezas: List<PiezaReciente>, onPieza: (String) -
                 MiniaturaPieza(pieza.miniaturaUrl)
                 Text(
                     text = stringResource(nombreDeFormato(pieza.formato)),
-                    style = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp, color = TintaInterfaz)
+                    style = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp, color = TextoClaro)
                 )
                 Text(
                     text = "${stringResource(nombreDeEstado(pieza.estado))} · ${pieza.fecha.format(formatoFecha)}",
@@ -280,26 +215,11 @@ private fun MiniaturaPieza(miniaturaUrl: String?) {
     val cuadro = Modifier
         .size(110.dp)
         .clip(RoundedCornerShape(16.dp))
-        .background(Piedra)
+        .background(CampoFondo)
     if (miniaturaUrl != null) {
         AsyncImage(model = miniaturaUrl, contentDescription = null, contentScale = ContentScale.Crop, modifier = cuadro)
     } else {
         Box(modifier = cuadro)
-    }
-}
-
-// No se ha podido saber qué local es o traer sus oportunidades: el motivo y «Reintentar»
-@Composable
-private fun PanelError(onReintentar: () -> Unit, modifier: Modifier = Modifier) {
-    Box(modifier = modifier.fillMaxSize().padding(16.dp), contentAlignment = Alignment.Center) {
-        TarjetaCristal(modifier = Modifier.fillMaxWidth()) {
-            Text(text = stringResource(R.string.home_error), style = estiloTexto)
-            BotonCristal(
-                texto = stringResource(R.string.home_reintentar),
-                onClick = onReintentar,
-                modifier = Modifier.fillMaxWidth().padding(top = 4.dp)
-            )
-        }
     }
 }
 

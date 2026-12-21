@@ -11,25 +11,13 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -40,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -61,11 +50,8 @@ import com.alanturing.society.feature.crearcontenidograph.model.FotoSubida
 import com.alanturing.society.feature.crearcontenidograph.model.Procedencia
 import com.alanturing.society.feature.crearcontenidograph.model.maxFotos
 import com.alanturing.society.feature.crearcontenidograph.model.minFotos
-import com.alanturing.society.ui.component.BotonCristal
-import com.alanturing.society.ui.component.PantallaAlta
-import com.alanturing.society.ui.theme.Alerta
-import com.alanturing.society.ui.theme.AzulInterfaz
-import com.alanturing.society.ui.theme.Nunito
+import com.alanturing.society.ui.component.*
+import com.alanturing.society.ui.theme.*
 import java.io.File
 
 // Pantalla 08 · Fotos del local: elegir de 1 a 5 fotos reales y crear la pieza
@@ -104,53 +90,39 @@ fun FotosLocalScreen(
         fotoCamara = null
     }
 
-    PantallaAlta(
-        titulo = stringResource(R.string.crear_titulo),
-        tituloAzul = stringResource(R.string.crear_titulo_azul),
-        mascota = R.drawable.mascota_selfie,
-        onVolver = onVolver,
-        modifier = modifier
+    PantallaSociety(
+        stringResource(R.string.fotos_titulo), R.drawable.escena_fotografa, onVolver, modifier,
+        pasos = { SelectorPasos(2) }, pie = { PieGenerar(estado, onGenerar) }
     ) {
-        SelectorPasos(pasoActual = 2)
-
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            CabeceraFotos(elegidas = estado.fotos.size, maximo = estado.borrador.formato?.maxFotos ?: 0)
-            Miniaturas(estado.fotos, activa = !estado.creandoPieza, onQuitar = onQuitar, onReintentar = onReintentar)
-            BotonesOrigen(
-                anadir = huecos > 0 && !estado.creandoPieza,
-                abrirSubidas = !estado.creandoPieza && estado.subidas == PantallaSubidas.Cerrada,
-                onGaleria = {
-                    val soloImagenes = PickVisualMediaRequest(PickVisualMedia.ImageOnly)
-                    if (huecos >= 2) galeriaVarias.launch(soloImagenes) else galeriaUna.launch(soloImagenes)
-                },
-                onCamara = {
-                    val uri = uriParaCamara(context)
-                    fotoCamara = uri.toString()
-                    camara.launch(uri)
-                },
-                onSubidas = onAbrirSubidas
+        CabeceraFotos(elegidas = estado.fotos.size, maximo = estado.borrador.formato?.maxFotos ?: 0)
+        Miniaturas(estado.fotos, activa = !estado.creandoPieza, onQuitar = onQuitar, onReintentar = onReintentar)
+        BotonesOrigen(
+            anadir = huecos > 0 && !estado.creandoPieza,
+            abrirSubidas = !estado.creandoPieza && estado.subidas == PantallaSubidas.Cerrada,
+            onGaleria = {
+                val soloImagenes = PickVisualMediaRequest(PickVisualMedia.ImageOnly)
+                if (huecos >= 2) galeriaVarias.launch(soloImagenes) else galeriaUna.launch(soloImagenes)
+            },
+            onCamara = {
+                val uri = uriParaCamara(context)
+                fotoCamara = uri.toString()
+                camara.launch(uri)
+            },
+            onSubidas = onAbrirSubidas
+        )
+        Text(stringResource(R.string.fotos_ayuda), style = estiloAviso)
+        if (estado.subidas != PantallaSubidas.Cerrada) {
+            PanelSubidas(
+                subidas = estado.subidas,
+                elegidas = estado.recursoIds,
+                activa = !estado.creandoPieza,
+                onElegir = onElegirSubida,
+                onVerMas = onVerMasSubidas,
+                onReintentar = onAbrirSubidas,
+                onCerrar = onCerrarSubidas
             )
-            Text(stringResource(R.string.fotos_ayuda), style = estiloAviso)
-            if (estado.subidas != PantallaSubidas.Cerrada) {
-                PanelSubidas(
-                    subidas = estado.subidas,
-                    elegidas = estado.recursoIds,
-                    activa = !estado.creandoPieza,
-                    onElegir = onElegirSubida,
-                    onVerMas = onVerMasSubidas,
-                    onReintentar = onAbrirSubidas,
-                    onCerrar = onCerrarSubidas
-                )
-            }
-            CasillaDerechos(marcada = estado.derechos, activa = !estado.creandoPieza, onDerechos = onDerechos)
         }
-
-        PieGenerar(estado, onGenerar)
+        Casilla(stringResource(R.string.fotos_derechos), estado.derechos, onDerechos, enabled = !estado.creandoPieza)
     }
 }
 
@@ -164,10 +136,10 @@ private fun uriParaCamara(context: Context): Uri {
 @Composable
 private fun CabeceraFotos(elegidas: Int, maximo: Int) {
     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(stringResource(R.string.fotos_titulo).uppercase(), style = estiloEtiqueta, modifier = Modifier.weight(1f))
+        Text(stringResource(R.string.fotos_seleccion), style = estiloEtiqueta, modifier = Modifier.weight(1f))
         Text(
             text = stringResource(R.string.fotos_contador, elegidas, maximo),
-            style = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Black, fontSize = 16.sp, color = AzulInterfaz)
+            style = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Black, fontSize = 16.sp, color = Hielo)
         )
     }
 }
@@ -176,9 +148,11 @@ private fun CabeceraFotos(elegidas: Int, maximo: Int) {
 @Composable
 private fun Miniaturas(fotos: List<FotoElegida>, activa: Boolean, onQuitar: (String) -> Unit, onReintentar: (String) -> Unit) {
     fotos.chunked(3).forEach { fila ->
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            fila.forEach { foto ->
-                Miniatura(foto, activa, onQuitar = { onQuitar(foto.clave) }, onReintentar = { onReintentar(foto.clave) }, modifier = Modifier.weight(1f))
+        Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+            fila.forEachIndexed { indice, foto ->
+                val giro = if (foto.estado is EstadoFoto.Lista && fila.size == 3) listOf(-4f, 2f, 5f)[indice] else 0f
+                Miniatura(foto, activa, onQuitar = { onQuitar(foto.clave) },
+                    onReintentar = { onReintentar(foto.clave) }, modifier = Modifier.weight(1f).rotate(giro))
             }
             repeat(3 - fila.size) { Spacer(Modifier.weight(1f)) }
         }
@@ -191,7 +165,7 @@ private fun Miniatura(foto: FotoElegida, activa: Boolean, onQuitar: () -> Unit, 
         modifier = modifier
             .aspectRatio(4f / 5f)
             .clip(formaTarjeta)
-            .background(Color.White.copy(alpha = 0.6f))
+            .background(CampoFondo)
             .border(1.dp, Color.White, formaTarjeta)
     ) {
         AsyncImage(
@@ -202,7 +176,7 @@ private fun Miniatura(foto: FotoElegida, activa: Boolean, onQuitar: () -> Unit, 
         )
         when (val estadoFoto = foto.estado) {
             EstadoFoto.Preparando, EstadoFoto.Subiendo -> Capa {
-                CircularProgressIndicator(color = AzulInterfaz, modifier = Modifier.size(26.dp), strokeWidth = 3.dp)
+                CircularProgressIndicator(color = Hielo, modifier = Modifier.size(26.dp), strokeWidth = 3.dp)
                 Text(
                     text = stringResource(if (estadoFoto == EstadoFoto.Preparando) R.string.fotos_preparando else R.string.fotos_subiendo),
                     style = estiloAviso.copy(fontSize = 11.sp)
@@ -221,7 +195,7 @@ private fun Miniatura(foto: FotoElegida, activa: Boolean, onQuitar: () -> Unit, 
                             .clip(CircleShape)
                             .clickable(enabled = activa, role = Role.Button, onClick = onReintentar)
                             .padding(horizontal = 10.dp, vertical = 4.dp),
-                        style = estiloAviso.copy(color = AzulInterfaz, fontWeight = FontWeight.Black, fontSize = 12.sp)
+                        style = estiloAviso.copy(color = Hielo, fontWeight = FontWeight.Black, fontSize = 12.sp)
                     )
                 }
             }
@@ -231,27 +205,16 @@ private fun Miniatura(foto: FotoElegida, activa: Boolean, onQuitar: () -> Unit, 
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
                         .fillMaxWidth()
-                        .background(Color.White.copy(alpha = 0.85f))
+                        .background(Fondo.copy(alpha = 0.90f))
                         .padding(4.dp),
                     textAlign = TextAlign.Center,
                     style = estiloAviso.copy(fontSize = 11.sp)
                 )
             }
         }
-        Box(
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(6.dp)
-                .size(24.dp)
-                .clip(CircleShape)
-                .background(Color.White.copy(alpha = 0.9f))
-                .clickable(enabled = activa, role = Role.Button, onClick = onQuitar),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = "×",
-                style = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Black, fontSize = 16.sp, color = Alerta)
-            )
+        IconButton(onClick = onQuitar, enabled = activa, modifier = Modifier.align(Alignment.TopEnd)) {
+            Icon(painterResource(R.drawable.ic_cerrar), stringResource(R.string.fotos_quitar),
+                Modifier.size(34.dp).background(Tinta, CircleShape).padding(7.dp), tint = Crema)
         }
     }
 }
@@ -261,7 +224,7 @@ private fun Capa(contenido: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White.copy(alpha = 0.75f))
+            .background(Fondo.copy(alpha = 0.82f))
             .padding(6.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -280,24 +243,17 @@ private fun BotonesOrigen(anadir: Boolean, abrirSubidas: Boolean, onGaleria: () 
 
 @Composable
 private fun BotonOrigen(@StringRes texto: Int, activo: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier
-            .clip(formaTarjeta)
-            .background(Color.White.copy(alpha = if (activo) 0.85f else 0.4f))
-            .border(1.5.dp, AzulInterfaz.copy(alpha = if (activo) 0.5f else 0.15f), formaTarjeta)
-            .clickable(enabled = activo, role = Role.Button, onClick = onClick)
-            .padding(vertical = 14.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = stringResource(texto),
-            style = TextStyle(
-                fontFamily = Nunito,
-                fontWeight = FontWeight.ExtraBold,
-                fontSize = 14.sp,
-                color = AzulInterfaz.copy(alpha = if (activo) 1f else 0.4f)
-            )
-        )
+    val icono = when (texto) {
+        R.string.fotos_galeria -> R.drawable.ic_galeria
+        R.string.fotos_camara -> R.drawable.ic_camara
+        else -> R.drawable.ic_reloj
+    }
+    val color = if (activo) TextoClaro else TextoTenue
+    Column(modifier.clip(formaTarjeta).background(CampoFondo)
+        .clickable(enabled = activo, role = Role.Button, onClick = onClick).padding(vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(5.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Icon(painterResource(icono), null, Modifier.size(22.dp), tint = color)
+        Text(stringResource(texto), style = MaterialTheme.typography.titleMedium, color = color)
     }
 }
 
@@ -311,23 +267,23 @@ private fun PanelSubidas(
     onReintentar: () -> Unit,
     onCerrar: () -> Unit
 ) {
-    Column(modifier = Modifier.tarjetaBlanca().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.fotos_subidas).uppercase(), style = estiloEtiqueta, modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.fotos_subidas), style = estiloEtiqueta, modifier = Modifier.weight(1f))
             Text(
                 text = stringResource(R.string.fotos_cerrar),
                 modifier = Modifier.clickable(role = Role.Button, onClick = onCerrar),
-                style = estiloAviso.copy(color = AzulInterfaz, fontWeight = FontWeight.Black)
+                style = estiloAviso.copy(color = Hielo, fontWeight = FontWeight.Black)
             )
         }
         when (subidas) {
             PantallaSubidas.Cerrada -> Unit
             PantallaSubidas.Cargando -> Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = AzulInterfaz)
+                CircularProgressIndicator(color = Hielo)
             }
             PantallaSubidas.Error -> {
                 Text(stringResource(R.string.fotos_subidas_error), style = estiloTexto)
-                BotonCristal(texto = stringResource(R.string.fotos_reintentar), onClick = onReintentar, modifier = Modifier.fillMaxWidth())
+                BotonPrincipal(texto = stringResource(R.string.fotos_reintentar), onClick = onReintentar, modifier = Modifier.fillMaxWidth())
             }
             is PantallaSubidas.ConFotos -> {
                 if (subidas.fotos.isEmpty()) Text(stringResource(R.string.fotos_subidas_vacio), style = estiloAviso)
@@ -352,7 +308,7 @@ private fun PanelSubidas(
                             .align(Alignment.CenterHorizontally)
                             .clickable(role = Role.Button, onClick = onVerMas)
                             .padding(8.dp),
-                        style = estiloAviso.copy(color = AzulInterfaz, fontWeight = FontWeight.Black)
+                        style = estiloAviso.copy(color = Hielo, fontWeight = FontWeight.Black)
                     )
                 }
             }
@@ -366,7 +322,7 @@ private fun TarjetaSubida(subida: FotoSubida, elegida: Boolean, activa: Boolean,
         modifier = modifier
             .aspectRatio(1f)
             .clip(formaTarjeta)
-            .border(if (elegida) 3.dp else 1.dp, if (elegida) AzulInterfaz else Color.White, formaTarjeta)
+            .border(if (elegida) 3.dp else 1.dp, if (elegida) Hielo else CampoBorde, formaTarjeta)
             .clickable(enabled = activa, role = Role.Checkbox, onClick = onClick)
     ) {
         AsyncImage(
@@ -382,7 +338,7 @@ private fun TarjetaSubida(subida: FotoSubida, elegida: Boolean, activa: Boolean,
                     .padding(6.dp)
                     .size(22.dp)
                     .clip(CircleShape)
-                    .background(AzulInterfaz),
+                    .background(AzulBoton),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
@@ -393,21 +349,6 @@ private fun TarjetaSubida(subida: FotoSubida, elegida: Boolean, activa: Boolean,
                 )
             }
         }
-    }
-}
-
-// Toda la fila se puede tocar, no solo el cuadradito
-@Composable
-private fun CasillaDerechos(marcada: Boolean, activa: Boolean, onDerechos: (Boolean) -> Unit) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .tarjetaBlanca()
-            .toggleable(value = marcada, enabled = activa, role = Role.Checkbox, onValueChange = onDerechos)
-            .padding(horizontal = 8.dp, vertical = 10.dp)
-    ) {
-        Checkbox(checked = marcada, onCheckedChange = null, colors = CheckboxDefaults.colors(checkedColor = AzulInterfaz))
-        Text(stringResource(R.string.fotos_derechos), style = estiloTexto, modifier = Modifier.padding(start = 8.dp))
     }
 }
 
@@ -426,7 +367,7 @@ private fun PieGenerar(estado: CrearContenidoUiState, onGenerar: () -> Unit) {
                 style = estiloAviso.copy(color = Alerta, fontWeight = FontWeight.ExtraBold)
             )
         }
-        BotonCristal(
+        BotonPrincipal(
             texto = stringResource(if (estado.creandoPieza) R.string.fotos_creando else R.string.fotos_generar),
             onClick = onGenerar,
             enabled = !estado.creandoPieza,

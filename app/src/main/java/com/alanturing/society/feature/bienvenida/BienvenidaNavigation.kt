@@ -10,8 +10,8 @@ import com.alanturing.society.navigation.BienvenidaRoute
 fun NavController.navigateToBienvenida() = navigate(BienvenidaRoute)
 
 // Lo que se muestra cuando la ruta está activa
-fun NavGraphBuilder.bienvenidaDestination(onDescubrir: () -> Unit) {
+fun NavGraphBuilder.bienvenidaDestination(onCrearCuenta: () -> Unit, onYaTengoCuenta: () -> Unit) {
     composable<BienvenidaRoute> {
-        BienvenidaScreen(onDescubrir = onDescubrir)
+        BienvenidaScreen(onCrearCuenta = onCrearCuenta, onYaTengoCuenta = onYaTengoCuenta)
     }
 }

@@ -9,9 +9,10 @@ const val FOTO_LADO_MIN = 1080
 // Procedencia de la foto
 enum class Procedencia { GALERIA, CAMARA }
 
+// Con una foto basta: en un carrusel la API la repite hasta tener 3 diapositivas
 val Formato.minFotos: Int
     get() = when (this) {
-        Formato.CARRUSEL -> 3
+        Formato.CARRUSEL -> 1
         Formato.HISTORIA -> 1
     }
 

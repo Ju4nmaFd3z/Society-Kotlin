@@ -49,7 +49,6 @@ import com.alanturing.society.feature.crearcontenidograph.model.Formato
 import com.alanturing.society.feature.crearcontenidograph.model.FotoSubida
 import com.alanturing.society.feature.crearcontenidograph.model.Procedencia
 import com.alanturing.society.feature.crearcontenidograph.model.maxFotos
-import com.alanturing.society.feature.crearcontenidograph.model.minFotos
 import com.alanturing.society.ui.component.*
 import com.alanturing.society.ui.theme.*
 import java.io.File
@@ -358,10 +357,7 @@ private fun PieGenerar(estado: CrearContenidoUiState, onGenerar: () -> Unit) {
         val aviso = estado.avisoFotos
         if (aviso != null) {
             Text(
-                text = estado.mensajeFotos ?: when (aviso) {
-                    AvisoFotos.FALTAN -> stringResource(R.string.fotos_aviso_faltan, estado.borrador.formato?.minFotos ?: 1)
-                    else -> stringResource(textoAviso(aviso))
-                },
+                text = estado.mensajeFotos ?: stringResource(textoAviso(aviso)),
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center,
                 style = estiloAviso.copy(color = Alerta, fontWeight = FontWeight.ExtraBold)

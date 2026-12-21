@@ -40,8 +40,9 @@ class FotosFormTest {
     }
 
     @Test
-    fun `un carrusel con dos fotos no llega`() {
-        assertEquals(AvisoFotos.FALTAN, carrusel.copy(fotos = carrusel.fotos.take(2)).comprobarFotos())
+    fun `un carrusel vale con una foto pero no sin ninguna`() {
+        assertNull(carrusel.copy(fotos = carrusel.fotos.take(1)).comprobarFotos())
+        assertEquals(AvisoFotos.FALTAN, carrusel.copy(fotos = emptyList()).comprobarFotos())
     }
 
     @Test

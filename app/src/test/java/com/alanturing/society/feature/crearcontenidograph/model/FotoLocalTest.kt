@@ -18,7 +18,7 @@ class FotoLocalTest {
 
     @Test
     fun `cada formato tiene sus fotos (D-16)`() {
-        assertEquals(3, Formato.CARRUSEL.minFotos)
+        assertEquals(1, Formato.CARRUSEL.minFotos)
         assertEquals(5, Formato.CARRUSEL.maxFotos)
         assertEquals(1, Formato.HISTORIA.minFotos)
         assertEquals(3, Formato.HISTORIA.maxFotos)

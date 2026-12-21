@@ -207,7 +207,7 @@
     <string name="crear_paso_estetica">Estética</string>
     <string name="crear_paso_local">Fotos</string>
     <string name="crear_carrusel">Carrusel</string>
-    <string name="crear_carrusel_detalle">3 a 5 fotos · 4:5</string>
+    <string name="crear_carrusel_detalle">1 a 5 fotos · 4:5</string>
     <string name="crear_historia">Historia</string>
     <string name="crear_historia_detalle">1 a 3 fotos · 9:16</string>
     <string name="crear_idea">¿Qué quieres contar?</string>
@@ -267,7 +267,7 @@
     <string name="fotos_derechos">Tengo derechos sobre estas fotos y permiso de las personas que salen en ellas</string>
     <string name="fotos_generar">Generar contenido</string>
     <string name="fotos_creando">Creando el contenido…</string>
-    <string name="fotos_aviso_faltan">Este formato lleva al menos %1$d fotos</string>
+    <string name="fotos_aviso_faltan">Añade al menos una foto</string>
     <string name="fotos_aviso_pendientes">Espera a que se suban todas o quita las que han fallado</string>
     <string name="fotos_aviso_repetida">Esa foto ya estaba elegida</string>
     <string name="fotos_aviso_derechos">Marca la casilla de derechos para seguir</string>

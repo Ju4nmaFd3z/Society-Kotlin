@@ -1,4 +1,4 @@
-package com.alanturing.society.ui.component
+package com.alanturing.society.core.ui.component
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -10,7 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import com.alanturing.society.R
-import com.alanturing.society.ui.theme.PapelInterfaz
+import com.alanturing.society.core.ui.theme.PapelInterfaz
 
 /**
  * Fondo de grafiti de las pantallas del alta (01 a 04). Ocupa la pantalla entera, también

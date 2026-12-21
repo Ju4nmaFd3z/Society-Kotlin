@@ -1,4 +1,4 @@
-package com.alanturing.society.ui.component
+package com.alanturing.society.core.ui.component
 
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.Arrangement

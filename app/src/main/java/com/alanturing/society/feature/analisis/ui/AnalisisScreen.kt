@@ -38,14 +38,14 @@ import com.alanturing.society.feature.analisis.model.EstadoPaso
 import com.alanturing.society.feature.analisis.model.FuentePaso
 import com.alanturing.society.feature.analisis.model.PasoAnalisis
 import com.alanturing.society.feature.analisis.ui.component.CancelarAnalisisDialog
-import com.alanturing.society.ui.component.BotonCristal
-import com.alanturing.society.ui.component.PantallaAlta
-import com.alanturing.society.ui.theme.Alerta
-import com.alanturing.society.ui.theme.AzulInterfaz
-import com.alanturing.society.ui.theme.Nunito
-import com.alanturing.society.ui.theme.TextoSecundario
-import com.alanturing.society.ui.theme.TextoTerciario
-import com.alanturing.society.ui.theme.TintaInterfaz
+import com.alanturing.society.core.ui.component.BotonCristal
+import com.alanturing.society.core.ui.component.PantallaAlta
+import com.alanturing.society.core.ui.theme.Alerta
+import com.alanturing.society.core.ui.theme.AzulInterfaz
+import com.alanturing.society.core.ui.theme.Nunito
+import com.alanturing.society.core.ui.theme.TextoSecundario
+import com.alanturing.society.core.ui.theme.TextoTerciario
+import com.alanturing.society.core.ui.theme.TintaInterfaz
 
 // Los cinco pasos del análisis: el «5» de «3 de 5»
 private val TOTAL_PASOS = FuentePaso.entries.size

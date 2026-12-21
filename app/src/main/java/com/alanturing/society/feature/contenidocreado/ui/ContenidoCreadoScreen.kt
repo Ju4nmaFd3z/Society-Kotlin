@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -49,15 +50,15 @@ import com.alanturing.society.feature.contenidocreado.model.EstadoDiapositiva
 import com.alanturing.society.feature.contenidocreado.model.EstadoPieza
 import com.alanturing.society.feature.contenidocreado.model.PiezaGenerada
 import com.alanturing.society.feature.crearcontenidograph.model.Formato
-import com.alanturing.society.ui.component.BotonCristal
-import com.alanturing.society.ui.component.PantallaAlta
-import com.alanturing.society.ui.theme.Alerta
-import com.alanturing.society.ui.theme.AzulInterfaz
-import com.alanturing.society.ui.theme.Nunito
-import com.alanturing.society.ui.theme.Positivo
-import com.alanturing.society.ui.theme.TextoSecundario
-import com.alanturing.society.ui.theme.TextoTerciario
-import com.alanturing.society.ui.theme.TintaInterfaz
+import com.alanturing.society.core.ui.component.BotonCristal
+import com.alanturing.society.core.ui.component.PantallaAlta
+import com.alanturing.society.core.ui.theme.Alerta
+import com.alanturing.society.core.ui.theme.AzulInterfaz
+import com.alanturing.society.core.ui.theme.Nunito
+import com.alanturing.society.core.ui.theme.Positivo
+import com.alanturing.society.core.ui.theme.TextoSecundario
+import com.alanturing.society.core.ui.theme.TextoTerciario
+import com.alanturing.society.core.ui.theme.TintaInterfaz
 
 // Las tarjetas blancas de dentro de la hoja, como en el resto de pantallas
 private val formaTarjeta = RoundedCornerShape(20.dp)
@@ -68,6 +69,7 @@ private fun Modifier.tarjetaBlanca(): Modifier = this
     .background(Color.White.copy(alpha = 0.85f))
     .border(1.dp, Color.White, formaTarjeta)
 
+// Si esto ya esta definido? , MaterialTheme.typography.labelMedium;
 private val estiloEtiqueta = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Black, fontSize = 12.sp, letterSpacing = 1.sp, color = TextoTerciario)
 private val estiloTexto = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Medium, fontSize = 14.sp, lineHeight = 20.sp, color = TextoSecundario)
 private val estiloAviso = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, lineHeight = 18.sp, color = TextoTerciario)

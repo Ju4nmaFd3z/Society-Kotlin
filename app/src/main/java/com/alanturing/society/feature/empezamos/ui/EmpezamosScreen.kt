@@ -1,10 +1,9 @@
 package com.alanturing.society.feature.empezamos.ui
 
-import com.alanturing.society.ui.component.PantallaAlta
+import com.alanturing.society.core.ui.component.PantallaAlta
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -30,7 +29,7 @@ import com.alanturing.society.feature.empezamos.model.Local
 import com.alanturing.society.feature.empezamos.ui.component.BuscadorLocales
 import com.alanturing.society.feature.empezamos.ui.component.ConfirmPlaceDialog
 import com.alanturing.society.feature.empezamos.ui.component.LocalCard
-import com.alanturing.society.ui.theme.GrisTexto
+import com.alanturing.society.core.ui.theme.GrisTexto
 
 /**
  * Pantalla 02 · Empezamos («Busca tu local»): buscador arriba y, debajo, según el

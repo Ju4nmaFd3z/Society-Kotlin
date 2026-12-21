@@ -1,4 +1,4 @@
-package com.alanturing.society.ui.component
+package com.alanturing.society.core.ui.component
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -9,8 +9,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.alanturing.society.R
-import com.alanturing.society.ui.theme.AmarilloInterfaz
-import com.alanturing.society.ui.theme.TintaInterfaz
+import com.alanturing.society.core.ui.theme.AmarilloInterfaz
+import com.alanturing.society.core.ui.theme.TintaInterfaz
 
 /**
  * Cinco estrellas: llenas hasta la nota redondeada y el resto en gris claro.

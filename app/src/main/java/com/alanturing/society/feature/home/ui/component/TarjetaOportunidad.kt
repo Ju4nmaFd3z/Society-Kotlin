@@ -19,12 +19,12 @@ import androidx.compose.ui.unit.sp
 import com.alanturing.society.R
 import com.alanturing.society.feature.home.model.Categoria
 import com.alanturing.society.feature.home.model.Oportunidad
-import com.alanturing.society.ui.component.TarjetaCristal
-import com.alanturing.society.ui.theme.AzulInterfaz
-import com.alanturing.society.ui.theme.Nunito
-import com.alanturing.society.ui.theme.TextoSecundario
-import com.alanturing.society.ui.theme.TextoTerciario
-import com.alanturing.society.ui.theme.TintaInterfaz
+import com.alanturing.society.core.ui.component.TarjetaCristal
+import com.alanturing.society.core.ui.theme.AzulInterfaz
+import com.alanturing.society.core.ui.theme.Nunito
+import com.alanturing.society.core.ui.theme.TextoSecundario
+import com.alanturing.society.core.ui.theme.TextoTerciario
+import com.alanturing.society.core.ui.theme.TintaInterfaz
 
 /**
  * Una oportunidad en la Home: categoría, etiqueta de confianza, título, motivo y cuántas

@@ -1,6 +1,6 @@
 package com.alanturing.society.feature.acceso.ui
 
-import com.alanturing.society.ui.component.FondoGrafiti
+import com.alanturing.society.core.ui.component.FondoGrafiti
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -46,15 +46,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.alanturing.society.R
 import com.alanturing.society.feature.acceso.model.ErrorAcceso
-import com.alanturing.society.ui.component.BotonVolver
-import com.alanturing.society.ui.theme.Alerta
-import com.alanturing.society.ui.theme.AmarilloInterfaz
-import com.alanturing.society.ui.theme.AzulInterfaz
-import com.alanturing.society.ui.theme.DynaPuff
-import com.alanturing.society.ui.theme.Nunito
-import com.alanturing.society.ui.theme.SocietyTheme
-import com.alanturing.society.ui.theme.TextoTerciario
-import com.alanturing.society.ui.theme.TintaInterfaz
+import com.alanturing.society.core.ui.component.BotonVolver
+import com.alanturing.society.core.ui.theme.Alerta
+import com.alanturing.society.core.ui.theme.AmarilloInterfaz
+import com.alanturing.society.core.ui.theme.AzulInterfaz
+import com.alanturing.society.core.ui.theme.DynaPuff
+import com.alanturing.society.core.ui.theme.Nunito
+import com.alanturing.society.core.ui.theme.SocietyTheme
+import com.alanturing.society.core.ui.theme.TextoTerciario
+import com.alanturing.society.core.ui.theme.TintaInterfaz
 
 private val CampoBlanco = Color.White.copy(alpha = 0.84f)
 
@@ -68,6 +68,9 @@ fun AccesoScreen(
     onVolver: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    // Esto debería estar en ViewModel precisamente para conservar el estado en  los cambios
+    // de configuración
+
     // Compose redibuja la pantalla al cambiar el estado. conserva el valor al rotar el móvil.
     var modo by rememberSaveable { mutableStateOf(ModoAcceso.CREAR_CUENTA) }
 

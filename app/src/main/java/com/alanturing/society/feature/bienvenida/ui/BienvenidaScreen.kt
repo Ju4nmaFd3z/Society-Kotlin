@@ -1,6 +1,6 @@
 package com.alanturing.society.feature.bienvenida.ui
 
-import com.alanturing.society.ui.component.FondoGrafiti
+import com.alanturing.society.core.ui.component.FondoGrafiti
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -37,14 +37,14 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.alanturing.society.R
-import com.alanturing.society.ui.component.TarjetaCristal
-import com.alanturing.society.ui.theme.AmarilloInterfaz
-import com.alanturing.society.ui.theme.AzulInterfaz
-import com.alanturing.society.ui.theme.Cristal
-import com.alanturing.society.ui.theme.DynaPuff
-import com.alanturing.society.ui.theme.Nunito
-import com.alanturing.society.ui.theme.TextoSecundario
-import com.alanturing.society.ui.theme.TintaInterfaz
+import com.alanturing.society.core.ui.component.TarjetaCristal
+import com.alanturing.society.core.ui.theme.AmarilloInterfaz
+import com.alanturing.society.core.ui.theme.AzulInterfaz
+import com.alanturing.society.core.ui.theme.Cristal
+import com.alanturing.society.core.ui.theme.DynaPuff
+import com.alanturing.society.core.ui.theme.Nunito
+import com.alanturing.society.core.ui.theme.TextoSecundario
+import com.alanturing.society.core.ui.theme.TintaInterfaz
 
 @Composable
 fun BienvenidaScreen(
@@ -86,6 +86,7 @@ fun BienvenidaScreen(
                     .padding(10.dp)
             ) {
                 Text(
+                    // Mover a string resource
                     text = "Creamos contenido con IA, estrategias de marketing y campañas que atraen clientes y hacen crecer tu negocio.",
                     style = TextStyle(
                         fontFamily = Nunito,

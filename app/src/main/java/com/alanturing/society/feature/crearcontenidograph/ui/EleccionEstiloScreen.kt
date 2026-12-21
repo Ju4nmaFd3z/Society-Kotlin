@@ -50,12 +50,12 @@ import com.alanturing.society.R
 import com.alanturing.society.feature.asiteveinternet.model.ColorMarca
 import com.alanturing.society.feature.crearcontenidograph.model.Borrador
 import com.alanturing.society.feature.crearcontenidograph.model.Referencia
-import com.alanturing.society.ui.component.BotonCristal
-import com.alanturing.society.ui.component.PantallaAlta
-import com.alanturing.society.ui.theme.Alerta
-import com.alanturing.society.ui.theme.AzulInterfaz
-import com.alanturing.society.ui.theme.Nunito
-import com.alanturing.society.ui.theme.TintaInterfaz
+import com.alanturing.society.core.ui.component.BotonCristal
+import com.alanturing.society.core.ui.component.PantallaAlta
+import com.alanturing.society.core.ui.theme.Alerta
+import com.alanturing.society.core.ui.theme.AzulInterfaz
+import com.alanturing.society.core.ui.theme.Nunito
+import com.alanturing.society.core.ui.theme.TintaInterfaz
 
 // Pantalla 07 · Elección de estilo: subir o elegir una única referencia
 @Composable

@@ -1,4 +1,4 @@
-package com.alanturing.society.ui.component
+package com.alanturing.society.core.ui.component
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
@@ -37,11 +37,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.alanturing.society.ui.theme.AzulInterfaz
-import com.alanturing.society.ui.theme.CristalAbajo
-import com.alanturing.society.ui.theme.CristalArriba
-import com.alanturing.society.ui.theme.DynaPuff
-import com.alanturing.society.ui.theme.TintaInterfaz
+import com.alanturing.society.core.ui.theme.AzulInterfaz
+import com.alanturing.society.core.ui.theme.CristalAbajo
+import com.alanturing.society.core.ui.theme.CristalArriba
+import com.alanturing.society.core.ui.theme.DynaPuff
+import com.alanturing.society.core.ui.theme.TintaInterfaz
 
 /**
  * Esquema de las pantallas del alta (02, 02M, 03 y 04), como en el Figma: fondo de grafiti,

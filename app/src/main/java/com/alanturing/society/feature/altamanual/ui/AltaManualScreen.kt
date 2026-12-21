@@ -1,6 +1,6 @@
 package com.alanturing.society.feature.altamanual.ui
 
-import com.alanturing.society.ui.component.FondoGrafiti
+import com.alanturing.society.core.ui.component.FondoGrafiti
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.systemBars
@@ -39,7 +39,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.alanturing.society.R
 import com.alanturing.society.feature.arranque.model.PlaceType
-import com.alanturing.society.ui.component.BotonVolver
+import com.alanturing.society.core.ui.component.BotonVolver
 
 /**
  * Pantalla 02M · Alta manual («Añade tu local»): formulario para dar de alta el local
@@ -189,6 +189,7 @@ private fun CampoTexto(
     placeholder: String? = null,
     ultimo: Boolean = false // el último cierra el teclado en vez de saltar al siguiente
 ) {
+    // Se recomienda migrar a State-Based Text Fields
     OutlinedTextField(
         value = valor,
         onValueChange = onCambio,

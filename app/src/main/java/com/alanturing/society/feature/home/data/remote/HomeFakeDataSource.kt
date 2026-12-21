@@ -15,8 +15,9 @@ import javax.inject.Inject
 private const val ESPERA_MS = 600L
 
 /**
- * Datos del local ficticio mientras no existan las rutas de oportunidades, piezas
- * y estilos (SOCIETY-77). Cada motivo dice de dónde sale y ninguno lleva cifras (D-11).
+ * Datos del local ficticio mientras no se conecten las rutas de oportunidades y piezas.
+ * Los estilos de aquí solo se usan en las previews.
+ * Cada motivo dice de dónde sale y ninguno lleva cifras (D-11).
  */
 class HomeFakeDataSource @Inject constructor() : HomeDataSource {
 

@@ -2,27 +2,22 @@ package com.alanturing.society.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Colores de marca de Society
-val AzulSociety = Color(0xFF1033EF)
-val AmarilloSociety = Color(0xFFF5C518)
-val Tinta = Color(0xFF151515)
-val Blanco = Color(0xFFFFFFFF)
-val Papel = Color(0xFFF2F1EC)
-val PapelCalido = Color(0xFFF4F2EC)
-val Piedra = Color(0xFFE3E0D8)
-val GrisTexto = Color(0xFF6F6B62)
+val Alerta = Color(0xFFFFAAA1)
 
-// Colores de la interfaz
-val AzulInterfaz = Color(0xFF2440E0)
-val AmarilloInterfaz = Color(0xFFF5C518)
-val TintaInterfaz = Color(0xFF16161A)
-val TextoSecundario = Color(0xFF2E2C36)
-val TextoTerciario = Color(0xFF46434F)
-val PapelInterfaz = Color(0xFFF1ECE3)
-val Positivo = Color(0xFF1F9D6B)
-val Alerta = Color(0xFFD64545)
-val TintaVioleta = Color(0xFF221D3B)
-
-// Cristal
-val CristalArriba = Color(0x99FFFFFF)
-val CristalAbajo = Color(0x6BFFFFFF)
+val Fondo = Color(0xFF141413)          // Fondo de la pantalla
+val Hoja = Color(0xFF151514)           // Hoja que sube sobre la ilustración
+val Superficie = Color(0xFF1E1E1D)     // Modales y tarjetas
+val Capa = Color(0xFF2B2B29)           // Avisos, botón secundario y «cargando»
+val TextoClaro = Color(0xFFFAFAF8)
+val TextoTenue = Color(0xFFC5C5C1)     // Párrafos y textos de apoyo
+val TextoEtiqueta = Color(0xFFC0C0BC)  // Etiqueta dentro de un campo
+val AzulBoton = Color(0xFF1754E4)      // Botón principal
+val Hielo = Color(0xFFBADBFF)          // Enlaces y fondo de la bienvenida
+val Celeste = Color(0xFFADD4FF)        // Casilla marcada y fondo de «Crear cuenta»
+val CelesteMapa = Color(0xFFD7EAFF)    // Fondo de la cabecera del mapa
+val Limon = Color(0xFFFFDA50)
+val Tinta = Color(0xFF151515)          // Texto sobre amarillo, crema o celeste
+val Crema = Color(0xFFFAF8F2)          // Buscador y botón pequeño de las tarjetas
+val CampoFondo = Color(0xFF262624)
+val CampoBorde = Color(0xFF454543)
+val CampoEjemplo = Color(0xFFC6C6BF)   // Texto de ejemplo dentro de un campo vacío

@@ -34,7 +34,7 @@ import com.alanturing.society.feature.asiteveinternet.data.remote.FichaRemoteDat
 import com.alanturing.society.feature.asiteveinternet.data.repository.FichaRepository
 import com.alanturing.society.feature.asiteveinternet.data.repository.FichaRepositoryImpl
 import com.alanturing.society.feature.contenidocreado.data.remote.ContenidoDataSource
-import com.alanturing.society.feature.contenidocreado.data.remote.ContenidoFakeDataSource
+import com.alanturing.society.feature.contenidocreado.data.remote.ContenidoRemoteDataSource
 import com.alanturing.society.feature.contenidocreado.data.repository.ContenidoRepository
 import com.alanturing.society.feature.contenidocreado.data.repository.ContenidoRepositoryImpl
 import com.alanturing.society.feature.crearcontenidograph.data.remote.PiezaDataSource
@@ -142,11 +142,10 @@ interface AppModule {
     @Singleton
     fun bindsPiezaRepository(repo: PiezaRepositoryImpl): PiezaRepository
 
-    // GET /piezas/{id} y los cambios de 09, simulados (SOCIETY-89). @Singleton: las piezas viven en el fake
-    // TODO: ContenidoRemoteDataSource cuando existan GET /piezas/{id} (SOCIETY-94) y la ruta de regenerar
+    // GET /piezas/{id} y los cambios de 09 contra la API (SOCIETY-180)
     @Binds
     @Singleton
-    fun bindsContenidoDataSource(ds: ContenidoFakeDataSource): ContenidoDataSource
+    fun bindsContenidoDataSource(ds: ContenidoRemoteDataSource): ContenidoDataSource
 
     @Binds
     @Singleton
